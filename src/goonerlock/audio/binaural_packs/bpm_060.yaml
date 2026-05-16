@@ -1,0 +1,16 @@
+title: "60 BPM — Heartbeat"
+display_order: 3
+sample: kick
+sample_rate: 44100
+output_filename: "bpm_060.flac"
+background_noise:
+  type: none
+  amplitude: 0.0
+
+# 60 BPM — one beat per second.  Resting-pulse pace.
+steps:
+  - type: stable
+    tempo_bpm: 60
+    duration: 1200
+    fade_in_duration: 6
+    fade_out_duration: 6

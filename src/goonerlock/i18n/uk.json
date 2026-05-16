@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "Далі",
+    "back": "Назад",
+    "skip": "Пропустити",
+    "cancel": "Скасувати",
+    "ok": "OK",
+    "continue": "Продовжити",
+    "save": "Зберегти",
+    "close": "Закрити",
+    "confirm": "Підтвердити",
+    "yes": "Так",
+    "no": "Ні",
+    "minutes": "хвилин",
+    "hours": "годин",
+    "days": "днів"
+  },
+  "language": {
+    "picker_label": "Мова",
+    "picker_hint": "Обери мову для меню, діалогів і підказок. Назви бренду й режимів залишаються англійською.",
+    "intro_toast_title": "Доступний вибір мови",
+    "intro_toast_body": "GoonerLock тепер підтримує {count} мов. Обери свою або залишайся англійською.",
+    "intro_toast_change": "Змінити",
+    "intro_toast_dismiss": "Залишити англійську"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Ласкаво просимо",
+      "subtitle": "Налаштування займає близько хвилини.",
+      "body": "GoonerLock працює повністю на твоєму пристрої. Нічого з екрана не залишає пристрій — лише метадані сесії передаються спареному партнеру, і лише коли ти починаєш сесію.",
+      "language_label": "Мова застосунку"
+    },
+    "permissions": {
+      "title": "Запис екрана",
+      "body": "GoonerLock потребує дозволу «Запис екрана» для виявлення цілей. macOS запитає при першому скануванні. Можеш відкликати будь-коли в Системних налаштуваннях.",
+      "open_settings": "Відкрити Системні налаштування",
+      "granted": "Дозвіл надано.",
+      "denied": "Дозвіл відхилено — цензура не працюватиме, поки ти не надаси доступ."
+    },
+    "username": {
+      "title": "Обери ім'я користувача",
+      "subtitle": "Як партнери бачитимуть тебе при спарюванні.",
+      "placeholder": "твій нік",
+      "register_button": "Зареєструвати",
+      "error_taken": "Це ім'я вже зайнято.",
+      "error_invalid": "Використовуй 3–20 символів, лише літери й цифри."
+    },
+    "benchmark": {
+      "title": "Калібрування",
+      "subtitle": "Підбираємо найкращий пресет виявлення для твоєї машини.",
+      "running": "Бенчмарк виконується…",
+      "complete": "Рекомендований пресет: {preset}",
+      "device_label": "Пристрій: {device}",
+      "next_button": "Чудово"
+    },
+    "targets": {
+      "title": "Що цензурувати",
+      "subtitle": "Натисни категорії для виявлення й закриття. Можна змінити будь-коли.",
+      "start_button": "Завершити налаштування"
+    }
+  },
+  "home": {
+    "title": "ГОЛОВНА",
+    "subtitle": "// ОГЛЯД СЕСІЇ",
+    "section": {
+      "identity": "Особистість",
+      "session": "Активна Сесія",
+      "doms": "Довірені Dom"
+    },
+    "identity": {
+      "logged_in_as": "Увійшов як",
+      "copy_username": "Скопіювати ім'я",
+      "copied": "Скопійовано"
+    },
+    "session": {
+      "none_active": "Немає активної сесії",
+      "none_active_hint": "Розпочни у вкладці Wolf.",
+      "ends_in": "Закінчується через",
+      "started_at": "Розпочато {time}",
+      "remaining": "ЗАЛИШИЛОСЯ",
+      "idle_tag": "ОЧІКУВАННЯ",
+      "active_tag": "АКТИВНА",
+      "lock_none": "БЕЗ LOCK",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "Завершити сесію",
+      "end_confirm_title": "Завершити сесію?",
+      "end_confirm_body": "Твій lock звільниться негайно. Не можна скасувати.",
+      "challenge_active": "Активний ігровий челендж",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "Довірених Dom поки немає.",
+      "empty_hint": "Спаруй партнера у вкладці Pairing.",
+      "online": "онлайн",
+      "offline": "офлайн",
+      "remove": "Видалити"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "МОВА",
+      "current": "Поточна мова",
+      "change_button": "Змінити"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "Керування наживо",
+      "active_challenge": "Активний челендж",
+      "monitor": "Монітор",
+      "detection_preset": "Пресет виявлення",
+      "enable_device": "Увімкнути пристрій",
+      "toy_pattern": "Шаблон іграшки",
+      "toy_level": "Рівень іграшки",
+      "chastity": "Чейстіті",
+      "targets": "Цілі",
+      "face_detection": "Розпізнавання облич",
+      "censor_style": "Стиль цензури",
+      "reverse_censor": "Обернена цензура",
+      "border": "Рамка",
+      "text_overlay": "Текстовий оверлей",
+      "beat_track": "Біт-трек",
+      "duration": "Тривалість",
+      "lock_level": "Рівень lock",
+      "game_challenge": "Ігровий челендж",
+      "game": "Гра",
+      "metric": "Метрика",
+      "goal": "Ціль",
+      "stakes": "Ставки",
+      "reward_mode": "Режим нагороди"
+    },
+    "title": "САМОТНІЙ ВОВК",
+    "initiate": "Почати"
+  },
+  "dashboard": {
+    "title": "ПАНЕЛЬ",
+    "subtitle": "// КОМАНДНИЙ ЦЕНТР",
+    "section": {
+      "profile": "Профіль",
+      "overview": "Огляд",
+      "live_challenges": "Челенджі наживо",
+      "live_toys": "Іграшки наживо"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "Введіть пароль",
+      "subtitle": "Введіть пароль аварійного виходу, щоб завершити цю сесію.",
+      "placeholder": "Пароль",
+      "error_required": "Потрібен пароль",
+      "end_button": "Завершити сесію"
+    },
+    "set_password": {
+      "title": "Встановити аварійний пароль",
+      "subtitle": "Твій Dom вимагає блокування сесії. Встанови пароль аварійного виходу (мін 4 символи).",
+      "placeholder": "Пароль (мін 4 симв.)",
+      "confirm_placeholder": "Підтвердьте пароль",
+      "error_min": "Пароль має містити щонайменше 4 символи",
+      "error_mismatch": "Паролі не збігаються",
+      "skip": "Пропустити lock",
+      "set": "Встановити пароль"
+    },
+    "warning": {
+      "title": "Активний максимальний lock",
+      "body": "Не можна закрити застосунок, поки активна сесія з максимальним lock. Спочатку завершіть сесію."
+    }
+  },
+  "toy": {
+    "empty_state": "НЕМАЄ АКТИВНОЇ СЕСІЇ ІГРАШКИ",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "Конст",
+      "pulse": "Пульс",
+      "wave": "Хвиля",
+      "random": "Вип.",
+      "edge": "Edge",
+      "reactive": "Реакт"
+    },
+    "quick": {
+      "punish": "ПОКАРАТИ",
+      "reward": "НАГОРОДА",
+      "edge": "EDGE"
+    }
+  }
+}

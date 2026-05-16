@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>GoonerLock Text Overlay</title>
+<style>
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-Bold.ttf') format('truetype'); font-weight: 700; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-Regular.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-Bold.ttf') format('truetype'); font-weight: 700; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-Regular.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'Share Tech Mono'; src: url('../fonts/ShareTechMono-Regular.ttf') format('truetype'); }
+  @font-face { font-family: 'Bebas Neue'; src: url('../fonts/BebasNeue-Regular.ttf') format('truetype'); }
+
+  html, body {
+    margin: 0; padding: 0;
+    width: 100vw; height: 100vh;
+    background: transparent !important;
+    overflow: hidden;
+    pointer-events: none;
+    cursor: none;
+    --text-color: #ffffff;
+    --stroke-color: #000000;
+    --stroke-width: 0px;
+    --text-font: 'Orbitron';
+    --text-weight: bold;
+    --accent-color: #FF003C;
+  }
+
+  #root {
+    position: absolute;
+    inset: 0;
+  }
+
+  .text-box {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--text-font), sans-serif;
+    font-weight: var(--text-weight);
+    color: var(--text-color);
+    word-break: break-word;
+    line-height: 1.0;
+    padding: 4px;
+    box-sizing: border-box;
+    white-space: pre-wrap;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Stroke is applied via -webkit-text-stroke since text-shadow stroking
+     looks clumsy at thin widths. Width comes from --stroke-width. */
+  .text-box {
+    -webkit-text-stroke: var(--stroke-width) var(--stroke-color);
+  }
+</style>
+<link rel="stylesheet" id="pack-css" href="text_packs/minimal.css" />
+</head>
+<body class="fx-none">
+<div id="root"></div>
+
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script>
+  'use strict';
+
+  let bridge = null;
+  let queuedBoxes = null;
+  let queuedStyle = null;
+
+  // Box state — keyed by track_id so we can reuse DOM nodes between frames.
+  const liveNodes = new Map();
+
+  function ensureNode(tid) {
+    let node = liveNodes.get(tid);
+    if (!node) {
+      node = document.createElement('div');
+      node.className = 'text-box';
+      node.dataset.tid = String(tid);
+      document.getElementById('root').appendChild(node);
+      liveNodes.set(tid, node);
+    }
+    return node;
+  }
+
+  function pruneNodes(seenTids) {
+    for (const [tid, node] of liveNodes.entries()) {
+      if (!seenTids.has(tid)) {
+        node.remove();
+        liveNodes.delete(tid);
+      }
+    }
+  }
+
+  // Public API — Python calls these via runJavaScript().
+
+  // Live-modifiable state — re-applied to every node on each frame so the
+  // CSS-variable inheritance gotcha (which lost font-family across nodes
+  // created AFTER applyStyle) can't bite us again.
+  let textScale = 1.0;
+  let currentFont = 'Orbitron';
+  let currentWeight = 'bold';
+
+  // Approx average glyph width as a fraction of font size, per font.
+  // Used by the auto-fit pass — values eyeballed from typical samples.
+  const FONT_AVG_GLYPH_RATIO = {
+    'Orbitron':         0.62,
+    'Rajdhani':         0.50,
+    'Share Tech Mono':  0.58,
+    'Bebas Neue':       0.40,
+  };
+
+  function fontFor(name) { return '"' + (name || 'Orbitron') + '", sans-serif'; }
+
+  function fitFontSize(boxW, boxH, text, font) {
+    // Conservative default: fill ~65% of height — leaves visual margin so
+    // descenders / glow don't slam against the bbox edge.  Then clamp by
+    // width based on the per-font glyph ratio so long phrases don't
+    // overflow horizontally.
+    const heightBased = Math.floor(boxH * 0.65 * textScale);
+    const len = Math.max(1, (text || '').length);
+    const ratio = FONT_AVG_GLYPH_RATIO[font] || 0.55;
+    const widthBased = Math.floor((boxW * 0.92) / (len * ratio) * textScale);
+    return Math.max(8, Math.min(160, Math.min(heightBased, widthBased)));
+  }
+
+  function applyFontToNode(node, b) {
+    node.style.fontFamily = fontFor(currentFont);
+    node.style.fontWeight = currentWeight;
+    if (b) {
+      node.style.fontSize = fitFontSize(b.w, b.h, b.text, currentFont) + 'px';
+    } else {
+      const w = parseFloat(node.style.width)  || 0;
+      const h = parseFloat(node.style.height) || 0;
+      const t = node.textContent || '';
+      if (w > 0 && h > 0) {
+        node.style.fontSize = fitFontSize(w, h, t, currentFont) + 'px';
+      }
+    }
+  }
+
+  window.applyStyle = function(style) {
+    if (!style || typeof style !== 'object') return;
+    const root = document.documentElement;
+    if (style.color) root.style.setProperty('--text-color', style.color);
+    if (style.strokeColor) root.style.setProperty('--stroke-color', style.strokeColor);
+    if ('stroke' in style) {
+      const px = style.stroke === 'thick' ? '3px' : style.stroke === 'thin' ? '1px' : '0px';
+      root.style.setProperty('--stroke-width', px);
+    }
+    if (style.font) currentFont = String(style.font);
+    if (style.weight) currentWeight = String(style.weight);
+    if (style.accent) root.style.setProperty('--accent-color', style.accent);
+    if (style.pack) {
+      const link = document.getElementById('pack-css');
+      const next = 'text_packs/' + String(style.pack).replace(/[^a-z0-9_]/gi, '') + '.css';
+      if (link.getAttribute('href') !== next) link.setAttribute('href', next);
+    }
+    if ('effect' in style) {
+      const fx = String(style.effect || 'none').replace(/[^a-z]/g, '');
+      document.body.className = 'fx-' + (fx || 'none');
+    }
+    if (typeof style.scale === 'number' && style.scale > 0) {
+      textScale = Math.max(0.2, Math.min(3.0, style.scale));
+    }
+    // Re-stamp every existing node with the new font/scale.
+    for (const [, node] of liveNodes) applyFontToNode(node, null);
+  };
+
+  window.applyBoxes = function(boxes) {
+    if (!Array.isArray(boxes)) return;
+    const seen = new Set();
+    for (const b of boxes) {
+      if (!b || typeof b !== 'object') continue;
+      const tid = Number(b.tid);
+      if (!Number.isFinite(tid)) continue;
+      seen.add(tid);
+      const node = ensureNode(tid);
+      // Position
+      node.style.left = b.x + 'px';
+      node.style.top = b.y + 'px';
+      node.style.width = b.w + 'px';
+      node.style.height = b.h + 'px';
+      const text = (b.text == null ? '' : String(b.text));
+      if (node.textContent !== text) node.textContent = text;
+      // Inline font + auto-fit per box (height- AND width-clamped).
+      applyFontToNode(node, b);
+    }
+    pruneNodes(seen);
+  };
+
+  // Fallback path: if Python pushes data before QWebChannel finishes
+  // wiring, we queue it and replay on connect.
+  function flushQueued() {
+    if (queuedStyle) { window.applyStyle(queuedStyle); queuedStyle = null; }
+    if (queuedBoxes) { window.applyBoxes(queuedBoxes); queuedBoxes = null; }
+  }
+
+  if (typeof QWebChannel !== 'undefined') {
+    new QWebChannel(qt.webChannelTransport, function(channel) {
+      bridge = channel.objects.textBridge;
+      flushQueued();
+    });
+  }
+</script>
+</body>
+</html>

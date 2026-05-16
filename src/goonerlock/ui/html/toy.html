@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoonerLock — Toys</title>
+<style>
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-ExtraBold.ttf'); font-weight: 800; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-Black.ttf'); font-weight: 900; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Share Tech Mono'; src: url('../fonts/ShareTechMono-Regular.ttf'); font-weight: 400; }
+
+  :root {
+    --cyber-red: #FF003C;
+    --cyber-red-dim: #CC0030;
+    --cyber-red-glow: rgba(255, 0, 60, 0.35);
+    --cyber-red-hot: #FF2D5B;
+    --cyber-cyan: #00F0FF;
+    --cyber-cyan-glow: rgba(0, 240, 255, 0.30);
+    --cyber-yellow: #FCE300;
+    --cyber-green: #00FF9C;
+    --bg-void: #06060B;
+    --bg-deep: #0A0A12;
+    --bg-card: #0D0D16;
+    --bg-input: #090910;
+    --border-dim: #151520;
+    --border-active: #252535;
+    --text-primary: #E8E8F0;
+    --text-secondary: #6A6A80;
+    --text-muted: #3A3A4A;
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: auto;
+    scrollbar-color: rgba(255, 0, 60, 0.15) transparent;
+  }
+  body::-webkit-scrollbar { width: 10px; }
+  body::-webkit-scrollbar-track { background: transparent; }
+  body::-webkit-scrollbar-thumb { background: rgba(255, 0, 60, 0.15); }
+
+  .content-area { padding: 14px 16px; }
+
+  .page-hero { text-align: center; margin-bottom: 20px; }
+  .toy-glyph {
+    font-size: 36px; line-height: 1; margin-bottom: 6px;
+    filter: drop-shadow(0 0 12px var(--cyber-red-glow));
+  }
+  .page-hero h1 {
+    font-family: var(--font-display);
+    font-size: 18px; font-weight: 800; letter-spacing: 8px;
+    color: var(--text-primary); text-transform: uppercase;
+  }
+  .page-hero .subtitle {
+    font-family: var(--font-mono); font-size: 9px; color: var(--cyber-red);
+    letter-spacing: 4px; margin-top: 4px;
+  }
+
+  .section-label {
+    display: flex; align-items: center; gap: 8px; margin: 14px 0 8px;
+  }
+  .section-num {
+    font-family: var(--font-mono); font-size: 9px; font-weight: 600;
+    color: var(--cyber-red); min-width: 16px;
+  }
+  .section-text {
+    font-family: var(--font-display); font-size: 9px; font-weight: 600;
+    letter-spacing: 4px; color: var(--text-secondary);
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .section-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--border-dim), transparent);
+  }
+  .section-tag {
+    font-family: var(--font-mono); font-size: 7px; color: var(--text-muted);
+    letter-spacing: 1px; padding: 2px 6px; border: 1px solid var(--border-dim);
+  }
+
+  .cyber-card {
+    background: var(--bg-card); padding: 14px; margin-bottom: 10px;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px,
+                       100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .cyber-card::before {
+    content: ''; position: absolute; inset: 0;
+    clip-path: inherit; border: 1px solid var(--border-dim);
+    pointer-events: none;
+  }
+  .cyber-card .accent-bar {
+    position: absolute; top: 0; left: 0; width: 50%; height: 2px;
+    background: linear-gradient(90deg, var(--cyber-red), transparent);
+  }
+
+  /* Devices list */
+  .device-row {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg-input); border: 1px solid var(--border-dim);
+    padding: 10px 12px; margin-bottom: 6px;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px,
+                       100% 100%, 4px 100%, 0 calc(100% - 4px));
+  }
+  .device-icon {
+    font-size: 18px; line-height: 1; min-width: 22px; text-align: center;
+  }
+  .device-info { flex: 1; min-width: 0; }
+  .device-name {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 11px; letter-spacing: 1px; color: var(--text-primary);
+  }
+  .device-meta {
+    font-family: var(--font-mono); font-size: 8px;
+    color: var(--text-muted); letter-spacing: 1px; margin-top: 2px;
+  }
+  .device-meta .ok { color: var(--cyber-green); }
+  .device-meta .bad { color: var(--cyber-red); }
+  .device-status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--text-muted);
+  }
+  .device-status-dot.connected {
+    background: var(--cyber-green);
+    box-shadow: 0 0 6px var(--cyber-green);
+  }
+  .device-actions { display: flex; gap: 4px; }
+
+  .device-empty {
+    padding: 18px; text-align: center;
+    font-family: var(--font-mono); font-size: 9px;
+    color: var(--text-muted); letter-spacing: 2px;
+  }
+
+  /* Pill grid */
+  .pill-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pill-grid.cols-3 .pill-item { flex: 1 1 calc(33.333% - 4px); min-width: 0; }
+  .pill-grid.cols-4 .pill-item { flex: 1 1 calc(25% - 4px); min-width: 0; }
+
+  .pill-item {
+    background: var(--bg-input); border: 1px solid var(--border-dim);
+    padding: 9px 6px; text-align: center; cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px,
+                       100% 100%, 4px 100%, 0 calc(100% - 4px));
+    transition: all 0.15s;
+  }
+  .pill-item:hover {
+    border-color: var(--cyber-red-dim); background: rgba(255, 0, 60, 0.05);
+  }
+  .pill-item.sel-red {
+    border-color: var(--cyber-red); background: rgba(255, 0, 60, 0.12);
+    box-shadow: inset 0 0 12px rgba(255, 0, 60, 0.15);
+  }
+  .pill-icon {
+    font-size: 16px; line-height: 1; margin-bottom: 4px;
+    color: var(--text-secondary);
+  }
+  .pill-item.sel-red .pill-icon { color: var(--cyber-red); }
+  .pill-label {
+    font-family: var(--font-mono); font-size: 8px;
+    letter-spacing: 1.5px; color: var(--text-muted); text-transform: uppercase;
+  }
+  .pill-item.sel-red .pill-label { color: var(--cyber-red); }
+
+  /* Slider */
+  .slider-row {
+    display: flex; align-items: center; gap: 12px; margin-top: 4px;
+  }
+  .slider-label {
+    font-family: var(--font-mono); font-size: 8px; letter-spacing: 2px;
+    color: var(--text-muted); min-width: 70px;
+  }
+  .slider {
+    flex: 1; height: 28px; appearance: none;
+    background: transparent; cursor: pointer;
+  }
+  .slider::-webkit-slider-runnable-track {
+    height: 4px; background: var(--bg-input); border: 1px solid var(--border-dim);
+  }
+  .slider::-webkit-slider-thumb {
+    appearance: none; width: 14px; height: 14px;
+    background: var(--cyber-red); border-radius: 0;
+    margin-top: -6px; cursor: pointer;
+    box-shadow: 0 0 6px var(--cyber-red-glow);
+  }
+  .slider-value {
+    font-family: var(--font-display); font-weight: 700; font-size: 16px;
+    color: var(--cyber-red); min-width: 32px; text-align: right;
+    letter-spacing: 1px;
+  }
+
+  /* Param grid for pattern-specific inputs */
+  .param-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;
+  }
+  .param-cell {
+    background: var(--bg-input); border: 1px solid var(--border-dim);
+    padding: 8px 10px;
+    clip-path: polygon(0 0, calc(100% - 3px) 0, 100% 3px,
+                       100% 100%, 3px 100%, 0 calc(100% - 3px));
+  }
+  .param-label {
+    font-family: var(--font-mono); font-size: 7px; letter-spacing: 2px;
+    color: var(--text-muted); text-transform: uppercase;
+  }
+  .param-input {
+    width: 100%; background: transparent; border: none;
+    color: var(--text-primary); font-family: var(--font-display);
+    font-weight: 700; font-size: 14px; padding: 2px 0; outline: none;
+  }
+  .param-input:focus { color: var(--cyber-red); }
+
+  /* Toggle row */
+  .toggle-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px;
+    background: var(--bg-input); border: 1px solid var(--border-dim);
+    margin-bottom: 8px;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px,
+                       100% 100%, 4px 100%, 0 calc(100% - 4px));
+    cursor: pointer; transition: all 0.15s;
+  }
+  .toggle-row:hover { border-color: var(--cyber-red-dim); }
+  .toggle-box {
+    width: 14px; height: 14px;
+    border: 1px solid var(--border-active);
+    background: var(--bg-void);
+    position: relative;
+  }
+  .toggle-row.on .toggle-box { border-color: var(--cyber-red); }
+  .toggle-row.on .toggle-box::after {
+    content: ''; position: absolute; inset: 2px;
+    background: var(--cyber-red); box-shadow: 0 0 6px var(--cyber-red-glow);
+  }
+  .toggle-label {
+    font-family: var(--font-display); font-weight: 600; font-size: 10px;
+    letter-spacing: 2px; color: var(--text-secondary); text-transform: uppercase;
+    flex: 1;
+  }
+  .toggle-row.on .toggle-label { color: var(--text-primary); }
+
+  /* Buttons */
+  .btn {
+    background: transparent; border: 1px solid var(--border-active);
+    color: var(--text-secondary); padding: 8px 16px;
+    font-family: var(--font-mono); font-size: 9px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px,
+                       100% 100%, 4px 100%, 0 calc(100% - 4px));
+    transition: all 0.15s;
+  }
+  .btn:hover {
+    border-color: var(--cyber-red); color: var(--cyber-red);
+    background: rgba(255, 0, 60, 0.05);
+  }
+  .btn.small { padding: 5px 10px; font-size: 8px; }
+  .btn.primary {
+    background: var(--cyber-red); color: var(--bg-void); border-color: var(--cyber-red);
+  }
+  .btn.primary:hover {
+    background: var(--cyber-red-hot); color: var(--bg-void);
+  }
+  .btn.danger { border-color: var(--cyber-red); color: var(--cyber-red); }
+  .btn.danger:hover { background: var(--cyber-red); color: var(--bg-void); }
+
+  .release-banner {
+    margin: 14px 0; padding: 14px;
+    background: rgba(255, 0, 60, 0.08);
+    border: 1px solid var(--cyber-red);
+    text-align: center;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px,
+                       100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .release-banner .release-title {
+    font-family: var(--font-display); font-weight: 800; font-size: 11px;
+    letter-spacing: 4px; color: var(--cyber-red); margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .release-banner .release-sub {
+    font-family: var(--font-mono); font-size: 8px;
+    color: var(--text-muted); letter-spacing: 1.5px; margin-bottom: 10px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(6, 6, 11, 0.85);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; backdrop-filter: blur(6px);
+  }
+  .modal-backdrop.shown { display: flex; }
+  .modal {
+    background: var(--bg-card); border: 1px solid var(--cyber-red);
+    width: 320px; padding: 18px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px,
+                       100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .modal h2 {
+    font-family: var(--font-display); font-weight: 800; font-size: 12px;
+    letter-spacing: 4px; color: var(--cyber-red); margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .modal-row { margin-bottom: 10px; }
+  .modal-row label {
+    display: block; font-family: var(--font-mono); font-size: 8px;
+    letter-spacing: 2px; color: var(--text-muted);
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+  .modal-row input, .modal-row select {
+    width: 100%; padding: 8px 10px;
+    background: var(--bg-input); border: 1px solid var(--border-dim);
+    color: var(--text-primary); font-family: var(--font-display);
+    font-size: 12px; outline: none;
+  }
+  .modal-row input:focus, .modal-row select:focus {
+    border-color: var(--cyber-red);
+  }
+  .modal-actions {
+    display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;
+  }
+  .modal-help {
+    font-family: var(--font-mono); font-size: 7px; color: var(--text-muted);
+    letter-spacing: 1px; margin-top: 4px; line-height: 1.5;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="content-area">
+
+  <div class="page-hero">
+    <div class="toy-glyph">⚡</div>
+    <h1>TOYS</h1>
+    <div class="subtitle">// BLE TELEMETRY</div>
+  </div>
+
+  <!-- ── 01 Devices ───────────────────────── -->
+  <div class="section-label">
+    <div class="section-num">01</div>
+    <div class="section-text">Devices</div>
+    <div class="section-line"></div>
+    <div class="section-tag" id="device-count">0 PAIRED</div>
+  </div>
+
+  <div class="cyber-card">
+    <div class="accent-bar"></div>
+    <div id="devices-list">
+      <div class="device-empty">NO DEVICES PAIRED</div>
+    </div>
+    <div style="margin-top: 12px;">
+      <button class="btn primary" id="btn-add-device" style="width: 100%; padding: 12px;">
+        + ADD DEVICE
+      </button>
+      <div style="font-family: var(--font-mono); font-size: 8px; letter-spacing: 1.5px;
+                  color: var(--text-muted); text-align: center; margin-top: 6px;">
+        // ~750 Supported Toys
+      </div>
+    </div>
+    <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border-dim);
+                font-family: var(--font-mono); font-size: 8px; letter-spacing: 1.5px;
+                color: var(--text-muted); text-align: center;">
+      Need chastity locking?
+      <a href="#" id="btn-add-cellmate"
+         style="color: var(--cyber-red); text-decoration: none; margin-left: 4px;">
+        Add Cellmate (chastity) →
+      </a>
+    </div>
+    <!-- Mocks: hidden in production, surfaced when ?debug=1 in URL. -->
+    <div id="debug-add-row" style="display: none; margin-top: 10px;
+                font-family: var(--font-mono); font-size: 8px; letter-spacing: 1.5px;
+                color: var(--text-muted); text-align: center;">
+      Debug:
+      <a href="#" class="debug-add" data-kind="mock_vibrator"
+         style="color: var(--cyber-cyan); margin: 0 4px;">+ Mock Vibe</a>
+      <a href="#" class="debug-add" data-kind="mock_diamo"
+         style="color: var(--cyber-cyan); margin: 0 4px;">+ Mock Diamo</a>
+      <a href="#" class="debug-add" data-kind="mock_cellmate"
+         style="color: var(--cyber-cyan); margin: 0 4px;">+ Mock Cellmate</a>
+    </div>
+  </div>
+
+  <div class="device-empty" style="margin-top: 14px; line-height: 1.6;">
+    // PATTERN, LEVEL, AND CHASTITY CONFIG ARE ON THE WOLF TAB.<br>
+    // ENABLE DEVICE = YES THERE TO ARM A TOY SESSION.<br>
+    // LIVE COMMANDS ARE TUNED FROM THE WOLF TAB DURING A SESSION.
+  </div>
+
+  <div style="height: 40px;"></div>
+</div>
+
+<!-- Old config sections retained as hidden DOM stubs so existing JS
+     that touches them (param push, state restore) doesn't ReferenceError.
+     They are display:none and contribute nothing visually. -->
+<div style="display:none">
+  <!-- Hidden 02 Pattern ─────────────────────── -->
+  <div class="section-label">
+    <div class="section-num">02</div>
+    <div class="section-text">Pattern</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="cyber-card">
+    <div class="accent-bar"></div>
+    <div class="pill-grid cols-4" id="pattern-grid">
+      <div class="pill-item sel-red" data-pattern="off">
+        <div class="pill-icon">⊘</div><div class="pill-label">Off</div>
+      </div>
+      <div class="pill-item" data-pattern="constant">
+        <div class="pill-icon">═</div><div class="pill-label">Constant</div>
+      </div>
+      <div class="pill-item" data-pattern="pulse">
+        <div class="pill-icon">▮▯</div><div class="pill-label">Pulse</div>
+      </div>
+      <div class="pill-item" data-pattern="wave">
+        <div class="pill-icon">∿</div><div class="pill-label">Wave</div>
+      </div>
+      <div class="pill-item" data-pattern="random">
+        <div class="pill-icon">?</div><div class="pill-label">Random</div>
+      </div>
+      <div class="pill-item" data-pattern="edge">
+        <div class="pill-icon">▲</div><div class="pill-label">Edge</div>
+      </div>
+      <div class="pill-item" data-pattern="reactive">
+        <div class="pill-icon">⚡</div><div class="pill-label">Reactive</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 03 Level ─────────────────────────── -->
+  <div class="section-label">
+    <div class="section-num">03</div>
+    <div class="section-text">Base Level</div>
+    <div class="section-line"></div>
+    <div class="section-tag">0–20</div>
+  </div>
+  <div class="cyber-card">
+    <div class="accent-bar"></div>
+    <div class="slider-row">
+      <div class="slider-label">INTENSITY</div>
+      <input type="range" min="0" max="20" value="10" class="slider" id="level-slider">
+      <div class="slider-value" id="level-value">10</div>
+    </div>
+  </div>
+
+  <!-- ── 04 Pattern Params ────────────────── -->
+  <div class="section-label">
+    <div class="section-num">04</div>
+    <div class="section-text">Pattern Params</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="cyber-card">
+    <div class="accent-bar"></div>
+
+    <div id="params-pulse" class="param-grid hidden">
+      <div class="param-cell">
+        <div class="param-label">On (ms)</div>
+        <input class="param-input" type="number" id="pulse-on" value="1000" min="0">
+      </div>
+      <div class="param-cell">
+        <div class="param-label">Off (ms)</div>
+        <input class="param-input" type="number" id="pulse-off" value="1000" min="0">
+      </div>
+    </div>
+
+    <div id="params-wave" class="param-grid hidden">
+      <div class="param-cell">
+        <div class="param-label">Min</div>
+        <input class="param-input" type="number" id="wave-min" value="2" min="0" max="20">
+      </div>
+      <div class="param-cell">
+        <div class="param-label">Max</div>
+        <input class="param-input" type="number" id="wave-max" value="18" min="0" max="20">
+      </div>
+      <div class="param-cell" style="grid-column: span 2;">
+        <div class="param-label">Period (ms)</div>
+        <input class="param-input" type="number" id="wave-period" value="4000" min="100">
+      </div>
+    </div>
+
+    <div id="params-random" class="param-grid hidden">
+      <div class="param-cell">
+        <div class="param-label">Min</div>
+        <input class="param-input" type="number" id="random-min" value="0" min="0" max="20">
+      </div>
+      <div class="param-cell">
+        <div class="param-label">Max</div>
+        <input class="param-input" type="number" id="random-max" value="20" min="0" max="20">
+      </div>
+      <div class="param-cell" style="grid-column: span 2;">
+        <div class="param-label">Interval (ms)</div>
+        <input class="param-input" type="number" id="random-interval" value="2000" min="100">
+      </div>
+    </div>
+
+    <div id="params-edge" class="param-grid hidden">
+      <div class="param-cell">
+        <div class="param-label">Build (s)</div>
+        <input class="param-input" type="number" id="edge-build" value="30" min="0">
+      </div>
+      <div class="param-cell">
+        <div class="param-label">Peak (s)</div>
+        <input class="param-input" type="number" id="edge-peak" value="5" min="0">
+      </div>
+      <div class="param-cell" style="grid-column: span 2;">
+        <div class="param-label">Drop (s)</div>
+        <input class="param-input" type="number" id="edge-drop" value="15" min="0">
+      </div>
+    </div>
+
+    <div id="params-reactive" class="param-grid hidden">
+      <div class="param-cell">
+        <div class="param-label">Spike Level</div>
+        <input class="param-input" type="number" id="reactive-intensity" value="18" min="0" max="20">
+      </div>
+      <div class="param-cell">
+        <div class="param-label">Spike (ms)</div>
+        <input class="param-input" type="number" id="reactive-duration" value="5000" min="100">
+      </div>
+    </div>
+
+    <div id="params-empty" class="device-empty">NO PARAMS FOR THIS PATTERN</div>
+  </div>
+
+  <!-- ── 05 Chastity ──────────────────────── -->
+  <div class="section-label">
+    <div class="section-num">05</div>
+    <div class="section-text">Chastity</div>
+    <div class="section-line"></div>
+    <div class="section-tag" id="chastity-tag">NO LOCK DEVICE</div>
+  </div>
+  <div class="cyber-card">
+    <div class="accent-bar"></div>
+    <div class="toggle-row" id="lock-toggle" data-on="false">
+      <div class="toggle-box"></div>
+      <div class="toggle-label">LOCK AT SESSION START</div>
+    </div>
+    <div class="param-grid">
+      <div class="param-cell" style="grid-column: span 2;">
+        <div class="param-label">Hard Timeout (Hours) — Auto-Unlock Ceiling</div>
+        <input class="param-input" type="number" id="hard-timeout" value="24" min="1" max="168">
+      </div>
+    </div>
+  </div>
+
+  <!-- Release banner stub — manual release is now in the Wolf live panel. -->
+  <div class="release-banner hidden" id="release-banner">
+    <button class="btn danger" id="btn-release">UNLOCK NOW</button>
+  </div>
+
+  <!-- Test drive stub. -->
+  <div class="section-tag" id="test-drive-tag">IDLE</div>
+  <button class="btn" id="btn-test-drive-start">START TEST DRIVE</button>
+  <button class="btn hidden" id="btn-test-drive-stop">STOP TEST DRIVE</button>
+</div>
+
+<!-- ── Intiface flow modal ─────────────────── -->
+<div class="modal-backdrop" id="intiface-modal">
+  <div class="modal">
+    <h2>ADD DEVICE</h2>
+    <div class="modal-row" style="background: rgba(0, 240, 255, 0.05);
+         border: 1px solid var(--cyber-cyan); padding: 10px;">
+      <label style="color: var(--cyber-cyan);">// INTIFACE CENTRAL REQUIRED</label>
+      <div class="modal-help" style="line-height: 1.6;">
+        We use <strong>Intiface Central</strong> (free desktop app) to support
+        ~750 toys including Lovense, WeVibe, Kiiroo, Magic Motion, The Handy,
+        Satisfyer, etc.<br><br>
+        <strong>1.</strong> Install &amp; open Intiface Central<br>
+        <strong>2.</strong> Click <em>Start Server</em> in Intiface<br>
+        <strong>3.</strong> Pair your toy from inside Intiface<br>
+        <strong>4.</strong> Come back here and tap <strong>SCAN INTIFACE</strong>
+      </div>
+      <div style="display: flex; gap: 6px; margin-top: 10px;">
+        <button class="btn small" id="btn-open-intiface-site">DOWNLOAD INTIFACE</button>
+        <button class="btn small primary" id="btn-scan-intiface">SCAN INTIFACE</button>
+      </div>
+    </div>
+    <!-- Step 2 fields populate after a successful scan + device pick. -->
+    <div id="intiface-picked" style="display:none">
+      <div class="modal-row">
+        <label>Selected Device</label>
+        <input id="intiface-name" readonly>
+      </div>
+      <div class="modal-row">
+        <label>Nickname</label>
+        <input id="intiface-nickname" placeholder="What to call this toy">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn small" id="intiface-cancel">CANCEL</button>
+      <button class="btn small primary" id="intiface-confirm" disabled>SAVE</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Cellmate-specific modal (chastity only) ─────────────────── -->
+<div class="modal-backdrop" id="cellmate-modal">
+  <div class="modal">
+    <h2>ADD CELLMATE</h2>
+    <div class="modal-row" style="background: rgba(255, 0, 60, 0.08);
+         border: 1px solid var(--cyber-red); padding: 10px;">
+      <label style="color: var(--cyber-red);">⚠ SAFETY — READ FIRST</label>
+      <div class="modal-help" style="line-height: 1.6;">
+        Only the <strong>QIUI Cellmate v2</strong> (with the physical key port)
+        is supported.  v1 cannot be unlocked offline — do <strong>not</strong>
+        pair it here.<br><br>
+        Hardware self-release (the key port) is the consent floor.  Software
+        adds: hard timeout (24h auto-unlock), fail-open on BLE drop, manual
+        RELEASE button on the Wolf tab.
+      </div>
+    </div>
+    <div class="modal-row">
+      <label>Bluetooth Address</label>
+      <input id="cellmate-address" placeholder="AA:BB:CC:DD:EE:FF or UUID">
+    </div>
+    <div class="modal-row">
+      <label>Nickname</label>
+      <input id="cellmate-nickname" placeholder="e.g. Cellmate v2" value="Cellmate">
+    </div>
+    <div class="modal-row">
+      <label>Auth Token</label>
+      <input id="cellmate-token" placeholder="hex or ASCII from QIUI / FunChastity app">
+      <div class="modal-help">
+        Captured during your initial pairing in the official QIUI app.
+        Stays Sub-side; <strong>never</strong> carried over the wire.
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn small" id="cellmate-cancel">CANCEL</button>
+      <button class="btn small primary" id="cellmate-confirm">SAVE</button>
+    </div>
+  </div>
+</div>
+
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script>
+let bridge = null;
+let bindings = [];
+let liveState = null;
+let activePattern = 'off';
+
+new QWebChannel(qt.webChannelTransport, channel => {
+  bridge = channel.objects.bridge;
+  bridge.bindingsJson(s => { bindings = JSON.parse(s || '[]'); render(); });
+  bridge.toyStateChanged.connect(json => {
+    liveState = JSON.parse(json || 'null');
+    renderDevices();
+  });
+  bridge.testDriveStateChanged.connect(active => {
+    setTestDriveActive(!!active);
+  });
+});
+
+// ── Pattern selection ──
+document.querySelectorAll('#pattern-grid .pill-item').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('#pattern-grid .pill-item').forEach(p =>
+      p.classList.remove('sel-red')
+    );
+    el.classList.add('sel-red');
+    activePattern = el.dataset.pattern;
+    showParamsFor(activePattern);
+    if (bridge) bridge.setPatternLocal(activePattern);
+  });
+});
+
+function showParamsFor(p) {
+  ['pulse', 'wave', 'random', 'edge', 'reactive'].forEach(name => {
+    document.getElementById('params-' + name).classList.toggle('hidden', name !== p);
+  });
+  const hasParams = ['pulse', 'wave', 'random', 'edge', 'reactive'].includes(p);
+  document.getElementById('params-empty').classList.toggle('hidden', hasParams);
+}
+
+// ── Level slider ──
+const levelSlider = document.getElementById('level-slider');
+const levelValue = document.getElementById('level-value');
+levelSlider.addEventListener('input', () => {
+  levelValue.textContent = levelSlider.value;
+  if (bridge) bridge.setLevelLocal(parseInt(levelSlider.value));
+});
+
+// ── Param change → push to controller ──
+function pushParams() {
+  const params = {
+    pulse_on_ms: parseInt(document.getElementById('pulse-on').value || 0),
+    pulse_off_ms: parseInt(document.getElementById('pulse-off').value || 0),
+    wave_min: parseInt(document.getElementById('wave-min').value || 0),
+    wave_max: parseInt(document.getElementById('wave-max').value || 0),
+    wave_period_ms: parseInt(document.getElementById('wave-period').value || 100),
+    random_min: parseInt(document.getElementById('random-min').value || 0),
+    random_max: parseInt(document.getElementById('random-max').value || 0),
+    random_interval_ms: parseInt(document.getElementById('random-interval').value || 100),
+    edge_build_secs: parseInt(document.getElementById('edge-build').value || 0),
+    edge_peak_secs: parseInt(document.getElementById('edge-peak').value || 0),
+    edge_drop_secs: parseInt(document.getElementById('edge-drop').value || 0),
+    reactive_intensity: parseInt(document.getElementById('reactive-intensity').value || 0),
+    reactive_duration_ms: parseInt(document.getElementById('reactive-duration').value || 100),
+    hard_timeout_secs: parseInt(document.getElementById('hard-timeout').value || 24) * 3600,
+  };
+  if (bridge) bridge.setParamsLocal(JSON.stringify(params));
+}
+document.querySelectorAll('.param-input').forEach(el =>
+  el.addEventListener('change', pushParams)
+);
+
+// ── Lock toggle ──
+const lockToggle = document.getElementById('lock-toggle');
+lockToggle.addEventListener('click', () => {
+  const on = lockToggle.dataset.on === 'true';
+  lockToggle.dataset.on = (!on).toString();
+  lockToggle.classList.toggle('on', !on);
+  if (bridge) bridge.setLockAtStartLocal(!on);
+});
+
+// ── RELEASE button ──
+document.getElementById('btn-release').addEventListener('click', () => {
+  if (confirm('Manual release will unlock all chastity devices NOW.  Continue?')) {
+    if (bridge) bridge.manualRelease();
+  }
+});
+
+// ── Test Drive ──
+let testDriveActive = false;
+const testStart = document.getElementById('btn-test-drive-start');
+const testStop = document.getElementById('btn-test-drive-stop');
+const testTag = document.getElementById('test-drive-tag');
+
+testStart.addEventListener('click', () => {
+  if (!bridge) return;
+  if (bindings.length === 0) {
+    alert('Add at least one device before test driving.');
+    return;
+  }
+  bridge.startTestDrive(activePattern, parseInt(levelSlider.value));
+});
+testStop.addEventListener('click', () => {
+  if (bridge) bridge.stopTestDrive();
+});
+
+function setTestDriveActive(active) {
+  testDriveActive = active;
+  testStart.classList.toggle('hidden', active);
+  testStop.classList.toggle('hidden', !active);
+  testTag.textContent = active ? 'ACTIVE' : 'IDLE';
+  testTag.style.color = active ? 'var(--cyber-green)' : 'var(--text-muted)';
+}
+
+// ── Intiface (primary) flow modal ──
+const intifaceModal = document.getElementById('intiface-modal');
+const intifacePicked = document.getElementById('intiface-picked');
+const intifaceName = document.getElementById('intiface-name');
+const intifaceNickname = document.getElementById('intiface-nickname');
+const intifaceConfirm = document.getElementById('intiface-confirm');
+
+document.getElementById('btn-add-device').addEventListener('click', () => {
+  // Reset modal state.
+  intifaceName.value = '';
+  intifaceNickname.value = '';
+  intifacePicked.style.display = 'none';
+  intifaceConfirm.disabled = true;
+  intifaceModal.classList.add('shown');
+});
+document.getElementById('intiface-cancel').addEventListener('click', () =>
+  intifaceModal.classList.remove('shown')
+);
+
+document.getElementById('btn-open-intiface-site').addEventListener('click', () => {
+  if (bridge && bridge.openExternalUrl) {
+    bridge.openExternalUrl('https://intiface.com/central/');
+  }
+});
+
+document.getElementById('btn-scan-intiface').addEventListener('click', () => {
+  if (!bridge) return;
+  bridge.scanIntiface(json => {
+    let result = null;
+    try { result = JSON.parse(json || '{}'); } catch (e) { return; }
+    if (result.error) { alert(result.error); return; }
+    const devs = result.devices || [];
+    if (devs.length === 0) {
+      alert('Intiface is running but no devices were found.\n\n'
+        + 'Make sure your toy is powered on, paired in Intiface Central, '
+        + 'and showing as connected there.');
+      return;
+    }
+    const lines = devs.map((d, i) =>
+      (i + 1) + '. ' + d.name +
+      (d.motor_count ? ' (' + d.motor_count + ' motor' + (d.motor_count === 1 ? '' : 's') + ')' : '') +
+      (d.has_battery ? '  ⚡' : '')
+    );
+    const choice = prompt('Found ' + devs.length + ' device(s):\n\n'
+      + lines.join('\n')
+      + '\n\nEnter number to add:');
+    const idx = parseInt(choice) - 1;
+    if (isNaN(idx) || idx < 0 || idx >= devs.length) return;
+    const picked = devs[idx];
+    intifaceName.value = picked.name;
+    intifaceNickname.value = picked.name;
+    intifacePicked.style.display = '';
+    intifaceConfirm.disabled = false;
+  });
+});
+
+intifaceConfirm.addEventListener('click', () => {
+  const payload = {
+    kind: 'buttplug_device',
+    address: intifaceName.value.trim(),
+    nickname: intifaceNickname.value.trim() || intifaceName.value.trim() || 'Toy',
+    auth_token: '',
+  };
+  if (!payload.address) { alert('Pick a device via SCAN INTIFACE first.'); return; }
+  if (bridge) bridge.addBinding(JSON.stringify(payload), result => {
+    const r = JSON.parse(result || '{}');
+    if (r.ok) {
+      bindings = r.bindings;
+      render();
+      intifaceModal.classList.remove('shown');
+    } else {
+      alert(r.error || 'Failed to add device');
+    }
+  });
+});
+
+// ── Cellmate (chastity) flow modal ──
+const cellmateModal = document.getElementById('cellmate-modal');
+
+document.getElementById('btn-add-cellmate').addEventListener('click', (ev) => {
+  ev.preventDefault();
+  document.getElementById('cellmate-address').value = '';
+  document.getElementById('cellmate-nickname').value = 'Cellmate';
+  document.getElementById('cellmate-token').value = '';
+  cellmateModal.classList.add('shown');
+});
+document.getElementById('cellmate-cancel').addEventListener('click', () =>
+  cellmateModal.classList.remove('shown')
+);
+document.getElementById('cellmate-confirm').addEventListener('click', () => {
+  const payload = {
+    kind: 'qiui_cellmate',
+    address: document.getElementById('cellmate-address').value.trim(),
+    nickname: document.getElementById('cellmate-nickname').value.trim() || 'Cellmate',
+    auth_token: document.getElementById('cellmate-token').value.trim(),
+  };
+  if (!payload.address) { alert('Bluetooth address is required.'); return; }
+  if (!payload.auth_token) {
+    alert('Cellmate requires the auth token from the QIUI app.');
+    return;
+  }
+  if (bridge) bridge.addBinding(JSON.stringify(payload), result => {
+    const r = JSON.parse(result || '{}');
+    if (r.ok) {
+      bindings = r.bindings;
+      render();
+      cellmateModal.classList.remove('shown');
+    } else {
+      alert(r.error || 'Failed to add Cellmate');
+    }
+  });
+});
+
+// ── Debug-gated mock pairing ──
+// URL ?debug=1 surfaces three quick-add links for the mock kinds so QA
+// can exercise the full pipeline without real hardware.
+if (new URLSearchParams(window.location.search).has('debug')) {
+  document.getElementById('debug-add-row').style.display = '';
+}
+document.querySelectorAll('.debug-add').forEach(el => {
+  el.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    const kind = el.dataset.kind;
+    const nickname = prompt('Mock device nickname?', kind.replace('mock_', 'Mock '));
+    if (!nickname) return;
+    const payload = {
+      kind: kind,
+      address: 'MOCK:' + Date.now(),
+      nickname: nickname,
+      auth_token: '',
+    };
+    if (bridge) bridge.addBinding(JSON.stringify(payload), result => {
+      const r = JSON.parse(result || '{}');
+      if (r.ok) { bindings = r.bindings; render(); }
+      else { alert(r.error || 'Failed to add mock'); }
+    });
+  });
+});
+
+// ── Rendering ──
+function render() {
+  renderDevices();
+  document.getElementById('device-count').textContent =
+    bindings.length + (bindings.length === 1 ? ' PAIRED' : ' PAIRED');
+  const hasChastity = bindings.some(b =>
+    b.kind === 'lovense_diamo' || b.kind === 'qiui_cellmate'
+  );
+  document.getElementById('chastity-tag').textContent =
+    hasChastity ? 'LOCK AVAILABLE' : 'NO LOCK DEVICE';
+  document.getElementById('release-banner').classList.toggle('hidden', !hasChastity);
+}
+function renderDevices() {
+  const list = document.getElementById('devices-list');
+  if (bindings.length === 0) {
+    list.innerHTML = '<div class="device-empty">NO DEVICES PAIRED</div>';
+    return;
+  }
+  // Build a state-by-address map from liveState if available.
+  const stateByAddr = {};
+  if (liveState && Array.isArray(liveState.devices)) {
+    liveState.devices.forEach(d => { stateByAddr[d.address] = d; });
+  }
+  list.innerHTML = bindings.map(b => {
+    const s = stateByAddr[b.address] || {};
+    const connected = !!s.connected;
+    const battery = (s.battery !== null && s.battery !== undefined)
+      ? s.battery + '% \uD83D\uDD0B' : '--';
+    const lockState = (s.locked === true) ? 'LOCKED' :
+                      (s.locked === false) ? 'OPEN' : '';
+    const icon = b.kind === 'qiui_cellmate' ? '\uD83D\uDD12' :
+                 b.kind === 'lovense_diamo' ? '\uD83D\uDD12' :
+                 '\u26A1';
+    return '<div class="device-row" data-address="' + escapeAttr(b.address) + '">' +
+      '<div class="device-icon">' + icon + '</div>' +
+      '<div class="device-info">' +
+        '<div class="device-name">' + escapeText(b.nickname) + '</div>' +
+        '<div class="device-meta">' +
+          (b.kind.replace('_', ' ').toUpperCase()) +
+          ' • ' + (connected ? '<span class="ok">CONNECTED</span>' : '<span class="bad">OFFLINE</span>') +
+          ' • ' + battery +
+          (lockState ? ' • ' + lockState : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="device-status-dot' + (connected ? ' connected' : '') + '"></div>' +
+      '<div class="device-actions">' +
+        '<button class="btn small" onclick="removeBinding(\'' + escapeAttr(b.address) + '\')">REMOVE</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function removeBinding(address) {
+  if (!confirm('Remove this device pairing?')) return;
+  if (bridge) bridge.removeBinding(address, result => {
+    const r = JSON.parse(result || '{}');
+    if (r.ok) { bindings = r.bindings; render(); }
+  });
+}
+
+function escapeText(s) {
+  return String(s || '').replace(/[<>&]/g, c =>
+    ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c])
+  );
+}
+function escapeAttr(s) {
+  return String(s || '').replace(/['"\\]/g, '');
+}
+</script>
+</body>
+</html>

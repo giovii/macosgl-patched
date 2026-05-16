@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "Avanti",
+    "back": "Indietro",
+    "skip": "Salta",
+    "cancel": "Annulla",
+    "ok": "OK",
+    "continue": "Continua",
+    "save": "Salva",
+    "close": "Chiudi",
+    "confirm": "Conferma",
+    "yes": "Sì",
+    "no": "No",
+    "minutes": "minuti",
+    "hours": "ore",
+    "days": "giorni"
+  },
+  "language": {
+    "picker_label": "Lingua",
+    "picker_hint": "Scegli la lingua per menu, dialoghi e tooltip. I nomi del brand e delle modalità restano in inglese.",
+    "intro_toast_title": "Lingua disponibile",
+    "intro_toast_body": "GoonerLock supporta ora {count} lingue. Scegli la tua o resta in inglese.",
+    "intro_toast_change": "Cambia",
+    "intro_toast_dismiss": "Resta in inglese"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Benvenuta",
+      "subtitle": "La configurazione richiede circa un minuto.",
+      "body": "GoonerLock gira interamente sulla tua macchina. Nulla dello schermo lascia il dispositivo — solo i metadati della sessione vengono condivisi con un partner accoppiato, e solo quando avvii una sessione.",
+      "language_label": "Lingua dell'app"
+    },
+    "permissions": {
+      "title": "Registrazione schermo",
+      "body": "GoonerLock necessita del permesso Registrazione Schermo per rilevare i target. macOS lo chiederà al primo scan. Puoi revocarlo in qualsiasi momento nelle Impostazioni di Sistema.",
+      "open_settings": "Apri Impostazioni di Sistema",
+      "granted": "Permesso concesso.",
+      "denied": "Permesso negato — la censura non funzionerà finché non lo concedi."
+    },
+    "username": {
+      "title": "Scegli un nome utente",
+      "subtitle": "Come i partner ti vedranno nell'accoppiamento.",
+      "placeholder": "il tuo nome",
+      "register_button": "Registra",
+      "error_taken": "Questo nome utente è già in uso.",
+      "error_invalid": "Usa 3–20 caratteri, solo lettere e numeri."
+    },
+    "benchmark": {
+      "title": "Calibrazione",
+      "subtitle": "Selezione del miglior preset di rilevamento per la tua macchina.",
+      "running": "Benchmark in corso…",
+      "complete": "Preset consigliato: {preset}",
+      "device_label": "Dispositivo: {device}",
+      "next_button": "Perfetto"
+    },
+    "targets": {
+      "title": "Cosa censurare",
+      "subtitle": "Tocca le categorie da rilevare e coprire. Modificabile in qualsiasi momento.",
+      "start_button": "Completa configurazione"
+    }
+  },
+  "home": {
+    "title": "HOME",
+    "subtitle": "// PANORAMICA SESSIONE",
+    "section": {
+      "identity": "Identità",
+      "session": "Sessione Attiva",
+      "doms": "Dom di fiducia"
+    },
+    "identity": {
+      "logged_in_as": "Connessa come",
+      "copy_username": "Copia nome utente",
+      "copied": "Copiato"
+    },
+    "session": {
+      "none_active": "Nessuna sessione attiva",
+      "none_active_hint": "Avviane una dalla scheda Wolf.",
+      "ends_in": "Termina tra",
+      "started_at": "Avviata {time}",
+      "remaining": "RIMANENTE",
+      "idle_tag": "INATTIVO",
+      "active_tag": "ATTIVO",
+      "lock_none": "NESSUN LOCK",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "Termina sessione",
+      "end_confirm_title": "Terminare la sessione?",
+      "end_confirm_body": "Il tuo lock verrà rilasciato immediatamente. Azione irreversibile.",
+      "challenge_active": "Sfida di gioco attiva",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "Nessun Dom di fiducia per ora.",
+      "empty_hint": "Accoppiati con un partner dalla scheda Pairing.",
+      "online": "online",
+      "offline": "offline",
+      "remove": "Rimuovi"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "LINGUA",
+      "current": "Lingua attuale",
+      "change_button": "Cambia"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "Controlli live",
+      "active_challenge": "Sfida attiva",
+      "monitor": "Monitor",
+      "detection_preset": "Preset di rilevamento",
+      "enable_device": "Abilita dispositivo",
+      "toy_pattern": "Schema del giocattolo",
+      "toy_level": "Livello del giocattolo",
+      "chastity": "Castità",
+      "targets": "Obiettivi",
+      "face_detection": "Rilevamento facciale",
+      "censor_style": "Stile di censura",
+      "reverse_censor": "Censura inversa",
+      "border": "Bordo",
+      "text_overlay": "Testo sovrapposto",
+      "beat_track": "Traccia ritmica",
+      "duration": "Durata",
+      "lock_level": "Livello di lock",
+      "game_challenge": "Sfida di gioco",
+      "game": "Gioco",
+      "metric": "Metrica",
+      "goal": "Obiettivo",
+      "stakes": "Posta in gioco",
+      "reward_mode": "Modalità premio"
+    },
+    "title": "LUPO SOLITARIO",
+    "initiate": "Avvia"
+  },
+  "dashboard": {
+    "title": "CRUSCOTTO",
+    "subtitle": "// CENTRO DI COMANDO",
+    "section": {
+      "profile": "Profilo",
+      "overview": "Panoramica",
+      "live_challenges": "Sfide live",
+      "live_toys": "Giocattoli live"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "Inserisci password",
+      "subtitle": "Inserisci la password d'uscita d'emergenza per terminare la sessione.",
+      "placeholder": "Password",
+      "error_required": "Password richiesta",
+      "end_button": "Termina sessione"
+    },
+    "set_password": {
+      "title": "Imposta password d'emergenza",
+      "subtitle": "Il tuo Dom richiede un blocco di sessione. Imposta una password d'uscita d'emergenza (min 4 caratteri).",
+      "placeholder": "Password (min 4 car.)",
+      "confirm_placeholder": "Conferma password",
+      "error_min": "La password deve contenere almeno 4 caratteri",
+      "error_mismatch": "Le password non corrispondono",
+      "skip": "Salta lock",
+      "set": "Imposta password"
+    },
+    "warning": {
+      "title": "Lock massimo attivo",
+      "body": "Non puoi chiudere l'app mentre una sessione con lock massimo è attiva. Termina prima la sessione."
+    }
+  },
+  "toy": {
+    "empty_state": "NESSUNA SESSIONE TOY",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "Cost.",
+      "pulse": "Pulsante",
+      "wave": "Onda",
+      "random": "Rand",
+      "edge": "Edge",
+      "reactive": "React"
+    },
+    "quick": {
+      "punish": "PUNIRE",
+      "reward": "PREMIA",
+      "edge": "EDGE"
+    }
+  }
+}

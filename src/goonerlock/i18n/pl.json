@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "Dalej",
+    "back": "Wstecz",
+    "skip": "Pomiń",
+    "cancel": "Anuluj",
+    "ok": "OK",
+    "continue": "Kontynuuj",
+    "save": "Zapisz",
+    "close": "Zamknij",
+    "confirm": "Potwierdź",
+    "yes": "Tak",
+    "no": "Nie",
+    "minutes": "minut",
+    "hours": "godzin",
+    "days": "dni"
+  },
+  "language": {
+    "picker_label": "Język",
+    "picker_hint": "Wybierz język menu, okien dialogowych i podpowiedzi. Nazwy marki i trybów pozostają po angielsku.",
+    "intro_toast_title": "Dostępne języki",
+    "intro_toast_body": "GoonerLock obsługuje teraz {count} języków. Wybierz swój lub zostań przy angielskim.",
+    "intro_toast_change": "Zmień",
+    "intro_toast_dismiss": "Zostań przy angielskim"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Witaj",
+      "subtitle": "Konfiguracja zajmuje około minuty.",
+      "body": "GoonerLock działa całkowicie na Twoim urządzeniu. Nic z ekranu nie opuszcza komputera — tylko metadane sesji są udostępniane sparowanemu partnerowi i tylko gdy rozpoczniesz sesję.",
+      "language_label": "Język aplikacji"
+    },
+    "permissions": {
+      "title": "Nagrywanie ekranu",
+      "body": "GoonerLock potrzebuje uprawnienia Nagrywanie Ekranu do wykrywania celów. macOS zapyta przy pierwszym skanowaniu. Możesz cofnąć w dowolnym momencie w Ustawieniach Systemowych.",
+      "open_settings": "Otwórz Ustawienia Systemowe",
+      "granted": "Uprawnienie przyznane.",
+      "denied": "Uprawnienie odrzucone — cenzura nie zadziała, dopóki nie zezwolisz."
+    },
+    "username": {
+      "title": "Wybierz nazwę użytkownika",
+      "subtitle": "Jak partnerzy zobaczą Cię przy parowaniu.",
+      "placeholder": "Twój nick",
+      "register_button": "Zarejestruj",
+      "error_taken": "Ta nazwa użytkownika jest zajęta.",
+      "error_invalid": "Użyj 3–20 znaków, tylko litery i cyfry."
+    },
+    "benchmark": {
+      "title": "Kalibracja",
+      "subtitle": "Wybieram najlepszy preset wykrywania dla Twojego komputera.",
+      "running": "Benchmark trwa…",
+      "complete": "Zalecany preset: {preset}",
+      "device_label": "Urządzenie: {device}",
+      "next_button": "Świetnie"
+    },
+    "targets": {
+      "title": "Co cenzurować",
+      "subtitle": "Wybierz kategorie do wykrywania i zakrywania. Można zmienić w dowolnym momencie.",
+      "start_button": "Zakończ konfigurację"
+    }
+  },
+  "home": {
+    "title": "STRONA GŁÓWNA",
+    "subtitle": "// PRZEGLĄD SESJI",
+    "section": {
+      "identity": "Tożsamość",
+      "session": "Aktywna Sesja",
+      "doms": "Zaufani Dom"
+    },
+    "identity": {
+      "logged_in_as": "Zalogowano jako",
+      "copy_username": "Kopiuj nazwę",
+      "copied": "Skopiowano"
+    },
+    "session": {
+      "none_active": "Brak aktywnej sesji",
+      "none_active_hint": "Rozpocznij w karcie Wolf.",
+      "ends_in": "Kończy się za",
+      "started_at": "Rozpoczęta {time}",
+      "remaining": "POZOSTAŁO",
+      "idle_tag": "BEZCZYNNY",
+      "active_tag": "AKTYWNY",
+      "lock_none": "BEZ LOCK",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "Zakończ sesję",
+      "end_confirm_title": "Zakończyć sesję?",
+      "end_confirm_body": "Twój lock zostanie natychmiast zwolniony. Nie można cofnąć.",
+      "challenge_active": "Wyzwanie gry aktywne",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "Brak zaufanych Dom.",
+      "empty_hint": "Sparuj z partnerem w karcie Pairing.",
+      "online": "online",
+      "offline": "offline",
+      "remove": "Usuń"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "JĘZYK",
+      "current": "Aktualny język",
+      "change_button": "Zmień"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "Sterowanie na żywo",
+      "active_challenge": "Aktywne wyzwanie",
+      "monitor": "Monitor",
+      "detection_preset": "Preset wykrywania",
+      "enable_device": "Włącz urządzenie",
+      "toy_pattern": "Wzór zabawki",
+      "toy_level": "Poziom zabawki",
+      "chastity": "Pas cnoty",
+      "targets": "Cele",
+      "face_detection": "Wykrywanie twarzy",
+      "censor_style": "Styl cenzury",
+      "reverse_censor": "Cenzura odwrotna",
+      "border": "Ramka",
+      "text_overlay": "Nakładka tekstowa",
+      "beat_track": "Ścieżka beatu",
+      "duration": "Czas trwania",
+      "lock_level": "Poziom lock",
+      "game_challenge": "Wyzwanie gry",
+      "game": "Gra",
+      "metric": "Metryka",
+      "goal": "Cel",
+      "stakes": "Stawka",
+      "reward_mode": "Tryb nagrody"
+    },
+    "title": "SAMOTNY WILK",
+    "initiate": "Rozpocznij"
+  },
+  "dashboard": {
+    "title": "PULPIT",
+    "subtitle": "// CENTRUM DOWODZENIA",
+    "section": {
+      "profile": "Profil",
+      "overview": "Przegląd",
+      "live_challenges": "Wyzwania na żywo",
+      "live_toys": "Zabawki na żywo"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "Wprowadź hasło",
+      "subtitle": "Wprowadź hasło awaryjne, aby zakończyć tę sesję.",
+      "placeholder": "Hasło",
+      "error_required": "Hasło wymagane",
+      "end_button": "Zakończ sesję"
+    },
+    "set_password": {
+      "title": "Ustaw hasło awaryjne",
+      "subtitle": "Twój Dom wymaga blokady sesji. Ustaw hasło awaryjne (min 4 znaki).",
+      "placeholder": "Hasło (min 4 znaki)",
+      "confirm_placeholder": "Potwierdź hasło",
+      "error_min": "Hasło musi mieć co najmniej 4 znaki",
+      "error_mismatch": "Hasła nie pasują",
+      "skip": "Pomiń lock",
+      "set": "Ustaw hasło"
+    },
+    "warning": {
+      "title": "Aktywny maksymalny lock",
+      "body": "Nie możesz zamknąć aplikacji, gdy sesja z maksymalnym lock jest aktywna. Najpierw zakończ sesję."
+    }
+  },
+  "toy": {
+    "empty_state": "BRAK AKTYWNEJ SESJI ZABAWKI",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "Stała",
+      "pulse": "Puls",
+      "wave": "Fala",
+      "random": "Los.",
+      "edge": "Edge",
+      "reactive": "React"
+    },
+    "quick": {
+      "punish": "UKARZ",
+      "reward": "NAGRODA",
+      "edge": "EDGE"
+    }
+  }
+}

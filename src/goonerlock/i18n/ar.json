@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "التالي",
+    "back": "رجوع",
+    "skip": "تخطي",
+    "cancel": "إلغاء",
+    "ok": "موافق",
+    "continue": "متابعة",
+    "save": "حفظ",
+    "close": "إغلاق",
+    "confirm": "تأكيد",
+    "yes": "نعم",
+    "no": "لا",
+    "minutes": "دقائق",
+    "hours": "ساعات",
+    "days": "أيام"
+  },
+  "language": {
+    "picker_label": "اللغة",
+    "picker_hint": "اختر لغة القوائم والحوارات والتلميحات. أسماء العلامة التجارية والأوضاع تبقى بالإنجليزية.",
+    "intro_toast_title": "اللغة متاحة",
+    "intro_toast_body": "يدعم GoonerLock الآن {count} لغة. اختر لغتك أو ابقَ بالإنجليزية.",
+    "intro_toast_change": "تغيير",
+    "intro_toast_dismiss": "البقاء بالإنجليزية"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "مرحباً",
+      "subtitle": "يستغرق الإعداد حوالي دقيقة.",
+      "body": "يعمل GoonerLock بالكامل على جهازك. لا شيء من شاشتك يغادر الجهاز — تتم مشاركة بيانات الجلسة فقط مع الشريك المقترن، وفقط عند بدء جلسة.",
+      "language_label": "لغة التطبيق"
+    },
+    "permissions": {
+      "title": "تسجيل الشاشة",
+      "body": "يحتاج GoonerLock إلى إذن تسجيل الشاشة لاكتشاف الأهداف. سيطلب macOS الإذن عند أول مسح. يمكنك إلغاء الإذن في أي وقت من إعدادات النظام.",
+      "open_settings": "فتح إعدادات النظام",
+      "granted": "تم منح الإذن.",
+      "denied": "تم رفض الإذن — لن يعمل التشويش حتى تمنح الوصول."
+    },
+    "username": {
+      "title": "اختر اسم مستخدم",
+      "subtitle": "كيف سيراك الشركاء عند الاقتران.",
+      "placeholder": "اسمك",
+      "register_button": "تسجيل",
+      "error_taken": "اسم المستخدم هذا مستخدم بالفعل.",
+      "error_invalid": "استخدم 3–20 حرفاً، حروف وأرقام فقط."
+    },
+    "benchmark": {
+      "title": "جاري المعايرة",
+      "subtitle": "اختيار أفضل إعداد كشف لجهازك.",
+      "running": "جاري تشغيل المعيار…",
+      "complete": "الإعداد الموصى به: {preset}",
+      "device_label": "الجهاز: {device}",
+      "next_button": "ممتاز"
+    },
+    "targets": {
+      "title": "ماذا يتم تشويشه",
+      "subtitle": "انقر على الفئات التي تريد كشفها وتغطيتها. قابل للتغيير في أي وقت.",
+      "start_button": "إنهاء الإعداد"
+    }
+  },
+  "home": {
+    "title": "الرئيسية",
+    "subtitle": "// نظرة عامة على الجلسة",
+    "section": {
+      "identity": "الهوية",
+      "session": "الجلسة النشطة",
+      "doms": "Dom موثوقون"
+    },
+    "identity": {
+      "logged_in_as": "مسجّل دخول كـ",
+      "copy_username": "نسخ اسم المستخدم",
+      "copied": "تم النسخ"
+    },
+    "session": {
+      "none_active": "لا توجد جلسة نشطة",
+      "none_active_hint": "ابدأ واحدة من تبويب Wolf.",
+      "ends_in": "تنتهي خلال",
+      "started_at": "بدأت {time}",
+      "remaining": "متبقي",
+      "idle_tag": "خامل",
+      "active_tag": "نشط",
+      "lock_none": "بدون LOCK",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "إنهاء الجلسة",
+      "end_confirm_title": "إنهاء الجلسة؟",
+      "end_confirm_body": "سيتم تحرير القفل فوراً. لا يمكن التراجع.",
+      "challenge_active": "تحدي اللعبة نشط",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "لا يوجد Dom موثوقون بعد.",
+      "empty_hint": "اقترن بشريك من تبويب Pairing.",
+      "online": "متصل",
+      "offline": "غير متصل",
+      "remove": "إزالة"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "اللغة",
+      "current": "اللغة الحالية",
+      "change_button": "تغيير"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "تحكم مباشر",
+      "active_challenge": "تحدي نشط",
+      "monitor": "الشاشة",
+      "detection_preset": "إعداد الكشف",
+      "enable_device": "تفعيل الجهاز",
+      "toy_pattern": "نمط اللعبة",
+      "toy_level": "مستوى اللعبة",
+      "chastity": "العفة",
+      "targets": "الأهداف",
+      "face_detection": "كشف الوجه",
+      "censor_style": "نمط التشويش",
+      "reverse_censor": "تشويش معكوس",
+      "border": "الإطار",
+      "text_overlay": "تراكب النص",
+      "beat_track": "مقطع الإيقاع",
+      "duration": "المدة",
+      "lock_level": "مستوى Lock",
+      "game_challenge": "تحدي اللعبة",
+      "game": "لعبة",
+      "metric": "المقياس",
+      "goal": "الهدف",
+      "stakes": "المخاطر",
+      "reward_mode": "وضع المكافأة"
+    },
+    "title": "ذئب وحيد",
+    "initiate": "ابدأ"
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "subtitle": "// مركز القيادة",
+    "section": {
+      "profile": "الملف الشخصي",
+      "overview": "نظرة عامة",
+      "live_challenges": "تحديات مباشرة",
+      "live_toys": "ألعاب مباشرة"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "أدخل كلمة المرور",
+      "subtitle": "أدخل كلمة مرور الخروج الطارئة لإنهاء هذه الجلسة.",
+      "placeholder": "كلمة المرور",
+      "error_required": "كلمة المرور مطلوبة",
+      "end_button": "إنهاء الجلسة"
+    },
+    "set_password": {
+      "title": "تعيين كلمة مرور طارئة",
+      "subtitle": "يتطلب Dom قفل الجلسة. عيّن كلمة مرور خروج طارئة (4 أحرف على الأقل).",
+      "placeholder": "كلمة المرور (4 أحرف على الأقل)",
+      "confirm_placeholder": "تأكيد كلمة المرور",
+      "error_min": "يجب أن تتكون كلمة المرور من 4 أحرف على الأقل",
+      "error_mismatch": "كلمتا المرور غير متطابقتين",
+      "skip": "تخطي Lock",
+      "set": "تعيين كلمة المرور"
+    },
+    "warning": {
+      "title": "Lock الأقصى نشط",
+      "body": "لا يمكنك إغلاق التطبيق أثناء جلسة Lock الأقصى. أنه الجلسة أولاً."
+    }
+  },
+  "toy": {
+    "empty_state": "لا توجد جلسة لعبة نشطة",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "ثابت",
+      "pulse": "نبض",
+      "wave": "موجة",
+      "random": "عش.",
+      "edge": "Edge",
+      "reactive": "تفاعل"
+    },
+    "quick": {
+      "punish": "عقاب",
+      "reward": "مكافأة",
+      "edge": "EDGE"
+    }
+  }
+}

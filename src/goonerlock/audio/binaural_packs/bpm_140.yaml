@@ -1,0 +1,16 @@
+title: "140 BPM — Red Zone"
+display_order: 7
+sample: kick
+sample_rate: 44100
+output_filename: "bpm_140.flac"
+background_noise:
+  type: none
+  amplitude: 0.0
+
+# 140 BPM — heart rate is spiking, edge tempo.
+steps:
+  - type: stable
+    tempo_bpm: 140
+    duration: 1200
+    fade_in_duration: 6
+    fade_out_duration: 6

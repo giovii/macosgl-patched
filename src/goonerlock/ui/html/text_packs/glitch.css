@@ -1,0 +1,51 @@
+/* glitch — RGB-split chromatic aberration with steppy jitter. */
+
+.text-box {
+  color: var(--text-color);
+  text-shadow:
+    -2px 0 #ff0030,
+     2px 0 #00f0ff;
+  animation: gl-jitter 0.4s steps(4) infinite;
+}
+
+@keyframes gl-jitter {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-1px, 1px); }
+  50%  { transform: translate(2px, -1px); }
+  75%  { transform: translate(-1px, 0); }
+  100% { transform: translate(0, 0); }
+}
+
+body.fx-glow .text-box {
+  text-shadow:
+    -3px 0 #ff0030,
+     3px 0 #00f0ff,
+    0 0 12px #ffffff;
+}
+
+body.fx-pulse .text-box {
+  animation: gl-jitter 0.4s steps(4) infinite,
+             gl-glitch-pulse 1.0s ease-in-out infinite alternate;
+}
+@keyframes gl-glitch-pulse {
+  from { filter: hue-rotate(0deg) saturate(1.0); }
+  to   { filter: hue-rotate(45deg) saturate(1.6); }
+}
+
+body.fx-rotate .text-box {
+  animation: gl-jitter 0.4s steps(4) infinite,
+             gl-rotate 5s linear infinite;
+}
+@keyframes gl-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+body.fx-flicker .text-box {
+  animation: gl-jitter 0.4s steps(4) infinite,
+             gl-flicker 0.12s steps(2) infinite;
+}
+@keyframes gl-flicker {
+  from { opacity: 1.0; }
+  to   { opacity: 0.4; }
+}

@@ -1,0 +1,45 @@
+/* blackmetal — heavy black stroke, tight kerning, harsh white core. */
+
+.text-box {
+  color: #ffffff;
+  -webkit-text-stroke: 3px #000000;
+  letter-spacing: -0.04em;
+  text-shadow:
+    0 0 0 #000000,
+    2px 2px 0 #000000,
+    -2px -2px 0 #000000;
+  font-style: italic;
+}
+
+body.fx-glow .text-box {
+  -webkit-text-stroke: 4px #000000;
+  text-shadow:
+    0 0 8px #ffffff,
+    0 0 24px #aaaaaa,
+    2px 2px 0 #000000,
+    -2px -2px 0 #000000;
+}
+
+body.fx-pulse .text-box {
+  animation: bm-pulse 0.6s steps(2) infinite alternate;
+}
+@keyframes bm-pulse {
+  from { transform: scale(1.0); }
+  to   { transform: scale(1.06); }
+}
+
+body.fx-rotate .text-box {
+  animation: bm-rotate 3s ease-in-out infinite alternate;
+}
+@keyframes bm-rotate {
+  from { transform: rotate(-6deg); }
+  to   { transform: rotate(6deg); }
+}
+
+body.fx-flicker .text-box {
+  animation: bm-flicker 0.1s steps(2) infinite;
+}
+@keyframes bm-flicker {
+  from { opacity: 1.0; }
+  to   { opacity: 0.5; }
+}

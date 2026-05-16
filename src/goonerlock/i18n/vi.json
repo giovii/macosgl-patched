@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "Tiếp",
+    "back": "Quay lại",
+    "skip": "Bỏ qua",
+    "cancel": "Huỷ",
+    "ok": "OK",
+    "continue": "Tiếp tục",
+    "save": "Lưu",
+    "close": "Đóng",
+    "confirm": "Xác nhận",
+    "yes": "Có",
+    "no": "Không",
+    "minutes": "phút",
+    "hours": "giờ",
+    "days": "ngày"
+  },
+  "language": {
+    "picker_label": "Ngôn ngữ",
+    "picker_hint": "Chọn ngôn ngữ cho menu, hộp thoại và chú thích. Tên thương hiệu và chế độ giữ nguyên tiếng Anh.",
+    "intro_toast_title": "Có ngôn ngữ",
+    "intro_toast_body": "GoonerLock hiện hỗ trợ {count} ngôn ngữ. Chọn ngôn ngữ của bạn hoặc giữ tiếng Anh.",
+    "intro_toast_change": "Đổi",
+    "intro_toast_dismiss": "Giữ tiếng Anh"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Chào mừng",
+      "subtitle": "Cài đặt mất khoảng một phút.",
+      "body": "GoonerLock chạy hoàn toàn trên máy bạn. Không có gì trên màn hình rời khỏi thiết bị — chỉ metadata phiên được chia sẻ với đối tác đã ghép, và chỉ khi bạn bắt đầu phiên.",
+      "language_label": "Ngôn ngữ ứng dụng"
+    },
+    "permissions": {
+      "title": "Ghi màn hình",
+      "body": "GoonerLock cần quyền Ghi Màn hình để phát hiện mục tiêu. macOS sẽ hỏi ở lần quét đầu tiên. Bạn có thể thu hồi bất cứ lúc nào trong Cài đặt Hệ thống.",
+      "open_settings": "Mở Cài đặt Hệ thống",
+      "granted": "Đã cấp quyền.",
+      "denied": "Từ chối quyền — kiểm duyệt sẽ không hoạt động cho đến khi bạn cấp quyền."
+    },
+    "username": {
+      "title": "Chọn tên người dùng",
+      "subtitle": "Đối tác sẽ thấy bạn như thế nào khi ghép cặp.",
+      "placeholder": "tên của bạn",
+      "register_button": "Đăng ký",
+      "error_taken": "Tên người dùng này đã được sử dụng.",
+      "error_invalid": "Dùng 3–20 ký tự, chỉ chữ và số."
+    },
+    "benchmark": {
+      "title": "Đang hiệu chỉnh",
+      "subtitle": "Chọn preset phát hiện tốt nhất cho máy của bạn.",
+      "running": "Đang chạy benchmark…",
+      "complete": "Preset đề xuất: {preset}",
+      "device_label": "Thiết bị: {device}",
+      "next_button": "Tốt"
+    },
+    "targets": {
+      "title": "Cần kiểm duyệt gì",
+      "subtitle": "Chạm vào các danh mục muốn phát hiện và che. Có thể đổi bất cứ lúc nào.",
+      "start_button": "Hoàn tất cài đặt"
+    }
+  },
+  "home": {
+    "title": "TRANG CHỦ",
+    "subtitle": "// TỔNG QUAN PHIÊN",
+    "section": {
+      "identity": "Danh tính",
+      "session": "Phiên Đang Hoạt Động",
+      "doms": "Dom Tin Cậy"
+    },
+    "identity": {
+      "logged_in_as": "Đã đăng nhập",
+      "copy_username": "Sao chép tên",
+      "copied": "Đã sao chép"
+    },
+    "session": {
+      "none_active": "Không có phiên hoạt động",
+      "none_active_hint": "Bắt đầu từ tab Wolf.",
+      "ends_in": "Kết thúc trong",
+      "started_at": "Bắt đầu {time}",
+      "remaining": "CÒN LẠI",
+      "idle_tag": "NHÀN RỖI",
+      "active_tag": "HOẠT ĐỘNG",
+      "lock_none": "KHÔNG LOCK",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "Kết thúc phiên",
+      "end_confirm_title": "Kết thúc phiên?",
+      "end_confirm_body": "Lock của bạn sẽ được mở ngay lập tức. Không thể hoàn tác.",
+      "challenge_active": "Thử thách game đang chạy",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "Chưa có Dom tin cậy nào.",
+      "empty_hint": "Ghép cặp với đối tác trong tab Pairing.",
+      "online": "trực tuyến",
+      "offline": "ngoại tuyến",
+      "remove": "Xoá"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "NGÔN NGỮ",
+      "current": "Ngôn ngữ hiện tại",
+      "change_button": "Đổi"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "Điều khiển trực tiếp",
+      "active_challenge": "Thử thách đang chạy",
+      "monitor": "Màn hình",
+      "detection_preset": "Preset phát hiện",
+      "enable_device": "Bật thiết bị",
+      "toy_pattern": "Mẫu đồ chơi",
+      "toy_level": "Mức đồ chơi",
+      "chastity": "Chastity",
+      "targets": "Mục tiêu",
+      "face_detection": "Nhận diện khuôn mặt",
+      "censor_style": "Kiểu kiểm duyệt",
+      "reverse_censor": "Kiểm duyệt ngược",
+      "border": "Viền",
+      "text_overlay": "Lớp văn bản",
+      "beat_track": "Track nhịp",
+      "duration": "Thời lượng",
+      "lock_level": "Mức Lock",
+      "game_challenge": "Thử thách game",
+      "game": "Game",
+      "metric": "Chỉ số",
+      "goal": "Mục tiêu",
+      "stakes": "Cược",
+      "reward_mode": "Chế độ thưởng"
+    },
+    "title": "SÓI ĐƠN ĐỘC",
+    "initiate": "Bắt đầu"
+  },
+  "dashboard": {
+    "title": "BẢNG ĐIỀU KHIỂN",
+    "subtitle": "// TRUNG TÂM CHỈ HUY",
+    "section": {
+      "profile": "Hồ sơ",
+      "overview": "Tổng quan",
+      "live_challenges": "Thử thách trực tiếp",
+      "live_toys": "Đồ chơi trực tiếp"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "Nhập mật khẩu",
+      "subtitle": "Nhập mật khẩu thoát khẩn cấp để kết thúc phiên này.",
+      "placeholder": "Mật khẩu",
+      "error_required": "Cần nhập mật khẩu",
+      "end_button": "Kết thúc phiên"
+    },
+    "set_password": {
+      "title": "Đặt mật khẩu khẩn cấp",
+      "subtitle": "Dom của bạn yêu cầu khoá phiên. Đặt mật khẩu thoát khẩn cấp (tối thiểu 4 ký tự).",
+      "placeholder": "Mật khẩu (tối thiểu 4 ký tự)",
+      "confirm_placeholder": "Xác nhận mật khẩu",
+      "error_min": "Mật khẩu phải có ít nhất 4 ký tự",
+      "error_mismatch": "Mật khẩu không khớp",
+      "skip": "Bỏ qua Lock",
+      "set": "Đặt mật khẩu"
+    },
+    "warning": {
+      "title": "Max Lock đang chạy",
+      "body": "Bạn không thể đóng app khi phiên Max Lock đang chạy. Kết thúc phiên trước."
+    }
+  },
+  "toy": {
+    "empty_state": "KHÔNG CÓ PHIÊN ĐỒ CHƠI HOẠT ĐỘNG",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "Const",
+      "pulse": "Pulse",
+      "wave": "Sóng",
+      "random": "Rand",
+      "edge": "Edge",
+      "reactive": "React"
+    },
+    "quick": {
+      "punish": "PHẠT",
+      "reward": "THƯỞNG",
+      "edge": "EDGE"
+    }
+  }
+}

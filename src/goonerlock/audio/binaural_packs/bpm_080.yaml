@@ -1,0 +1,16 @@
+title: "80 BPM — Daily Driver"
+display_order: 4
+sample: kick
+sample_rate: 44100
+output_filename: "bpm_080.flac"
+background_noise:
+  type: none
+  amplitude: 0.0
+
+# 80 BPM steady — the comfortable everyday cruise.
+steps:
+  - type: stable
+    tempo_bpm: 80
+    duration: 1200
+    fade_in_duration: 6
+    fade_out_duration: 6

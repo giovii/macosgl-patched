@@ -1,0 +1,43 @@
+/* ghost — soft translucent white, dreamy. */
+
+.text-box {
+  color: rgba(255, 255, 255, 0.45);
+  font-style: italic;
+  text-shadow:
+    0 0 18px rgba(255, 255, 255, 0.7),
+    0 0 50px rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.06em;
+}
+
+body.fx-glow .text-box {
+  text-shadow:
+    0 0 30px rgba(255, 255, 255, 0.9),
+    0 0 80px rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+body.fx-pulse .text-box {
+  animation: gh-pulse 2.0s ease-in-out infinite alternate;
+}
+@keyframes gh-pulse {
+  from { opacity: 0.4; transform: scale(0.96); }
+  to   { opacity: 0.95; transform: scale(1.04); }
+}
+
+body.fx-rotate .text-box {
+  animation: gh-rotate 6s ease-in-out infinite alternate;
+}
+@keyframes gh-rotate {
+  from { transform: rotate(-2deg) scale(0.98); }
+  to   { transform: rotate(2deg) scale(1.02); }
+}
+
+body.fx-flicker .text-box {
+  animation: gh-flicker 0.4s steps(3) infinite;
+}
+@keyframes gh-flicker {
+  0%   { opacity: 0.45; }
+  33%  { opacity: 0.75; }
+  66%  { opacity: 0.25; }
+  100% { opacity: 0.45; }
+}

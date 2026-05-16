@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "次へ",
+    "back": "戻る",
+    "skip": "スキップ",
+    "cancel": "キャンセル",
+    "ok": "OK",
+    "continue": "続ける",
+    "save": "保存",
+    "close": "閉じる",
+    "confirm": "確認",
+    "yes": "はい",
+    "no": "いいえ",
+    "minutes": "分",
+    "hours": "時間",
+    "days": "日"
+  },
+  "language": {
+    "picker_label": "言語",
+    "picker_hint": "メニュー、ダイアログ、ツールチップの言語を選択してください。ブランド名とモード名は英語のままです。",
+    "intro_toast_title": "言語を選べます",
+    "intro_toast_body": "GoonerLock は {count} 言語に対応しました。お好みの言語を選ぶか、英語のままご利用ください。",
+    "intro_toast_change": "変更する",
+    "intro_toast_dismiss": "英語のまま"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "ようこそ",
+      "subtitle": "セットアップは約1分です。",
+      "body": "GoonerLock はあなたのマシン上で完結します。画面の内容はデバイスから外に出ません — ペアリングしたパートナーと共有されるのはセッション情報のみで、それもセッションを開始したときだけです。",
+      "language_label": "アプリの言語"
+    },
+    "permissions": {
+      "title": "画面収録",
+      "body": "GoonerLock が画面上のターゲットを検出するには、画面収録の権限が必要です。初回スキャン時に macOS が確認します。システム設定からいつでも取り消せます。",
+      "open_settings": "システム設定を開く",
+      "granted": "権限が許可されました。",
+      "denied": "権限が拒否されました — 許可するまで検閲は動作しません。"
+    },
+    "username": {
+      "title": "ユーザー名を選択",
+      "subtitle": "ペアリング時にパートナーに表示される名前です。",
+      "placeholder": "ユーザー名",
+      "register_button": "登録",
+      "error_taken": "このユーザー名はすでに使用されています。",
+      "error_invalid": "3〜20文字、英数字のみ使用できます。"
+    },
+    "benchmark": {
+      "title": "キャリブレーション中",
+      "subtitle": "お使いのマシンに最適な検出プリセットを選択しています。",
+      "running": "ベンチマーク実行中…",
+      "complete": "推奨プリセット: {preset}",
+      "device_label": "デバイス: {device}",
+      "next_button": "OK"
+    },
+    "targets": {
+      "title": "検閲対象",
+      "subtitle": "検出して隠したいカテゴリーをタップしてください。後からいつでも変更できます。",
+      "start_button": "セットアップ完了"
+    }
+  },
+  "home": {
+    "title": "ホーム",
+    "subtitle": "// セッション概要",
+    "section": {
+      "identity": "アイデンティティ",
+      "session": "アクティブセッション",
+      "doms": "信頼する Dom"
+    },
+    "identity": {
+      "logged_in_as": "ログイン中",
+      "copy_username": "ユーザー名をコピー",
+      "copied": "コピーしました"
+    },
+    "session": {
+      "none_active": "アクティブなセッションはありません",
+      "none_active_hint": "Wolf タブから開始してください。",
+      "ends_in": "残り",
+      "started_at": "開始: {time}",
+      "remaining": "残り時間",
+      "idle_tag": "待機中",
+      "active_tag": "実行中",
+      "lock_none": "ロックなし",
+      "lock_soft": "ソフトロック",
+      "lock_hard": "ハードロック",
+      "lock_max": "マックスロック",
+      "end_button": "セッションを終了",
+      "end_confirm_title": "セッションを終了しますか?",
+      "end_confirm_body": "ロックは即座に解除されます。元に戻せません。",
+      "challenge_active": "ゲームチャレンジ進行中",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "信頼する Dom はまだいません。",
+      "empty_hint": "Pairing タブからパートナーとペアリングしてください。",
+      "online": "オンライン",
+      "offline": "オフライン",
+      "remove": "削除"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "言語",
+      "current": "現在の言語",
+      "change_button": "変更"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "ライブコントロール",
+      "active_challenge": "アクティブチャレンジ",
+      "monitor": "モニター",
+      "detection_preset": "検出プリセット",
+      "enable_device": "デバイスを有効化",
+      "toy_pattern": "トイパターン",
+      "toy_level": "トイレベル",
+      "chastity": "チェイスティ",
+      "targets": "ターゲット",
+      "face_detection": "顔認識",
+      "censor_style": "検閲スタイル",
+      "reverse_censor": "反転検閲",
+      "border": "ボーダー",
+      "text_overlay": "テキストオーバーレイ",
+      "beat_track": "ビートトラック",
+      "duration": "時間",
+      "lock_level": "Lockレベル",
+      "game_challenge": "ゲームチャレンジ",
+      "game": "ゲーム",
+      "metric": "メトリック",
+      "goal": "目標",
+      "stakes": "賭け金",
+      "reward_mode": "報酬モード"
+    },
+    "title": "一匹狼",
+    "initiate": "開始"
+  },
+  "dashboard": {
+    "title": "ダッシュボード",
+    "subtitle": "// コマンドセンター",
+    "section": {
+      "profile": "プロフィール",
+      "overview": "概要",
+      "live_challenges": "ライブチャレンジ",
+      "live_toys": "ライブトイ"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "パスワード入力",
+      "subtitle": "このセッションを終了するには緊急パスワードを入力してください。",
+      "placeholder": "パスワード",
+      "error_required": "パスワードが必要です",
+      "end_button": "セッションを終了"
+    },
+    "set_password": {
+      "title": "緊急パスワードを設定",
+      "subtitle": "Dom はセッションロックを要求しています。緊急脱出パスワードを設定してください (4文字以上)。",
+      "placeholder": "パスワード (4文字以上)",
+      "confirm_placeholder": "パスワードを確認",
+      "error_min": "パスワードは4文字以上である必要があります",
+      "error_mismatch": "パスワードが一致しません",
+      "skip": "Lockをスキップ",
+      "set": "パスワード設定"
+    },
+    "warning": {
+      "title": "最大Lockがアクティブ",
+      "body": "最大Lockセッションがアクティブな間はアプリを閉じられません。先にセッションを終了してください。"
+    }
+  },
+  "toy": {
+    "empty_state": "アクティブなトイセッションなし",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "一定",
+      "pulse": "パルス",
+      "wave": "波",
+      "random": "ランダム",
+      "edge": "Edge",
+      "reactive": "リアクト"
+    },
+    "quick": {
+      "punish": "罰",
+      "reward": "報酬",
+      "edge": "EDGE"
+    }
+  }
+}

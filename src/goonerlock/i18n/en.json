@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "Next",
+    "back": "Back",
+    "skip": "Skip",
+    "cancel": "Cancel",
+    "ok": "OK",
+    "continue": "Continue",
+    "save": "Save",
+    "close": "Close",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "minutes": "minutes",
+    "hours": "hours",
+    "days": "days"
+  },
+  "language": {
+    "picker_label": "Language",
+    "picker_hint": "Pick the language for menus, dialogs, and tooltips. Brand and mode names stay in English.",
+    "intro_toast_title": "Language available",
+    "intro_toast_body": "GoonerLock now supports {count} languages. Pick yours, or stay in English.",
+    "intro_toast_change": "Change",
+    "intro_toast_dismiss": "Stay in English"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Welcome",
+      "subtitle": "Set-up takes about a minute.",
+      "body": "GoonerLock runs entirely on your machine. Nothing about your screen leaves the device — only session metadata is shared with a paired partner, and only when you start a session.",
+      "language_label": "Language for the app"
+    },
+    "permissions": {
+      "title": "Screen recording",
+      "body": "GoonerLock needs Screen Recording permission to detect targets on screen. macOS will prompt the first time it scans. You can revoke the permission any time in System Settings.",
+      "open_settings": "Open System Settings",
+      "granted": "Permission granted.",
+      "denied": "Permission denied — censoring will not work until you grant access."
+    },
+    "username": {
+      "title": "Choose a username",
+      "subtitle": "How partners will see you when pairing.",
+      "placeholder": "your handle",
+      "register_button": "Register",
+      "error_taken": "That username is already taken.",
+      "error_invalid": "Use 3–20 characters, letters and numbers only."
+    },
+    "benchmark": {
+      "title": "Calibrating",
+      "subtitle": "Picking the best detection preset for your machine.",
+      "running": "Running benchmark…",
+      "complete": "Recommended preset: {preset}",
+      "device_label": "Device: {device}",
+      "next_button": "Looks good"
+    },
+    "targets": {
+      "title": "What to censor",
+      "subtitle": "Tap the categories you want detected and covered. Change any time later.",
+      "start_button": "Finish set-up"
+    }
+  },
+  "home": {
+    "title": "HOME",
+    "subtitle": "// SESSION OVERVIEW",
+    "section": {
+      "identity": "Identity",
+      "session": "Active Session",
+      "doms": "Trusted Doms"
+    },
+    "identity": {
+      "logged_in_as": "Logged in as",
+      "copy_username": "Copy username",
+      "copied": "Copied"
+    },
+    "session": {
+      "none_active": "No active session",
+      "none_active_hint": "Start one from the Wolf tab.",
+      "ends_in": "Ends in",
+      "started_at": "Started {time}",
+      "remaining": "REMAINING",
+      "idle_tag": "IDLE",
+      "active_tag": "ACTIVE",
+      "lock_none": "NO LOCK",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "End session",
+      "end_confirm_title": "End session?",
+      "end_confirm_body": "Your lock will release immediately. This cannot be undone.",
+      "challenge_active": "Game challenge active",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "No trusted Doms yet.",
+      "empty_hint": "Pair with a partner from the Pairing tab.",
+      "online": "online",
+      "offline": "offline",
+      "remove": "Remove"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "LANGUAGE",
+      "current": "Current language",
+      "change_button": "Change"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "Live Controls",
+      "active_challenge": "Active Challenge",
+      "monitor": "Monitor",
+      "detection_preset": "Detection Preset",
+      "enable_device": "Enable Device",
+      "toy_pattern": "Toy Pattern",
+      "toy_level": "Toy Level",
+      "chastity": "Chastity",
+      "targets": "Targets",
+      "face_detection": "Face Detection",
+      "censor_style": "Censor Style",
+      "reverse_censor": "Reverse Censor",
+      "border": "Border",
+      "text_overlay": "Text Overlay",
+      "beat_track": "Beat Track",
+      "duration": "Duration",
+      "lock_level": "Lock Level",
+      "game_challenge": "Game Challenge",
+      "game": "Game",
+      "metric": "Metric",
+      "goal": "Goal",
+      "stakes": "Stakes",
+      "reward_mode": "Reward Mode"
+    },
+    "title": "LONE WOLF",
+    "initiate": "Initiate"
+  },
+  "dashboard": {
+    "title": "DASHBOARD",
+    "subtitle": "// COMMAND CENTRE",
+    "section": {
+      "profile": "Profile",
+      "overview": "Overview",
+      "live_challenges": "Live Challenges",
+      "live_toys": "Live Toys"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "Enter Password",
+      "subtitle": "Enter your emergency exit password to end this session.",
+      "placeholder": "Password",
+      "error_required": "Password required",
+      "end_button": "End Session"
+    },
+    "set_password": {
+      "title": "Set Emergency Password",
+      "subtitle": "Your Dom requires a session lock. Set an emergency exit password (min 4 characters).",
+      "placeholder": "Password (min 4 chars)",
+      "confirm_placeholder": "Confirm password",
+      "error_min": "Password must be at least 4 characters",
+      "error_mismatch": "Passwords do not match",
+      "skip": "Skip Lock",
+      "set": "Set Password"
+    },
+    "warning": {
+      "title": "Maximum Lock Active",
+      "body": "You cannot close the app while a maximum lock session is active. End the session first."
+    }
+  },
+  "toy": {
+    "empty_state": "NO ACTIVE TOY SESSION",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "Const",
+      "pulse": "Pulse",
+      "wave": "Wave",
+      "random": "Rand",
+      "edge": "Edge",
+      "reactive": "React"
+    },
+    "quick": {
+      "punish": "PUNISH",
+      "reward": "REWARD",
+      "edge": "EDGE"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+title: "180 BPM — GOONER GOD"
+display_order: 9
+sample: kick
+sample_rate: 44100
+output_filename: "bpm_180.flac"
+background_noise:
+  type: none
+  amplitude: 0.0
+
+# 180 BPM — ascended.  No mortal sustains this for long.
+steps:
+  - type: stable
+    tempo_bpm: 180
+    duration: 1200
+    fade_in_duration: 6
+    fade_out_duration: 6

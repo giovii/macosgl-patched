@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "下一步",
+    "back": "返回",
+    "skip": "略過",
+    "cancel": "取消",
+    "ok": "確定",
+    "continue": "繼續",
+    "save": "儲存",
+    "close": "關閉",
+    "confirm": "確認",
+    "yes": "是",
+    "no": "否",
+    "minutes": "分鐘",
+    "hours": "小時",
+    "days": "天"
+  },
+  "language": {
+    "picker_label": "語言",
+    "picker_hint": "為選單、對話框和工具提示選擇語言。品牌名和模式名保持英文。",
+    "intro_toast_title": "可選語言",
+    "intro_toast_body": "GoonerLock 現在支援 {count} 種語言。選擇你的語言或繼續使用英文。",
+    "intro_toast_change": "更改",
+    "intro_toast_dismiss": "保持英文"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "歡迎",
+      "subtitle": "設定大約需要一分鐘。",
+      "body": "GoonerLock 完全在你的裝置上執行。螢幕上的任何內容都不會離開裝置 —— 只有工作階段元資料會與已配對的夥伴共享,且僅在你開始工作階段時。",
+      "language_label": "應用程式語言"
+    },
+    "permissions": {
+      "title": "螢幕錄製",
+      "body": "GoonerLock 需要「螢幕錄製」權限來偵測目標。macOS 會在首次掃描時要求權限。隨時可以在系統設定中撤銷。",
+      "open_settings": "開啟系統設定",
+      "granted": "已授權。",
+      "denied": "權限被拒絕 —— 在你授權之前審查不會運作。"
+    },
+    "username": {
+      "title": "選擇使用者名稱",
+      "subtitle": "夥伴在配對時看到的名字。",
+      "placeholder": "你的名字",
+      "register_button": "註冊",
+      "error_taken": "該使用者名稱已被佔用。",
+      "error_invalid": "使用 3–20 個字元,僅限字母和數字。"
+    },
+    "benchmark": {
+      "title": "校準中",
+      "subtitle": "為你的裝置選擇最佳偵測預設。",
+      "running": "基準測試執行中…",
+      "complete": "推薦預設: {preset}",
+      "device_label": "裝置: {device}",
+      "next_button": "很好"
+    },
+    "targets": {
+      "title": "審查什麼",
+      "subtitle": "點擊你想偵測和遮蓋的類別。隨時可以更改。",
+      "start_button": "完成設定"
+    }
+  },
+  "home": {
+    "title": "首頁",
+    "subtitle": "// 工作階段概覽",
+    "section": {
+      "identity": "身份",
+      "session": "活躍工作階段",
+      "doms": "信任的 Dom"
+    },
+    "identity": {
+      "logged_in_as": "已登入為",
+      "copy_username": "複製使用者名稱",
+      "copied": "已複製"
+    },
+    "session": {
+      "none_active": "沒有活躍工作階段",
+      "none_active_hint": "從 Wolf 標籤頁開始。",
+      "ends_in": "結束於",
+      "started_at": "開始 {time}",
+      "remaining": "剩餘",
+      "idle_tag": "閒置",
+      "active_tag": "活躍",
+      "lock_none": "無 LOCK",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "結束工作階段",
+      "end_confirm_title": "結束工作階段?",
+      "end_confirm_body": "Lock 將立即釋放。無法撤銷。",
+      "challenge_active": "遊戲挑戰啟用",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "還沒有信任的 Dom。",
+      "empty_hint": "從 Pairing 標籤頁與夥伴配對。",
+      "online": "線上",
+      "offline": "離線",
+      "remove": "移除"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "語言",
+      "current": "目前語言",
+      "change_button": "更改"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "即時控制",
+      "active_challenge": "活躍挑戰",
+      "monitor": "顯示器",
+      "detection_preset": "偵測預設",
+      "enable_device": "啟用裝置",
+      "toy_pattern": "玩具模式",
+      "toy_level": "玩具強度",
+      "chastity": "貞操",
+      "targets": "目標",
+      "face_detection": "人臉偵測",
+      "censor_style": "審查樣式",
+      "reverse_censor": "反向審查",
+      "border": "邊框",
+      "text_overlay": "文字疊加",
+      "beat_track": "節拍音軌",
+      "duration": "時長",
+      "lock_level": "Lock 等級",
+      "game_challenge": "遊戲挑戰",
+      "game": "遊戲",
+      "metric": "指標",
+      "goal": "目標",
+      "stakes": "賭注",
+      "reward_mode": "獎勵模式"
+    },
+    "title": "孤狼",
+    "initiate": "開始"
+  },
+  "dashboard": {
+    "title": "儀表板",
+    "subtitle": "// 指揮中心",
+    "section": {
+      "profile": "個人資料",
+      "overview": "概覽",
+      "live_challenges": "即時挑戰",
+      "live_toys": "即時玩具"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "輸入密碼",
+      "subtitle": "輸入緊急退出密碼以結束此工作階段。",
+      "placeholder": "密碼",
+      "error_required": "需要密碼",
+      "end_button": "結束工作階段"
+    },
+    "set_password": {
+      "title": "設定緊急密碼",
+      "subtitle": "你的 Dom 要求工作階段鎖。設定緊急退出密碼 (至少 4 個字元)。",
+      "placeholder": "密碼 (至少 4 個字元)",
+      "confirm_placeholder": "確認密碼",
+      "error_min": "密碼至少 4 個字元",
+      "error_mismatch": "密碼不相符",
+      "skip": "跳過 Lock",
+      "set": "設定密碼"
+    },
+    "warning": {
+      "title": "最大 Lock 已啟用",
+      "body": "最大 Lock 工作階段啟用時無法關閉應用程式。請先結束工作階段。"
+    }
+  },
+  "toy": {
+    "empty_state": "沒有活躍玩具工作階段",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "恆定",
+      "pulse": "脈衝",
+      "wave": "波",
+      "random": "隨機",
+      "edge": "Edge",
+      "reactive": "反應"
+    },
+    "quick": {
+      "punish": "懲罰",
+      "reward": "獎勵",
+      "edge": "EDGE"
+    }
+  }
+}

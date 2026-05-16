@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "Suivant",
+    "back": "Précédent",
+    "skip": "Passer",
+    "cancel": "Annuler",
+    "ok": "OK",
+    "continue": "Continuer",
+    "save": "Enregistrer",
+    "close": "Fermer",
+    "confirm": "Confirmer",
+    "yes": "Oui",
+    "no": "Non",
+    "minutes": "minutes",
+    "hours": "heures",
+    "days": "jours"
+  },
+  "language": {
+    "picker_label": "Langue",
+    "picker_hint": "Choisis la langue des menus, dialogues et infobulles. Les noms de marque et de mode restent en anglais.",
+    "intro_toast_title": "Langue disponible",
+    "intro_toast_body": "GoonerLock prend désormais en charge {count} langues. Choisis la tienne ou reste en anglais.",
+    "intro_toast_change": "Changer",
+    "intro_toast_dismiss": "Rester en anglais"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Bienvenue",
+      "subtitle": "La configuration prend environ une minute.",
+      "body": "GoonerLock fonctionne entièrement sur ta machine. Rien de ton écran ne quitte l'appareil — seules les métadonnées de session sont partagées avec un partenaire appairé, et uniquement quand tu démarres une session.",
+      "language_label": "Langue de l'application"
+    },
+    "permissions": {
+      "title": "Enregistrement d'écran",
+      "body": "GoonerLock a besoin de l'autorisation Enregistrement d'écran pour détecter les cibles. macOS la demandera au premier scan. Tu peux la révoquer à tout moment dans les Réglages Système.",
+      "open_settings": "Ouvrir les Réglages Système",
+      "granted": "Autorisation accordée.",
+      "denied": "Autorisation refusée — la censure ne fonctionnera pas tant que tu ne l'autorises pas."
+    },
+    "username": {
+      "title": "Choisis un nom d'utilisateur",
+      "subtitle": "Comment les partenaires te verront lors de l'appairage.",
+      "placeholder": "ton pseudo",
+      "register_button": "S'inscrire",
+      "error_taken": "Ce nom d'utilisateur est déjà pris.",
+      "error_invalid": "Utilise 3 à 20 caractères, lettres et chiffres uniquement."
+    },
+    "benchmark": {
+      "title": "Calibration",
+      "subtitle": "Choix du meilleur préréglage de détection pour ta machine.",
+      "running": "Benchmark en cours…",
+      "complete": "Préréglage recommandé : {preset}",
+      "device_label": "Appareil : {device}",
+      "next_button": "Parfait"
+    },
+    "targets": {
+      "title": "Que censurer",
+      "subtitle": "Touche les catégories à détecter et couvrir. Modifiable à tout moment.",
+      "start_button": "Terminer la configuration"
+    }
+  },
+  "home": {
+    "title": "ACCUEIL",
+    "subtitle": "// APERÇU DE SESSION",
+    "section": {
+      "identity": "Identité",
+      "session": "Session Active",
+      "doms": "Doms de confiance"
+    },
+    "identity": {
+      "logged_in_as": "Connecté en tant que",
+      "copy_username": "Copier le pseudo",
+      "copied": "Copié"
+    },
+    "session": {
+      "none_active": "Aucune session active",
+      "none_active_hint": "Démarre depuis l'onglet Wolf.",
+      "ends_in": "Se termine dans",
+      "started_at": "Démarrée {time}",
+      "remaining": "RESTANT",
+      "idle_tag": "INACTIF",
+      "active_tag": "ACTIF",
+      "lock_none": "PAS DE LOCK",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "Terminer la session",
+      "end_confirm_title": "Terminer la session ?",
+      "end_confirm_body": "Ton lock sera relâché immédiatement. Action irréversible.",
+      "challenge_active": "Défi de jeu actif",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "Aucun Dom de confiance pour le moment.",
+      "empty_hint": "Apparie-toi avec un partenaire dans l'onglet Pairing.",
+      "online": "en ligne",
+      "offline": "hors ligne",
+      "remove": "Retirer"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "LANGUE",
+      "current": "Langue actuelle",
+      "change_button": "Changer"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "Contrôles en direct",
+      "active_challenge": "Défi actif",
+      "monitor": "Moniteur",
+      "detection_preset": "Préréglage de détection",
+      "enable_device": "Activer l'appareil",
+      "toy_pattern": "Schéma du jouet",
+      "toy_level": "Niveau du jouet",
+      "chastity": "Chasteté",
+      "targets": "Cibles",
+      "face_detection": "Détection faciale",
+      "censor_style": "Style de censure",
+      "reverse_censor": "Censure inversée",
+      "border": "Bordure",
+      "text_overlay": "Texte superposé",
+      "beat_track": "Piste rythmique",
+      "duration": "Durée",
+      "lock_level": "Niveau de lock",
+      "game_challenge": "Défi de jeu",
+      "game": "Jeu",
+      "metric": "Métrique",
+      "goal": "Objectif",
+      "stakes": "Enjeu",
+      "reward_mode": "Mode récompense"
+    },
+    "title": "LOUP SOLITAIRE",
+    "initiate": "Démarrer"
+  },
+  "dashboard": {
+    "title": "TABLEAU",
+    "subtitle": "// POSTE DE COMMANDE",
+    "section": {
+      "profile": "Profil",
+      "overview": "Vue d'ensemble",
+      "live_challenges": "Défis en direct",
+      "live_toys": "Jouets en direct"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "Entrer mot de passe",
+      "subtitle": "Entre ton mot de passe de sortie d'urgence pour terminer la session.",
+      "placeholder": "Mot de passe",
+      "error_required": "Mot de passe requis",
+      "end_button": "Terminer la session"
+    },
+    "set_password": {
+      "title": "Définir mot de passe d'urgence",
+      "subtitle": "Ton Dom exige un verrouillage de session. Définis un mot de passe de sortie d'urgence (min 4 caractères).",
+      "placeholder": "Mot de passe (min 4 car.)",
+      "confirm_placeholder": "Confirmer le mot de passe",
+      "error_min": "Le mot de passe doit contenir au moins 4 caractères",
+      "error_mismatch": "Les mots de passe ne correspondent pas",
+      "skip": "Ignorer le lock",
+      "set": "Définir le mot de passe"
+    },
+    "warning": {
+      "title": "Lock maximum actif",
+      "body": "Tu ne peux pas fermer l'app pendant qu'une session avec lock maximum est active. Termine la session d'abord."
+    }
+  },
+  "toy": {
+    "empty_state": "AUCUNE SESSION DE JOUET",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "Const",
+      "pulse": "Pulse",
+      "wave": "Vague",
+      "random": "Rand",
+      "edge": "Edge",
+      "reactive": "Réact"
+    },
+    "quick": {
+      "punish": "PUNIR",
+      "reward": "RÉCOMPENSE",
+      "edge": "EDGE"
+    }
+  }
+}

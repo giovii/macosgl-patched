@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "Lanjut",
+    "back": "Kembali",
+    "skip": "Lewati",
+    "cancel": "Batal",
+    "ok": "OK",
+    "continue": "Lanjutkan",
+    "save": "Simpan",
+    "close": "Tutup",
+    "confirm": "Konfirmasi",
+    "yes": "Ya",
+    "no": "Tidak",
+    "minutes": "menit",
+    "hours": "jam",
+    "days": "hari"
+  },
+  "language": {
+    "picker_label": "Bahasa",
+    "picker_hint": "Pilih bahasa untuk menu, dialog, dan tooltip. Nama merek dan mode tetap dalam bahasa Inggris.",
+    "intro_toast_title": "Bahasa tersedia",
+    "intro_toast_body": "GoonerLock kini mendukung {count} bahasa. Pilih bahasamu atau tetap dalam bahasa Inggris.",
+    "intro_toast_change": "Ubah",
+    "intro_toast_dismiss": "Tetap bahasa Inggris"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Selamat datang",
+      "subtitle": "Pengaturan memakan waktu sekitar satu menit.",
+      "body": "GoonerLock berjalan sepenuhnya di perangkatmu. Tidak ada bagian layar yang meninggalkan perangkat — hanya metadata sesi yang dibagikan dengan partner yang dipasangkan, dan hanya saat kamu memulai sesi.",
+      "language_label": "Bahasa aplikasi"
+    },
+    "permissions": {
+      "title": "Perekaman layar",
+      "body": "GoonerLock membutuhkan izin Perekaman Layar untuk mendeteksi target. macOS akan meminta saat pemindaian pertama. Kamu bisa mencabut izin kapan saja di Pengaturan Sistem.",
+      "open_settings": "Buka Pengaturan Sistem",
+      "granted": "Izin diberikan.",
+      "denied": "Izin ditolak — sensor tidak akan bekerja sampai kamu memberikan akses."
+    },
+    "username": {
+      "title": "Pilih nama pengguna",
+      "subtitle": "Bagaimana partner melihatmu saat berpasangan.",
+      "placeholder": "nama kamu",
+      "register_button": "Daftar",
+      "error_taken": "Nama pengguna ini sudah dipakai.",
+      "error_invalid": "Gunakan 3–20 karakter, hanya huruf dan angka."
+    },
+    "benchmark": {
+      "title": "Mengkalibrasi",
+      "subtitle": "Memilih preset deteksi terbaik untuk perangkatmu.",
+      "running": "Benchmark berjalan…",
+      "complete": "Preset yang direkomendasikan: {preset}",
+      "device_label": "Perangkat: {device}",
+      "next_button": "Bagus"
+    },
+    "targets": {
+      "title": "Apa yang disensor",
+      "subtitle": "Ketuk kategori yang ingin dideteksi dan ditutup. Bisa diubah kapan saja.",
+      "start_button": "Selesaikan pengaturan"
+    }
+  },
+  "home": {
+    "title": "BERANDA",
+    "subtitle": "// IKHTISAR SESI",
+    "section": {
+      "identity": "Identitas",
+      "session": "Sesi Aktif",
+      "doms": "Doms Terpercaya"
+    },
+    "identity": {
+      "logged_in_as": "Masuk sebagai",
+      "copy_username": "Salin nama pengguna",
+      "copied": "Tersalin"
+    },
+    "session": {
+      "none_active": "Tidak ada sesi aktif",
+      "none_active_hint": "Mulai satu dari tab Wolf.",
+      "ends_in": "Berakhir dalam",
+      "started_at": "Dimulai {time}",
+      "remaining": "TERSISA",
+      "idle_tag": "IDLE",
+      "active_tag": "AKTIF",
+      "lock_none": "TANPA LOCK",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "Akhiri sesi",
+      "end_confirm_title": "Akhiri sesi?",
+      "end_confirm_body": "Lock-mu akan langsung dilepas. Tidak bisa dibatalkan.",
+      "challenge_active": "Tantangan game aktif",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "Belum ada Dom tepercaya.",
+      "empty_hint": "Pasangkan dengan partner dari tab Pairing.",
+      "online": "online",
+      "offline": "offline",
+      "remove": "Hapus"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "BAHASA",
+      "current": "Bahasa saat ini",
+      "change_button": "Ubah"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "Kontrol Langsung",
+      "active_challenge": "Tantangan Aktif",
+      "monitor": "Monitor",
+      "detection_preset": "Preset Deteksi",
+      "enable_device": "Aktifkan Perangkat",
+      "toy_pattern": "Pola Mainan",
+      "toy_level": "Tingkat Mainan",
+      "chastity": "Chastity",
+      "targets": "Target",
+      "face_detection": "Deteksi Wajah",
+      "censor_style": "Gaya Sensor",
+      "reverse_censor": "Sensor Terbalik",
+      "border": "Bingkai",
+      "text_overlay": "Overlay Teks",
+      "beat_track": "Trek Beat",
+      "duration": "Durasi",
+      "lock_level": "Tingkat Lock",
+      "game_challenge": "Tantangan Game",
+      "game": "Game",
+      "metric": "Metrik",
+      "goal": "Tujuan",
+      "stakes": "Taruhan",
+      "reward_mode": "Mode Hadiah"
+    },
+    "title": "SERIGALA TUNGGAL",
+    "initiate": "Mulai"
+  },
+  "dashboard": {
+    "title": "DASBOR",
+    "subtitle": "// PUSAT KOMANDO",
+    "section": {
+      "profile": "Profil",
+      "overview": "Ringkasan",
+      "live_challenges": "Tantangan Langsung",
+      "live_toys": "Mainan Langsung"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "Masukkan Kata Sandi",
+      "subtitle": "Masukkan kata sandi keluar darurat untuk mengakhiri sesi ini.",
+      "placeholder": "Kata Sandi",
+      "error_required": "Kata sandi diperlukan",
+      "end_button": "Akhiri sesi"
+    },
+    "set_password": {
+      "title": "Atur Kata Sandi Darurat",
+      "subtitle": "Dom-mu memerlukan lock sesi. Atur kata sandi keluar darurat (min 4 karakter).",
+      "placeholder": "Kata sandi (min 4 karakter)",
+      "confirm_placeholder": "Konfirmasi kata sandi",
+      "error_min": "Kata sandi minimal 4 karakter",
+      "error_mismatch": "Kata sandi tidak cocok",
+      "skip": "Lewati Lock",
+      "set": "Atur Kata Sandi"
+    },
+    "warning": {
+      "title": "Lock Maksimum Aktif",
+      "body": "Kamu tidak bisa menutup aplikasi saat sesi max-lock aktif. Akhiri sesi terlebih dahulu."
+    }
+  },
+  "toy": {
+    "empty_state": "TIDAK ADA SESI MAINAN AKTIF",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "Const",
+      "pulse": "Pulsa",
+      "wave": "Gelombang",
+      "random": "Acak",
+      "edge": "Edge",
+      "reactive": "React"
+    },
+    "quick": {
+      "punish": "HUKUM",
+      "reward": "HADIAH",
+      "edge": "EDGE"
+    }
+  }
+}

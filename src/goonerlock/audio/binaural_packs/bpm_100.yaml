@@ -1,0 +1,16 @@
+title: "100 BPM — Picking Up"
+display_order: 5
+sample: kick
+sample_rate: 44100
+output_filename: "bpm_100.flac"
+background_noise:
+  type: none
+  amplitude: 0.0
+
+# 100 BPM — momentum starts to build.
+steps:
+  - type: stable
+    tempo_bpm: 100
+    duration: 1200
+    fade_in_duration: 6
+    fade_out_duration: 6

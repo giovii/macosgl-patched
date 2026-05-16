@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "Weiter",
+    "back": "Zurück",
+    "skip": "Überspringen",
+    "cancel": "Abbrechen",
+    "ok": "OK",
+    "continue": "Fortfahren",
+    "save": "Speichern",
+    "close": "Schließen",
+    "confirm": "Bestätigen",
+    "yes": "Ja",
+    "no": "Nein",
+    "minutes": "Minuten",
+    "hours": "Stunden",
+    "days": "Tage"
+  },
+  "language": {
+    "picker_label": "Sprache",
+    "picker_hint": "Wähle die Sprache für Menüs, Dialoge und Tooltips. Marken- und Modus-Namen bleiben Englisch.",
+    "intro_toast_title": "Sprache verfügbar",
+    "intro_toast_body": "GoonerLock unterstützt jetzt {count} Sprachen. Wähle deine oder bleib bei Englisch.",
+    "intro_toast_change": "Ändern",
+    "intro_toast_dismiss": "Bei Englisch bleiben"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Willkommen",
+      "subtitle": "Das Einrichten dauert etwa eine Minute.",
+      "body": "GoonerLock läuft komplett auf deinem Rechner. Nichts von deinem Bildschirm verlässt das Gerät — nur Sitzungs-Metadaten werden mit einem gepairten Partner geteilt, und auch nur wenn du eine Sitzung startest.",
+      "language_label": "Sprache der App"
+    },
+    "permissions": {
+      "title": "Bildschirmaufnahme",
+      "body": "GoonerLock benötigt die Berechtigung Bildschirmaufnahme, um Ziele auf dem Bildschirm zu erkennen. macOS fragt beim ersten Scan. Du kannst die Berechtigung jederzeit in den Systemeinstellungen entziehen.",
+      "open_settings": "Systemeinstellungen öffnen",
+      "granted": "Berechtigung erteilt.",
+      "denied": "Berechtigung verweigert — Zensur funktioniert nicht, bis du den Zugriff erlaubst."
+    },
+    "username": {
+      "title": "Benutzername wählen",
+      "subtitle": "So sehen dich Partner beim Pairing.",
+      "placeholder": "dein Name",
+      "register_button": "Registrieren",
+      "error_taken": "Dieser Benutzername ist bereits vergeben.",
+      "error_invalid": "3–20 Zeichen, nur Buchstaben und Zahlen."
+    },
+    "benchmark": {
+      "title": "Kalibrierung",
+      "subtitle": "Optimales Erkennungs-Preset für deinen Rechner wird gewählt.",
+      "running": "Benchmark läuft…",
+      "complete": "Empfohlenes Preset: {preset}",
+      "device_label": "Gerät: {device}",
+      "next_button": "Passt"
+    },
+    "targets": {
+      "title": "Was zensiert wird",
+      "subtitle": "Wähle die Kategorien, die erkannt und abgedeckt werden sollen. Jederzeit änderbar.",
+      "start_button": "Einrichtung abschließen"
+    }
+  },
+  "home": {
+    "title": "START",
+    "subtitle": "// SITZUNGS-ÜBERSICHT",
+    "section": {
+      "identity": "Identität",
+      "session": "Aktive Sitzung",
+      "doms": "Vertraute Doms"
+    },
+    "identity": {
+      "logged_in_as": "Eingeloggt als",
+      "copy_username": "Benutzername kopieren",
+      "copied": "Kopiert"
+    },
+    "session": {
+      "none_active": "Keine aktive Sitzung",
+      "none_active_hint": "Starte eine im Wolf-Tab.",
+      "ends_in": "Endet in",
+      "started_at": "Gestartet {time}",
+      "remaining": "VERBLEIBEND",
+      "idle_tag": "INAKTIV",
+      "active_tag": "AKTIV",
+      "lock_none": "KEIN LOCK",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "Sitzung beenden",
+      "end_confirm_title": "Sitzung beenden?",
+      "end_confirm_body": "Dein Lock wird sofort freigegeben. Nicht rückgängig zu machen.",
+      "challenge_active": "Game-Challenge aktiv",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "Noch keine vertrauten Doms.",
+      "empty_hint": "Pair mit einem Partner im Pairing-Tab.",
+      "online": "online",
+      "offline": "offline",
+      "remove": "Entfernen"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "SPRACHE",
+      "current": "Aktuelle Sprache",
+      "change_button": "Ändern"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "Live-Steuerung",
+      "active_challenge": "Aktive Challenge",
+      "monitor": "Monitor",
+      "detection_preset": "Erkennungs-Preset",
+      "enable_device": "Gerät aktivieren",
+      "toy_pattern": "Spielzeug-Muster",
+      "toy_level": "Spielzeug-Stärke",
+      "chastity": "Keuschheit",
+      "targets": "Ziele",
+      "face_detection": "Gesichtserkennung",
+      "censor_style": "Zensur-Stil",
+      "reverse_censor": "Umgekehrte Zensur",
+      "border": "Rahmen",
+      "text_overlay": "Text-Overlay",
+      "beat_track": "Beat-Track",
+      "duration": "Dauer",
+      "lock_level": "Lock-Stufe",
+      "game_challenge": "Game-Challenge",
+      "game": "Spiel",
+      "metric": "Metrik",
+      "goal": "Ziel",
+      "stakes": "Einsatz",
+      "reward_mode": "Belohnungsmodus"
+    },
+    "title": "EINSAMER WOLF",
+    "initiate": "Starten"
+  },
+  "dashboard": {
+    "title": "DASHBOARD",
+    "subtitle": "// KOMMANDOZENTRALE",
+    "section": {
+      "profile": "Profil",
+      "overview": "Übersicht",
+      "live_challenges": "Live-Challenges",
+      "live_toys": "Live-Spielzeug"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "Passwort eingeben",
+      "subtitle": "Gib dein Notfall-Passwort ein, um diese Sitzung zu beenden.",
+      "placeholder": "Passwort",
+      "error_required": "Passwort erforderlich",
+      "end_button": "Sitzung beenden"
+    },
+    "set_password": {
+      "title": "Notfall-Passwort festlegen",
+      "subtitle": "Dein Dom verlangt einen Session-Lock. Lege ein Notfall-Passwort fest (mind. 4 Zeichen).",
+      "placeholder": "Passwort (mind. 4 Zeichen)",
+      "confirm_placeholder": "Passwort bestätigen",
+      "error_min": "Passwort muss mindestens 4 Zeichen haben",
+      "error_mismatch": "Passwörter stimmen nicht überein",
+      "skip": "Lock überspringen",
+      "set": "Passwort festlegen"
+    },
+    "warning": {
+      "title": "Max-Lock aktiv",
+      "body": "Du kannst die App nicht schließen, solange eine Max-Lock-Sitzung aktiv ist. Beende erst die Sitzung."
+    }
+  },
+  "toy": {
+    "empty_state": "KEINE TOY-SITZUNG",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "Konst",
+      "pulse": "Puls",
+      "wave": "Welle",
+      "random": "Zuf.",
+      "edge": "Edge",
+      "reactive": "React"
+    },
+    "quick": {
+      "punish": "BESTRAFEN",
+      "reward": "BELOHNEN",
+      "edge": "EDGE"
+    }
+  }
+}

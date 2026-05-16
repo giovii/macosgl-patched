@@ -1,0 +1,21 @@
+title: "Random Challenge"
+display_order: 1
+sample: kick
+sample_rate: 44100
+output_filename: "random_challenge.flac"
+random_seed: 0            # 0 = fresh seed every render; pin a number for reproducibility
+background_noise:
+  type: none
+  amplitude: 0.0
+
+# Tempo re-rolled every 10 seconds within [50, 200] BPM.  No pattern.
+# Brief crossfades between segments so jumps don't sound jarring.
+steps:
+  - type: random_walk
+    min_tempo_bpm: 50
+    max_tempo_bpm: 200
+    change_secs: 10
+    duration: 900           # 15 min total
+    sample: kick
+    fade_in_duration: 4
+    fade_out_duration: 6

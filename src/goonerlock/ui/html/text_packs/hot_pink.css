@@ -1,0 +1,42 @@
+/* hot_pink — vivid pink with multi-layer glow. */
+
+.text-box {
+  color: #ff10a8;
+  letter-spacing: 0.04em;
+  text-shadow:
+    0 0 6px #ff10a8,
+    0 0 18px #ff48cc,
+    0 0 38px #ff10a8;
+}
+
+body.fx-glow .text-box {
+  text-shadow:
+    0 0 8px #ff10a8,
+    0 0 26px #ff48cc,
+    0 0 60px #ff10a8,
+    0 0 100px #ff48cc;
+}
+
+body.fx-pulse .text-box {
+  animation: hp-pulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes hp-pulse {
+  from { filter: brightness(0.85) saturate(1.0); transform: scale(0.97); }
+  to   { filter: brightness(1.3) saturate(1.4); transform: scale(1.05); }
+}
+
+body.fx-rotate .text-box {
+  animation: hp-rotate 5s ease-in-out infinite alternate;
+}
+@keyframes hp-rotate {
+  from { transform: rotate(-3deg); }
+  to   { transform: rotate(3deg); }
+}
+
+body.fx-flicker .text-box {
+  animation: hp-flicker 0.18s steps(2) infinite;
+}
+@keyframes hp-flicker {
+  from { opacity: 1.0; }
+  to   { opacity: 0.55; }
+}

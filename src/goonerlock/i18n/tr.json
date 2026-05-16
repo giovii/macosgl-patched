@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "İleri",
+    "back": "Geri",
+    "skip": "Atla",
+    "cancel": "İptal",
+    "ok": "Tamam",
+    "continue": "Devam",
+    "save": "Kaydet",
+    "close": "Kapat",
+    "confirm": "Onayla",
+    "yes": "Evet",
+    "no": "Hayır",
+    "minutes": "dakika",
+    "hours": "saat",
+    "days": "gün"
+  },
+  "language": {
+    "picker_label": "Dil",
+    "picker_hint": "Menüler, diyaloglar ve ipuçları için dili seçin. Marka ve mod adları İngilizce kalır.",
+    "intro_toast_title": "Dil mevcut",
+    "intro_toast_body": "GoonerLock artık {count} dili destekliyor. Kendi dilini seç veya İngilizce kal.",
+    "intro_toast_change": "Değiştir",
+    "intro_toast_dismiss": "İngilizce kal"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Hoş geldin",
+      "subtitle": "Kurulum yaklaşık bir dakika sürer.",
+      "body": "GoonerLock tamamen makinende çalışır. Ekranındaki hiçbir şey cihazdan çıkmaz — sadece oturum meta verisi eşleşmiş bir partnerle paylaşılır ve yalnızca sen oturumu başlattığında.",
+      "language_label": "Uygulama dili"
+    },
+    "permissions": {
+      "title": "Ekran kaydı",
+      "body": "GoonerLock, hedefleri algılamak için Ekran Kaydı izni ister. macOS ilk taramada soracak. İstediğin zaman Sistem Ayarları'ndan kaldırabilirsin.",
+      "open_settings": "Sistem Ayarlarını Aç",
+      "granted": "İzin verildi.",
+      "denied": "İzin reddedildi — sen erişim verene kadar sansür çalışmaz."
+    },
+    "username": {
+      "title": "Kullanıcı adı seç",
+      "subtitle": "Eşleşmede partnerlerin seni nasıl göreceği.",
+      "placeholder": "kullanıcı adın",
+      "register_button": "Kaydol",
+      "error_taken": "Bu kullanıcı adı zaten alınmış.",
+      "error_invalid": "3–20 karakter, yalnızca harf ve rakam kullan."
+    },
+    "benchmark": {
+      "title": "Kalibrasyon",
+      "subtitle": "Makinene en uygun algılama presetini seçiyoruz.",
+      "running": "Benchmark çalışıyor…",
+      "complete": "Önerilen preset: {preset}",
+      "device_label": "Cihaz: {device}",
+      "next_button": "Harika"
+    },
+    "targets": {
+      "title": "Ne sansürlensin",
+      "subtitle": "Algılanıp kapatılmasını istediğin kategorilere dokun. Her zaman değiştirebilirsin.",
+      "start_button": "Kurulumu Bitir"
+    }
+  },
+  "home": {
+    "title": "ANA SAYFA",
+    "subtitle": "// OTURUM ÖZETİ",
+    "section": {
+      "identity": "Kimlik",
+      "session": "Aktif Oturum",
+      "doms": "Güvenilir Dom"
+    },
+    "identity": {
+      "logged_in_as": "Giriş yapıldı",
+      "copy_username": "Kullanıcı adını kopyala",
+      "copied": "Kopyalandı"
+    },
+    "session": {
+      "none_active": "Aktif oturum yok",
+      "none_active_hint": "Wolf sekmesinden başlat.",
+      "ends_in": "Bitiş",
+      "started_at": "Başlangıç {time}",
+      "remaining": "KALAN",
+      "idle_tag": "BOŞTA",
+      "active_tag": "AKTİF",
+      "lock_none": "KİLİT YOK",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "Oturumu sonlandır",
+      "end_confirm_title": "Oturumu sonlandır?",
+      "end_confirm_body": "Lock'un anında serbest bırakılır. Geri alınamaz.",
+      "challenge_active": "Oyun zorluğu aktif",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "Henüz güvenilir Dom yok.",
+      "empty_hint": "Pairing sekmesinden bir partnerle eşleş.",
+      "online": "çevrimiçi",
+      "offline": "çevrimdışı",
+      "remove": "Kaldır"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "DİL",
+      "current": "Mevcut dil",
+      "change_button": "Değiştir"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "Canlı Kontroller",
+      "active_challenge": "Aktif Görev",
+      "monitor": "Monitör",
+      "detection_preset": "Algılama Preseti",
+      "enable_device": "Cihazı Etkinleştir",
+      "toy_pattern": "Oyuncak Deseni",
+      "toy_level": "Oyuncak Seviyesi",
+      "chastity": "Chastity",
+      "targets": "Hedefler",
+      "face_detection": "Yüz Algılama",
+      "censor_style": "Sansür Stili",
+      "reverse_censor": "Tersine Sansür",
+      "border": "Çerçeve",
+      "text_overlay": "Metin Bindirme",
+      "beat_track": "Beat Parçası",
+      "duration": "Süre",
+      "lock_level": "Lock Seviyesi",
+      "game_challenge": "Oyun Görevi",
+      "game": "Oyun",
+      "metric": "Metrik",
+      "goal": "Hedef",
+      "stakes": "Bahis",
+      "reward_mode": "Ödül Modu"
+    },
+    "title": "YALNIZ KURT",
+    "initiate": "Başlat"
+  },
+  "dashboard": {
+    "title": "PANO",
+    "subtitle": "// KOMUTA MERKEZİ",
+    "section": {
+      "profile": "Profil",
+      "overview": "Genel Bakış",
+      "live_challenges": "Canlı Görevler",
+      "live_toys": "Canlı Oyuncaklar"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "Parola Gir",
+      "subtitle": "Bu oturumu sonlandırmak için acil çıkış parolanı gir.",
+      "placeholder": "Parola",
+      "error_required": "Parola gerekli",
+      "end_button": "Oturumu sonlandır"
+    },
+    "set_password": {
+      "title": "Acil Parola Belirle",
+      "subtitle": "Dom'un oturum kilidi gerektiriyor. Acil çıkış parolası belirle (min 4 karakter).",
+      "placeholder": "Parola (min 4 karakter)",
+      "confirm_placeholder": "Parolayı onayla",
+      "error_min": "Parola en az 4 karakter olmalı",
+      "error_mismatch": "Parolalar eşleşmiyor",
+      "skip": "Lock'u Atla",
+      "set": "Parolayı Belirle"
+    },
+    "warning": {
+      "title": "Maksimum Lock Aktif",
+      "body": "Maksimum Lock oturumu aktifken uygulamayı kapatamazsın. Önce oturumu sonlandır."
+    }
+  },
+  "toy": {
+    "empty_state": "AKTİF OYUNCAK OTURUMU YOK",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "Sabit",
+      "pulse": "Nabız",
+      "wave": "Dalga",
+      "random": "Rast",
+      "edge": "Edge",
+      "reactive": "Tepki"
+    },
+    "quick": {
+      "punish": "CEZALANDIR",
+      "reward": "ÖDÜL",
+      "edge": "EDGE"
+    }
+  }
+}

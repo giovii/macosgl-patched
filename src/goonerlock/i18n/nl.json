@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "Volgende",
+    "back": "Terug",
+    "skip": "Overslaan",
+    "cancel": "Annuleren",
+    "ok": "OK",
+    "continue": "Doorgaan",
+    "save": "Opslaan",
+    "close": "Sluiten",
+    "confirm": "Bevestigen",
+    "yes": "Ja",
+    "no": "Nee",
+    "minutes": "minuten",
+    "hours": "uren",
+    "days": "dagen"
+  },
+  "language": {
+    "picker_label": "Taal",
+    "picker_hint": "Kies de taal voor menu's, dialogen en tooltips. Merknamen en modusnamen blijven Engels.",
+    "intro_toast_title": "Taal beschikbaar",
+    "intro_toast_body": "GoonerLock ondersteunt nu {count} talen. Kies je taal of blijf bij Engels.",
+    "intro_toast_change": "Wijzigen",
+    "intro_toast_dismiss": "Engels houden"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Welkom",
+      "subtitle": "Setup duurt ongeveer een minuut.",
+      "body": "GoonerLock draait volledig op je apparaat. Niets van je scherm verlaat het toestel — alleen sessie-metadata wordt gedeeld met een gekoppelde partner, en alleen wanneer jij een sessie start.",
+      "language_label": "Taal van de app"
+    },
+    "permissions": {
+      "title": "Schermopname",
+      "body": "GoonerLock heeft Schermopname-toestemming nodig om doelen te detecteren. macOS vraagt erom bij de eerste scan. Je kunt het altijd intrekken in Systeeminstellingen.",
+      "open_settings": "Systeeminstellingen openen",
+      "granted": "Toestemming verleend.",
+      "denied": "Toestemming geweigerd — censuur werkt niet totdat je toestemming geeft."
+    },
+    "username": {
+      "title": "Kies een gebruikersnaam",
+      "subtitle": "Zo zien partners je bij het koppelen.",
+      "placeholder": "je naam",
+      "register_button": "Registreren",
+      "error_taken": "Deze gebruikersnaam is al in gebruik.",
+      "error_invalid": "Gebruik 3–20 tekens, alleen letters en cijfers."
+    },
+    "benchmark": {
+      "title": "Kalibreren",
+      "subtitle": "Beste detectie-preset voor je machine wordt gekozen.",
+      "running": "Benchmark loopt…",
+      "complete": "Aanbevolen preset: {preset}",
+      "device_label": "Apparaat: {device}",
+      "next_button": "Prima"
+    },
+    "targets": {
+      "title": "Wat te censureren",
+      "subtitle": "Kies de categorieën die gedetecteerd en bedekt moeten worden. Altijd aanpasbaar.",
+      "start_button": "Setup afronden"
+    }
+  },
+  "home": {
+    "title": "HOME",
+    "subtitle": "// SESSIE-OVERZICHT",
+    "section": {
+      "identity": "Identiteit",
+      "session": "Actieve Sessie",
+      "doms": "Vertrouwde Doms"
+    },
+    "identity": {
+      "logged_in_as": "Ingelogd als",
+      "copy_username": "Naam kopiëren",
+      "copied": "Gekopieerd"
+    },
+    "session": {
+      "none_active": "Geen actieve sessie",
+      "none_active_hint": "Start er een vanaf het Wolf-tabblad.",
+      "ends_in": "Eindigt over",
+      "started_at": "Gestart {time}",
+      "remaining": "RESTEREND",
+      "idle_tag": "INACTIEF",
+      "active_tag": "ACTIEF",
+      "lock_none": "GEEN LOCK",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "Sessie beëindigen",
+      "end_confirm_title": "Sessie beëindigen?",
+      "end_confirm_body": "Je lock wordt direct vrijgegeven. Niet ongedaan te maken.",
+      "challenge_active": "Game-challenge actief",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "Nog geen vertrouwde Doms.",
+      "empty_hint": "Koppel met een partner via het Pairing-tabblad.",
+      "online": "online",
+      "offline": "offline",
+      "remove": "Verwijderen"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "TAAL",
+      "current": "Huidige taal",
+      "change_button": "Wijzigen"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "Live-bediening",
+      "active_challenge": "Actieve uitdaging",
+      "monitor": "Monitor",
+      "detection_preset": "Detectie-preset",
+      "enable_device": "Apparaat inschakelen",
+      "toy_pattern": "Toy-patroon",
+      "toy_level": "Toy-niveau",
+      "chastity": "Kuisheid",
+      "targets": "Doelen",
+      "face_detection": "Gezichtsdetectie",
+      "censor_style": "Censuur-stijl",
+      "reverse_censor": "Omgekeerde censuur",
+      "border": "Rand",
+      "text_overlay": "Tekst-overlay",
+      "beat_track": "Beat-track",
+      "duration": "Duur",
+      "lock_level": "Lock-niveau",
+      "game_challenge": "Game-challenge",
+      "game": "Spel",
+      "metric": "Metriek",
+      "goal": "Doel",
+      "stakes": "Inzet",
+      "reward_mode": "Beloningsmodus"
+    },
+    "title": "EENZAME WOLF",
+    "initiate": "Starten"
+  },
+  "dashboard": {
+    "title": "DASHBOARD",
+    "subtitle": "// COMMANDOCENTRUM",
+    "section": {
+      "profile": "Profiel",
+      "overview": "Overzicht",
+      "live_challenges": "Live uitdagingen",
+      "live_toys": "Live toys"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "Wachtwoord invoeren",
+      "subtitle": "Voer je noodwachtwoord in om deze sessie te beëindigen.",
+      "placeholder": "Wachtwoord",
+      "error_required": "Wachtwoord vereist",
+      "end_button": "Sessie beëindigen"
+    },
+    "set_password": {
+      "title": "Noodwachtwoord instellen",
+      "subtitle": "Je Dom vereist een session lock. Stel een noodwachtwoord in (min 4 tekens).",
+      "placeholder": "Wachtwoord (min 4 tekens)",
+      "confirm_placeholder": "Bevestig wachtwoord",
+      "error_min": "Wachtwoord moet minstens 4 tekens hebben",
+      "error_mismatch": "Wachtwoorden komen niet overeen",
+      "skip": "Lock overslaan",
+      "set": "Wachtwoord instellen"
+    },
+    "warning": {
+      "title": "Max-lock actief",
+      "body": "Je kunt de app niet sluiten terwijl een max-lock-sessie actief is. Beëindig eerst de sessie."
+    }
+  },
+  "toy": {
+    "empty_state": "GEEN ACTIEVE TOY-SESSIE",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "Const",
+      "pulse": "Puls",
+      "wave": "Golf",
+      "random": "Wil.",
+      "edge": "Edge",
+      "reactive": "React"
+    },
+    "quick": {
+      "punish": "STRAF",
+      "reward": "BELONING",
+      "edge": "EDGE"
+    }
+  }
+}

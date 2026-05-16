@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "다음",
+    "back": "뒤로",
+    "skip": "건너뛰기",
+    "cancel": "취소",
+    "ok": "확인",
+    "continue": "계속",
+    "save": "저장",
+    "close": "닫기",
+    "confirm": "확인",
+    "yes": "예",
+    "no": "아니오",
+    "minutes": "분",
+    "hours": "시간",
+    "days": "일"
+  },
+  "language": {
+    "picker_label": "언어",
+    "picker_hint": "메뉴, 다이얼로그, 툴팁의 언어를 선택하세요. 브랜드명과 모드명은 영어로 유지됩니다.",
+    "intro_toast_title": "언어 선택 가능",
+    "intro_toast_body": "GoonerLock은 이제 {count}개 언어를 지원합니다. 원하는 언어를 선택하거나 영어로 유지하세요.",
+    "intro_toast_change": "변경",
+    "intro_toast_dismiss": "영어 유지"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "환영합니다",
+      "subtitle": "설정은 약 1분 정도 걸립니다.",
+      "body": "GoonerLock은 사용자의 기기에서만 동작합니다. 화면의 어떤 정보도 기기를 떠나지 않습니다 — 페어링된 파트너와는 세션 메타데이터만 공유되며, 그것도 세션을 시작했을 때만입니다.",
+      "language_label": "앱 언어"
+    },
+    "permissions": {
+      "title": "화면 녹화",
+      "body": "GoonerLock이 화면의 대상을 감지하려면 화면 녹화 권한이 필요합니다. macOS가 첫 스캔 시 요청합니다. 시스템 설정에서 언제든 취소할 수 있습니다.",
+      "open_settings": "시스템 설정 열기",
+      "granted": "권한이 부여되었습니다.",
+      "denied": "권한이 거부되었습니다 — 권한을 부여해야 검열이 동작합니다."
+    },
+    "username": {
+      "title": "사용자명 선택",
+      "subtitle": "페어링 시 파트너가 보게 될 이름입니다.",
+      "placeholder": "사용자명",
+      "register_button": "등록",
+      "error_taken": "이미 사용 중인 사용자명입니다.",
+      "error_invalid": "3–20자, 영문자와 숫자만 사용 가능합니다."
+    },
+    "benchmark": {
+      "title": "캘리브레이션 중",
+      "subtitle": "기기에 가장 적합한 감지 프리셋을 선택 중입니다.",
+      "running": "벤치마크 실행 중…",
+      "complete": "권장 프리셋: {preset}",
+      "device_label": "기기: {device}",
+      "next_button": "좋아요"
+    },
+    "targets": {
+      "title": "검열할 대상",
+      "subtitle": "감지하고 가릴 카테고리를 탭하세요. 언제든지 변경 가능합니다.",
+      "start_button": "설정 완료"
+    }
+  },
+  "home": {
+    "title": "홈",
+    "subtitle": "// 세션 개요",
+    "section": {
+      "identity": "아이덴티티",
+      "session": "활성 세션",
+      "doms": "신뢰하는 Dom"
+    },
+    "identity": {
+      "logged_in_as": "로그인됨",
+      "copy_username": "사용자명 복사",
+      "copied": "복사됨"
+    },
+    "session": {
+      "none_active": "활성 세션 없음",
+      "none_active_hint": "Wolf 탭에서 시작하세요.",
+      "ends_in": "종료까지",
+      "started_at": "시작 {time}",
+      "remaining": "남은 시간",
+      "idle_tag": "대기",
+      "active_tag": "활성",
+      "lock_none": "LOCK 없음",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "세션 종료",
+      "end_confirm_title": "세션 종료?",
+      "end_confirm_body": "Lock이 즉시 해제됩니다. 되돌릴 수 없습니다.",
+      "challenge_active": "게임 챌린지 활성",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "아직 신뢰하는 Dom이 없습니다.",
+      "empty_hint": "Pairing 탭에서 파트너와 페어링하세요.",
+      "online": "온라인",
+      "offline": "오프라인",
+      "remove": "제거"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "언어",
+      "current": "현재 언어",
+      "change_button": "변경"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "실시간 제어",
+      "active_challenge": "활성 챌린지",
+      "monitor": "모니터",
+      "detection_preset": "감지 프리셋",
+      "enable_device": "기기 활성화",
+      "toy_pattern": "토이 패턴",
+      "toy_level": "토이 레벨",
+      "chastity": "Chastity",
+      "targets": "대상",
+      "face_detection": "얼굴 감지",
+      "censor_style": "검열 스타일",
+      "reverse_censor": "역방향 검열",
+      "border": "테두리",
+      "text_overlay": "텍스트 오버레이",
+      "beat_track": "비트 트랙",
+      "duration": "지속 시간",
+      "lock_level": "Lock 레벨",
+      "game_challenge": "게임 챌린지",
+      "game": "게임",
+      "metric": "지표",
+      "goal": "목표",
+      "stakes": "판돈",
+      "reward_mode": "보상 모드"
+    },
+    "title": "외로운 늑대",
+    "initiate": "시작"
+  },
+  "dashboard": {
+    "title": "대시보드",
+    "subtitle": "// 명령 센터",
+    "section": {
+      "profile": "프로필",
+      "overview": "개요",
+      "live_challenges": "실시간 챌린지",
+      "live_toys": "실시간 토이"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "비밀번호 입력",
+      "subtitle": "이 세션을 종료하려면 비상 종료 비밀번호를 입력하세요.",
+      "placeholder": "비밀번호",
+      "error_required": "비밀번호 필수",
+      "end_button": "세션 종료"
+    },
+    "set_password": {
+      "title": "비상 비밀번호 설정",
+      "subtitle": "Dom이 세션 lock을 요구합니다. 비상 종료 비밀번호를 설정하세요 (최소 4자).",
+      "placeholder": "비밀번호 (최소 4자)",
+      "confirm_placeholder": "비밀번호 확인",
+      "error_min": "비밀번호는 최소 4자 이상이어야 합니다",
+      "error_mismatch": "비밀번호가 일치하지 않습니다",
+      "skip": "Lock 건너뛰기",
+      "set": "비밀번호 설정"
+    },
+    "warning": {
+      "title": "최대 Lock 활성",
+      "body": "최대 Lock 세션이 활성화된 동안 앱을 닫을 수 없습니다. 먼저 세션을 종료하세요."
+    }
+  },
+  "toy": {
+    "empty_state": "활성 토이 세션 없음",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "상수",
+      "pulse": "펄스",
+      "wave": "웨이브",
+      "random": "랜덤",
+      "edge": "Edge",
+      "reactive": "반응"
+    },
+    "quick": {
+      "punish": "벌",
+      "reward": "보상",
+      "edge": "EDGE"
+    }
+  }
+}

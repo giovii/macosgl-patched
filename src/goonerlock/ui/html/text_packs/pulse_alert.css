@@ -1,0 +1,50 @@
+/* pulse_alert — alarming red box backdrop with text on top. */
+
+.text-box {
+  color: #ffffff;
+  background: rgba(255, 0, 60, 0.42);
+  border: 2px solid var(--accent-color);
+  text-shadow: 0 0 8px var(--accent-color), 0 0 18px #ff003c;
+  letter-spacing: 0.04em;
+  /* Pulse the backdrop intensity by default — this pack is meant to read
+     as urgent. Effects below stack additional motion. */
+  animation: pa-bg 1.0s ease-in-out infinite alternate;
+}
+@keyframes pa-bg {
+  from { background: rgba(255, 0, 60, 0.25); }
+  to   { background: rgba(255, 0, 60, 0.7); }
+}
+
+body.fx-glow .text-box {
+  box-shadow:
+    0 0 18px #ff003c,
+    inset 0 0 18px rgba(255, 0, 60, 0.5);
+  text-shadow: 0 0 14px #ffffff, 0 0 28px var(--accent-color);
+}
+
+body.fx-pulse .text-box {
+  animation: pa-bg 1.0s ease-in-out infinite alternate,
+             pa-pulse 0.7s ease-in-out infinite alternate;
+}
+@keyframes pa-pulse {
+  from { transform: scale(0.96); }
+  to   { transform: scale(1.06); }
+}
+
+body.fx-rotate .text-box {
+  animation: pa-bg 1.0s ease-in-out infinite alternate,
+             pa-rotate 4s ease-in-out infinite alternate;
+}
+@keyframes pa-rotate {
+  from { transform: rotate(-3deg); }
+  to   { transform: rotate(3deg); }
+}
+
+body.fx-flicker .text-box {
+  animation: pa-bg 1.0s ease-in-out infinite alternate,
+             pa-flicker 0.16s steps(2) infinite;
+}
+@keyframes pa-flicker {
+  from { opacity: 1.0; }
+  to   { opacity: 0.5; }
+}

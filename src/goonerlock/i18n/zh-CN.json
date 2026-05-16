@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "下一步",
+    "back": "返回",
+    "skip": "跳过",
+    "cancel": "取消",
+    "ok": "确定",
+    "continue": "继续",
+    "save": "保存",
+    "close": "关闭",
+    "confirm": "确认",
+    "yes": "是",
+    "no": "否",
+    "minutes": "分钟",
+    "hours": "小时",
+    "days": "天"
+  },
+  "language": {
+    "picker_label": "语言",
+    "picker_hint": "为菜单、对话框和工具提示选择语言。品牌名和模式名保持英文。",
+    "intro_toast_title": "可选语言",
+    "intro_toast_body": "GoonerLock 现在支持 {count} 种语言。选择你的语言或继续使用英文。",
+    "intro_toast_change": "更改",
+    "intro_toast_dismiss": "保持英文"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "欢迎",
+      "subtitle": "设置大约需要一分钟。",
+      "body": "GoonerLock 完全在你的设备上运行。屏幕上的任何内容都不会离开设备 —— 只有会话元数据会与已配对的伙伴共享,且仅在你开始会话时。",
+      "language_label": "应用语言"
+    },
+    "permissions": {
+      "title": "屏幕录制",
+      "body": "GoonerLock 需要\"屏幕录制\"权限来检测目标。macOS 会在首次扫描时请求权限。可以随时在系统设置中撤销。",
+      "open_settings": "打开系统设置",
+      "granted": "已授权。",
+      "denied": "权限被拒绝 —— 在你授权之前审查不会工作。"
+    },
+    "username": {
+      "title": "选择用户名",
+      "subtitle": "伙伴在配对时看到的名字。",
+      "placeholder": "你的名字",
+      "register_button": "注册",
+      "error_taken": "该用户名已被占用。",
+      "error_invalid": "使用 3–20 个字符,仅限字母和数字。"
+    },
+    "benchmark": {
+      "title": "校准中",
+      "subtitle": "为你的设备选择最佳检测预设。",
+      "running": "基准测试运行中…",
+      "complete": "推荐预设: {preset}",
+      "device_label": "设备: {device}",
+      "next_button": "很好"
+    },
+    "targets": {
+      "title": "审查什么",
+      "subtitle": "点击你想检测和遮盖的类别。随时可以更改。",
+      "start_button": "完成设置"
+    }
+  },
+  "home": {
+    "title": "主页",
+    "subtitle": "// 会话概览",
+    "section": {
+      "identity": "身份",
+      "session": "活跃会话",
+      "doms": "信任的 Dom"
+    },
+    "identity": {
+      "logged_in_as": "已登录为",
+      "copy_username": "复制用户名",
+      "copied": "已复制"
+    },
+    "session": {
+      "none_active": "没有活跃会话",
+      "none_active_hint": "从 Wolf 标签页开始。",
+      "ends_in": "结束于",
+      "started_at": "开始 {time}",
+      "remaining": "剩余",
+      "idle_tag": "空闲",
+      "active_tag": "活跃",
+      "lock_none": "无 LOCK",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "结束会话",
+      "end_confirm_title": "结束会话?",
+      "end_confirm_body": "Lock 将立即释放。无法撤销。",
+      "challenge_active": "游戏挑战激活",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "还没有信任的 Dom。",
+      "empty_hint": "从 Pairing 标签页与伙伴配对。",
+      "online": "在线",
+      "offline": "离线",
+      "remove": "移除"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "语言",
+      "current": "当前语言",
+      "change_button": "更改"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "实时控制",
+      "active_challenge": "活跃挑战",
+      "monitor": "显示器",
+      "detection_preset": "检测预设",
+      "enable_device": "启用设备",
+      "toy_pattern": "玩具模式",
+      "toy_level": "玩具强度",
+      "chastity": "贞操",
+      "targets": "目标",
+      "face_detection": "人脸检测",
+      "censor_style": "审查样式",
+      "reverse_censor": "反向审查",
+      "border": "边框",
+      "text_overlay": "文字叠加",
+      "beat_track": "节拍音轨",
+      "duration": "时长",
+      "lock_level": "Lock 等级",
+      "game_challenge": "游戏挑战",
+      "game": "游戏",
+      "metric": "指标",
+      "goal": "目标",
+      "stakes": "赌注",
+      "reward_mode": "奖励模式"
+    },
+    "title": "孤狼",
+    "initiate": "开始"
+  },
+  "dashboard": {
+    "title": "仪表盘",
+    "subtitle": "// 指挥中心",
+    "section": {
+      "profile": "个人资料",
+      "overview": "概览",
+      "live_challenges": "实时挑战",
+      "live_toys": "实时玩具"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "输入密码",
+      "subtitle": "输入紧急退出密码以结束此会话。",
+      "placeholder": "密码",
+      "error_required": "需要密码",
+      "end_button": "结束会话"
+    },
+    "set_password": {
+      "title": "设置紧急密码",
+      "subtitle": "你的 Dom 要求会话锁。设置紧急退出密码 (至少 4 个字符)。",
+      "placeholder": "密码 (至少 4 个字符)",
+      "confirm_placeholder": "确认密码",
+      "error_min": "密码至少 4 个字符",
+      "error_mismatch": "密码不匹配",
+      "skip": "跳过 Lock",
+      "set": "设置密码"
+    },
+    "warning": {
+      "title": "最大 Lock 已激活",
+      "body": "最大 Lock 会话激活时无法关闭应用。请先结束会话。"
+    }
+  },
+  "toy": {
+    "empty_state": "没有活跃玩具会话",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "恒定",
+      "pulse": "脉冲",
+      "wave": "波",
+      "random": "随机",
+      "edge": "Edge",
+      "reactive": "反应"
+    },
+    "quick": {
+      "punish": "惩罚",
+      "reward": "奖励",
+      "edge": "EDGE"
+    }
+  }
+}

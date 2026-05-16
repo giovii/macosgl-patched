@@ -1,0 +1,16 @@
+title: "160 BPM — Send It"
+display_order: 8
+sample: kick
+sample_rate: 44100
+output_filename: "bpm_160.flac"
+background_noise:
+  type: none
+  amplitude: 0.0
+
+# 160 BPM — race pace, all gas, no brakes.
+steps:
+  - type: stable
+    tempo_bpm: 160
+    duration: 1200
+    fade_in_duration: 6
+    fade_out_duration: 6

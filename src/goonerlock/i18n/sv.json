@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "Nästa",
+    "back": "Tillbaka",
+    "skip": "Hoppa över",
+    "cancel": "Avbryt",
+    "ok": "OK",
+    "continue": "Fortsätt",
+    "save": "Spara",
+    "close": "Stäng",
+    "confirm": "Bekräfta",
+    "yes": "Ja",
+    "no": "Nej",
+    "minutes": "minuter",
+    "hours": "timmar",
+    "days": "dagar"
+  },
+  "language": {
+    "picker_label": "Språk",
+    "picker_hint": "Välj språk för menyer, dialogrutor och verktygstips. Varumärkes- och lägesnamn förblir engelska.",
+    "intro_toast_title": "Språk tillgängligt",
+    "intro_toast_body": "GoonerLock stödjer nu {count} språk. Välj ditt eller stanna på engelska.",
+    "intro_toast_change": "Ändra",
+    "intro_toast_dismiss": "Stanna på engelska"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Välkommen",
+      "subtitle": "Inställningen tar ungefär en minut.",
+      "body": "GoonerLock körs helt på din maskin. Inget av din skärm lämnar enheten — endast sessionsmetadata delas med en parad partner, och bara när du startar en session.",
+      "language_label": "Appens språk"
+    },
+    "permissions": {
+      "title": "Skärminspelning",
+      "body": "GoonerLock behöver behörigheten Skärminspelning för att detektera mål. macOS frågar vid första skanningen. Du kan återkalla när som helst i Systeminställningar.",
+      "open_settings": "Öppna Systeminställningar",
+      "granted": "Behörighet beviljad.",
+      "denied": "Behörighet nekad — censur fungerar inte tills du beviljar."
+    },
+    "username": {
+      "title": "Välj användarnamn",
+      "subtitle": "Hur partners ser dig vid parning.",
+      "placeholder": "ditt namn",
+      "register_button": "Registrera",
+      "error_taken": "Detta användarnamn är redan taget.",
+      "error_invalid": "Använd 3–20 tecken, endast bokstäver och siffror."
+    },
+    "benchmark": {
+      "title": "Kalibrerar",
+      "subtitle": "Väljer bästa detekterings-preset för din maskin.",
+      "running": "Benchmark körs…",
+      "complete": "Rekommenderat preset: {preset}",
+      "device_label": "Enhet: {device}",
+      "next_button": "Bra"
+    },
+    "targets": {
+      "title": "Vad ska censureras",
+      "subtitle": "Tryck på kategorierna som ska detekteras och täckas. Kan ändras när som helst.",
+      "start_button": "Slutför inställning"
+    }
+  },
+  "home": {
+    "title": "HEM",
+    "subtitle": "// SESSIONSÖVERSIKT",
+    "section": {
+      "identity": "Identitet",
+      "session": "Aktiv Session",
+      "doms": "Pålitliga Doms"
+    },
+    "identity": {
+      "logged_in_as": "Inloggad som",
+      "copy_username": "Kopiera användarnamn",
+      "copied": "Kopierat"
+    },
+    "session": {
+      "none_active": "Ingen aktiv session",
+      "none_active_hint": "Starta en från Wolf-fliken.",
+      "ends_in": "Slutar om",
+      "started_at": "Startade {time}",
+      "remaining": "ÅTERSTÅR",
+      "idle_tag": "INAKTIV",
+      "active_tag": "AKTIV",
+      "lock_none": "INGET LOCK",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "Avsluta session",
+      "end_confirm_title": "Avsluta session?",
+      "end_confirm_body": "Ditt lock släpps omedelbart. Kan inte ångras.",
+      "challenge_active": "Spelutmaning aktiv",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "Inga pålitliga Doms ännu.",
+      "empty_hint": "Para med en partner från Pairing-fliken.",
+      "online": "online",
+      "offline": "offline",
+      "remove": "Ta bort"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "SPRÅK",
+      "current": "Nuvarande språk",
+      "change_button": "Ändra"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "Live-kontroller",
+      "active_challenge": "Aktiv utmaning",
+      "monitor": "Skärm",
+      "detection_preset": "Detekterings-preset",
+      "enable_device": "Aktivera enhet",
+      "toy_pattern": "Leksaksmönster",
+      "toy_level": "Leksaksnivå",
+      "chastity": "Kyskhet",
+      "targets": "Mål",
+      "face_detection": "Ansiktsigenkänning",
+      "censor_style": "Censurstil",
+      "reverse_censor": "Omvänd censur",
+      "border": "Ram",
+      "text_overlay": "Textöverlägg",
+      "beat_track": "Beat-spår",
+      "duration": "Längd",
+      "lock_level": "Lock-nivå",
+      "game_challenge": "Spelutmaning",
+      "game": "Spel",
+      "metric": "Mätvärde",
+      "goal": "Mål",
+      "stakes": "Insats",
+      "reward_mode": "Belöningsläge"
+    },
+    "title": "ENSAM VARG",
+    "initiate": "Starta"
+  },
+  "dashboard": {
+    "title": "PANEL",
+    "subtitle": "// KOMMANDOCENTRAL",
+    "section": {
+      "profile": "Profil",
+      "overview": "Översikt",
+      "live_challenges": "Live-utmaningar",
+      "live_toys": "Live-leksaker"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "Ange lösenord",
+      "subtitle": "Ange ditt nöduttagslösenord för att avsluta sessionen.",
+      "placeholder": "Lösenord",
+      "error_required": "Lösenord krävs",
+      "end_button": "Avsluta session"
+    },
+    "set_password": {
+      "title": "Ange nödlösenord",
+      "subtitle": "Din Dom kräver ett sessionslås. Ange ett nöduttagslösenord (minst 4 tecken).",
+      "placeholder": "Lösenord (minst 4 tecken)",
+      "confirm_placeholder": "Bekräfta lösenord",
+      "error_min": "Lösenord måste vara minst 4 tecken",
+      "error_mismatch": "Lösenorden stämmer inte",
+      "skip": "Hoppa över lock",
+      "set": "Ange lösenord"
+    },
+    "warning": {
+      "title": "Max-lock aktivt",
+      "body": "Du kan inte stänga appen medan en max-lock-session är aktiv. Avsluta sessionen först."
+    }
+  },
+  "toy": {
+    "empty_state": "INGEN AKTIV LEKSAKSESSION",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "Konst",
+      "pulse": "Puls",
+      "wave": "Våg",
+      "random": "Slum",
+      "edge": "Edge",
+      "reactive": "React"
+    },
+    "quick": {
+      "punish": "STRAFFA",
+      "reward": "BELÖNING",
+      "edge": "EDGE"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+/* minimal — plain user-coloured text, no decoration. The default. */
+
+.text-box {
+  color: var(--text-color);
+}
+
+/* Effects — these are body.fx-<name> classes selected from the JS side. */
+
+body.fx-glow .text-box {
+  text-shadow:
+    0 0 6px var(--text-color),
+    0 0 14px var(--text-color);
+}
+
+body.fx-pulse .text-box {
+  animation: gl-pulse 1.4s ease-in-out infinite alternate;
+}
+@keyframes gl-pulse {
+  from { transform: scale(0.96); opacity: 0.85; }
+  to   { transform: scale(1.04); opacity: 1.0; }
+}
+
+body.fx-rotate .text-box {
+  animation: gl-rotate 4s ease-in-out infinite alternate;
+}
+@keyframes gl-rotate {
+  from { transform: rotate(-3deg); }
+  to   { transform: rotate(3deg); }
+}
+
+body.fx-flicker .text-box {
+  animation: gl-flicker 0.18s steps(2) infinite;
+}
+@keyframes gl-flicker {
+  from { opacity: 1.0; }
+  to   { opacity: 0.6; }
+}

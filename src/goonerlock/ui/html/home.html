@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoonerLock Sub — Home</title>
+<style>
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-ExtraBold.ttf'); font-weight: 800; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-Black.ttf'); font-weight: 900; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Share Tech Mono'; src: url('../fonts/ShareTechMono-Regular.ttf'); font-weight: 400; }
+
+  :root {
+    --cyber-red: #FF003C;
+    --cyber-red-dim: #CC0030;
+    --cyber-red-subtle: rgba(255,0,60,0.08);
+    --cyber-red-glow: rgba(255,0,60,0.35);
+    --cyber-red-hot: #FF2D5B;
+    --cyber-cyan: #00F0FF;
+    --cyber-cyan-subtle: rgba(0,240,255,0.08);
+    --cyber-cyan-glow: rgba(0,240,255,0.30);
+    --cyber-yellow: #FCE300;
+    --cyber-yellow-dim: #CCB800;
+    --cyber-yellow-subtle: rgba(252,227,0,0.08);
+    --cyber-green: #00FF9C;
+    --cyber-green-subtle: rgba(0,255,156,0.08);
+    --bg-void: #06060B;
+    --bg-card: #0D0D16;
+    --bg-input: #090910;
+    --border-dim: #151520;
+    --border-active: #252535;
+    --text-primary: #E8E8F0;
+    --text-secondary: #6A6A80;
+    --text-muted: #3A3A4A;
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: none;
+    scrollbar-width: auto;
+    scrollbar-color: rgba(255,0,60,0.15) transparent;
+  }
+  body::-webkit-scrollbar { width: 10px; }
+  body::-webkit-scrollbar-track { background: transparent; }
+  body::-webkit-scrollbar-thumb { background: rgba(255,0,60,0.15); }
+  body::-webkit-scrollbar-thumb:hover { background: rgba(255,0,60,0.25); }
+
+  /* ── RTL pass (Arabic) ─────────────── */
+  /* Most layouts use flex/text-align: center which work in either
+     direction; the section-line gradient is the one element with a
+     baked-in left→right flow that needs an explicit flip. */
+  html[dir="rtl"] .section-line {
+    background: linear-gradient(270deg, var(--border-dim), transparent);
+  }
+  html[dir="rtl"] .session-top { flex-direction: row-reverse; }
+  html[dir="rtl"] .challenge-foot { flex-direction: row-reverse; }
+
+  .content-area {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 14px 16px;
+  }
+
+  /* ── Title ─────────────────── */
+  .page-title {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .page-title h1 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 8px;
+    color: var(--text-primary);
+    text-transform: uppercase;
+  }
+  .page-title .sub {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--cyber-red);
+    letter-spacing: 3px;
+    margin-top: 4px;
+  }
+
+  /* ── Section label ─────────────────── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 8px;
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--cyber-red);
+    min-width: 16px;
+  }
+  .section-text {
+    font-family: var(--font-display);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-dim), transparent);
+  }
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 7px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    padding: 2px 6px;
+    border: 1px solid var(--border-dim);
+  }
+  .section-tag.active {
+    color: var(--cyber-yellow);
+    border-color: var(--cyber-yellow);
+  }
+
+  /* ── Cyber card ─────────────────── */
+  .cyber-card {
+    background: var(--bg-card);
+    padding: 14px;
+    margin-bottom: 10px;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%,
+                       8px 100%, 0 calc(100% - 8px));
+  }
+  .cyber-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    clip-path: inherit;
+    border: 1px solid var(--border-dim);
+    pointer-events: none;
+  }
+  .cyber-card .accent-bar {
+    position: absolute;
+    top: 0; left: 0;
+    width: 50%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyber-red), transparent);
+  }
+
+  /* ── Identity hero ─────────────────── */
+  .identity-hero {
+    text-align: center;
+    padding: 18px 14px;
+  }
+  .identity-avatar {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 10px;
+    background: var(--cyber-red);
+    color: var(--bg-void);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%,
+                       6px 100%, 0 calc(100% - 6px));
+    box-shadow: 0 0 20px var(--cyber-red-glow);
+  }
+  .identity-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: var(--cyber-yellow);
+    text-shadow: 0 0 18px rgba(252,227,0,0.25);
+  }
+  .identity-role {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* ── Session banner (active session card) ─────────────────── */
+  .session-banner {
+    background: var(--bg-card);
+    padding: 18px 16px 14px;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%,
+                       10px 100%, 0 calc(100% - 10px));
+    margin-bottom: 10px;
+  }
+  .session-banner::before {
+    content: '';
+    position: absolute; inset: 0; clip-path: inherit;
+    border: 1px solid var(--cyber-yellow);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .session-banner .accent-bar {
+    position: absolute;
+    top: 0; left: 0;
+    width: 60%; height: 2px;
+    background: linear-gradient(90deg, var(--cyber-yellow), transparent);
+    box-shadow: 0 0 6px rgba(252,227,0,0.3);
+  }
+  .session-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .session-dom {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--text-primary);
+  }
+  .session-lock {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--cyber-red);
+    padding: 2px 6px;
+    border: 1px solid var(--cyber-red);
+    text-transform: uppercase;
+  }
+  .session-lock.level-none  { color: var(--text-muted); border-color: var(--border-dim); }
+  .session-lock.level-soft  { color: var(--cyber-yellow); border-color: var(--cyber-yellow); }
+  .session-lock.level-hard  { color: var(--cyber-red); border-color: var(--cyber-red); }
+  .session-lock.level-maximum { color: var(--cyber-red-hot); border-color: var(--cyber-red-hot); }
+
+  .session-timer {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 44px;
+    color: var(--cyber-yellow);
+    text-shadow: 0 0 20px rgba(252,227,0,0.35);
+    letter-spacing: 4px;
+    text-align: center;
+    margin: 6px 0 4px;
+  }
+  .session-timer-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 3px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .session-end-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    background: transparent;
+    border: 1px solid var(--cyber-red);
+    color: var(--cyber-red);
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 9px 12px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.15s;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%,
+                       6px 100%, 0 calc(100% - 6px));
+  }
+  .session-end-btn:hover {
+    background: var(--cyber-red-subtle);
+    box-shadow: 0 0 10px var(--cyber-red-glow);
+  }
+  .session-end-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .session-empty {
+    background: var(--bg-card);
+    padding: 22px 14px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%,
+                       8px 100%, 0 calc(100% - 8px));
+  }
+  .session-empty::before {
+    content: '';
+    position: absolute; inset: 0; clip-path: inherit;
+    border: 1px dashed var(--border-dim);
+    pointer-events: none;
+  }
+
+  /* ── Inline challenge status card (reuses the Wolf-tab pattern) ── */
+  .challenge-card {
+    background: var(--bg-card);
+    padding: 14px;
+    margin-top: 10px;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%,
+                       8px 100%, 0 calc(100% - 8px));
+  }
+  .challenge-card::before {
+    content: '';
+    position: absolute; inset: 0; clip-path: inherit;
+    border: 1px solid var(--cyber-cyan);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .challenge-card .accent-bar {
+    position: absolute;
+    top: 0; left: 0;
+    width: 40%; height: 2px;
+    background: linear-gradient(90deg, var(--cyber-cyan), transparent);
+    box-shadow: 0 0 6px var(--cyber-cyan-glow);
+  }
+  .challenge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .challenge-game {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--cyber-cyan);
+  }
+  .challenge-tag {
+    font-family: var(--font-mono);
+    font-size: 7px;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    padding: 2px 6px;
+    border: 1px solid var(--border-dim);
+  }
+  .challenge-metric {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    margin: 8px 0 4px;
+    font-family: var(--font-display);
+  }
+  .challenge-curr {
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--text-primary);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+  .challenge-slash {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin: 0 1px 4px;
+  }
+  .challenge-goal {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+  .challenge-unit {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-left: auto;
+    margin-bottom: 6px;
+  }
+  .challenge-bar {
+    position: relative;
+    height: 4px;
+    background: rgba(255,255,255,0.06);
+    margin: 4px 0 10px;
+    overflow: hidden;
+  }
+  .challenge-bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: linear-gradient(90deg, var(--cyber-red), var(--cyber-red-hot));
+    transition: width 0.3s ease;
+  }
+  .challenge-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .challenge-cell {
+    background: var(--bg-input);
+    border: 1px solid var(--border-dim);
+    padding: 8px 10px;
+    clip-path: polygon(0 0, calc(100% - 3px) 0, 100% 3px, 100% 100%,
+                       3px 100%, 0 calc(100% - 3px));
+  }
+  .challenge-cell-label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .challenge-cell-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-top: 2px;
+  }
+  .challenge-cell.time  .challenge-cell-value { color: var(--cyber-yellow); }
+  .challenge-cell.red   .challenge-cell-value { color: var(--cyber-red); }
+  .challenge-cell.green .challenge-cell-value { color: var(--cyber-green); }
+
+  /* ── Trusted Doms list ─────────────────── */
+  .dom-row {
+    background: var(--bg-card);
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%,
+                       4px 100%, 0 calc(100% - 4px));
+  }
+  .dom-row::before {
+    content: '';
+    position: absolute; inset: 0; clip-path: inherit;
+    border: 1px solid var(--border-dim);
+    pointer-events: none;
+  }
+  .dom-row.online::before { border-color: var(--cyber-green); opacity: 0.6; }
+  .dom-row.active::before { border-color: var(--cyber-yellow); opacity: 0.7; }
+
+  .dom-avatar {
+    width: 36px; height: 36px;
+    background: var(--bg-input);
+    color: var(--cyber-red);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%,
+                       4px 100%, 0 calc(100% - 4px));
+    flex-shrink: 0;
+  }
+  .dom-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .dom-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+  }
+  .dom-state {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-top: 1px;
+    text-transform: uppercase;
+  }
+  .dom-state.online { color: var(--cyber-green); }
+  .dom-state.active { color: var(--cyber-yellow); }
+
+  .dom-empty {
+    background: var(--bg-card);
+    padding: 20px 14px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%,
+                       6px 100%, 0 calc(100% - 6px));
+  }
+  .dom-empty::before {
+    content: '';
+    position: absolute; inset: 0; clip-path: inherit;
+    border: 1px dashed var(--border-dim);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="content-area">
+
+  <div class="page-title">
+    <h1 data-i18n="home.title">HOME</h1>
+    <div class="sub" data-i18n="home.subtitle">// SESSION OVERVIEW</div>
+  </div>
+
+  <!-- 01 Identity -->
+  <div class="section-label">
+    <span class="section-num">01</span>
+    <span class="section-text" data-i18n="home.section.identity">Identity</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="cyber-card">
+    <div class="accent-bar"></div>
+    <div class="identity-hero">
+      <div class="identity-avatar" id="identity-avatar">??</div>
+      <div class="identity-name" id="identity-name">-</div>
+      <div class="identity-role">// SUB</div>
+    </div>
+  </div>
+
+  <!-- 02 Active Session -->
+  <div class="section-label">
+    <span class="section-num">02</span>
+    <span class="section-text" data-i18n="home.section.session">Active Session</span>
+    <span class="section-line"></span>
+    <span class="section-tag" id="session-tag">IDLE</span>
+  </div>
+
+  <div id="session-empty" class="session-empty" data-i18n="home.session.none_active">
+    // NO ACTIVE SESSION
+  </div>
+
+  <div id="session-active" style="display:none">
+    <div class="session-banner">
+      <div class="accent-bar"></div>
+      <div class="session-top">
+        <div class="session-dom" id="session-dom">DOM</div>
+        <div class="session-lock level-none" id="session-lock"
+             data-i18n="home.session.lock_none">NO LOCK</div>
+      </div>
+      <div class="session-timer" id="session-timer">--:--:--</div>
+      <div class="session-timer-label" data-i18n="home.session.remaining">REMAINING</div>
+
+      <!-- Inline challenge card (visible only when armed) -->
+      <div id="challenge-card-wrap" style="display:none">
+        <div class="challenge-card">
+          <div class="accent-bar"></div>
+          <div class="challenge-row">
+            <div class="challenge-game" id="challenge-title">CS2 // KILLS</div>
+          </div>
+          <div class="challenge-metric">
+            <span class="challenge-curr" id="challenge-curr">0</span>
+            <span class="challenge-slash">/</span>
+            <span class="challenge-goal" id="challenge-goal">0</span>
+            <span class="challenge-unit" id="challenge-unit">UNITS</span>
+          </div>
+          <div class="challenge-bar">
+            <div class="challenge-bar-fill" id="challenge-bar-fill"
+                 style="width:0%"></div>
+          </div>
+          <div class="challenge-foot">
+            <div class="challenge-cell time">
+              <div class="challenge-cell-label">Time Left</div>
+              <div class="challenge-cell-value" id="challenge-time">--:--</div>
+            </div>
+            <div class="challenge-cell red">
+              <div class="challenge-cell-label">If runs out</div>
+              <div class="challenge-cell-value" id="challenge-penalty">+00:00</div>
+            </div>
+            <div class="challenge-cell green">
+              <div class="challenge-cell-label">If hit goal</div>
+              <div class="challenge-cell-value" id="challenge-reward">-00:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="session-end-btn" id="session-end-btn"
+              data-i18n="home.session.end_button" disabled>End Session</button>
+    </div>
+  </div>
+
+  <!-- 03 Trusted Doms -->
+  <div class="section-label">
+    <span class="section-num">03</span>
+    <span class="section-text" data-i18n="home.section.doms">Trusted Doms</span>
+    <span class="section-line"></span>
+    <span class="section-tag" id="doms-count-tag">0</span>
+  </div>
+
+  <div id="doms-empty" class="dom-empty" data-i18n="home.doms.empty">
+    // NO PAIRED DOMS
+  </div>
+  <div id="doms-list" style="display:none"></div>
+
+</div>
+
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script>
+// ── Bridge ─────────────────────────────────────────────────
+let bridge = null;
+let i18nBridge = null;
+new QWebChannel(qt.webChannelTransport, (channel) => {
+  bridge = channel.objects.bridge;
+  i18nBridge = channel.objects.i18n || null;
+});
+
+// ── i18n helpers ───────────────────────────────────────────
+// Python pushes `window.I18N` (the active-locale string dict) into the
+// page on load and on every locale-change.  `t(key)` walks dot-paths.
+window.I18N = window.I18N || {};
+window.t = function (key) {
+  let d = window.I18N;
+  for (const part of key.split('.')) {
+    if (d == null || typeof d !== 'object' || !(part in d)) return key;
+    d = d[part];
+  }
+  return (typeof d === 'string') ? d : key;
+};
+
+// Walk every [data-i18n] node and refresh its text content.  Buttons
+// keep their listeners; only textContent is touched.
+window.applyI18n = function () {
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (!key) return;
+    const val = window.t(key);
+    if (val !== key) el.textContent = val;
+  });
+};
+
+// ── Formatters / display maps (parity with HUD + Dom panel) ────
+const _GAME_DISPLAY = {
+  cs2: 'CS2', dota2: 'DOTA 2', lol: 'LOL', tft: 'TFT', valorant: 'VALORANT',
+};
+const _METRIC_DISPLAY = {
+  kills: 'KILLS', wins: 'WINS', kda: 'KDA', hs_pct: 'HS %', mvp: 'MVP',
+  objective: 'OBJECTIVE', place: 'PLACE',
+};
+
+function _fmtMMSS(secs) {
+  const s = Math.max(0, Math.min(99*60+59, Math.floor(secs || 0)));
+  return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+}
+// V3.6 fix — Auto-expanding duration formatter.  Used for challenge
+// Time Left displays where window_secs can exceed 99:59 (up to 12h).
+// Below 1h reads MM:SS; at 1h+ reads H:MM:SS so a 125-min challenge
+// window actually ticks down from 2:05:00 rather than staying at 99:59
+// for the first 25 minutes.  Kept separate from _fmtMMSS because
+// penalty/reward delta cells want the fixed MM:SS bound.
+function _fmtHMSAuto(secs) {
+  const s = Math.max(0, Math.floor(secs || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2,'0') + ':' + String(r).padStart(2,'0');
+  }
+  return String(m).padStart(2,'0') + ':' + String(r).padStart(2,'0');
+}
+function _fmtHMS(secs) {
+  const s = Math.max(0, Math.floor(secs || 0));
+  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), r = s%60;
+  if (h > 0) {
+    return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') +
+           ':' + String(r).padStart(2,'0');
+  }
+  return String(m).padStart(2,'0') + ':' + String(r).padStart(2,'0');
+}
+function _fmtSignedDelta(secs) {
+  if (!secs) return '\u00B100:00';
+  if (secs > 0) return '\u2212' + _fmtMMSS(secs);
+  return '+' + _fmtMMSS(-secs);
+}
+function _fmtNumber(v) {
+  v = +v || 0;
+  return (Math.abs(v - Math.round(v)) < 1e-3) ? String(Math.round(v)) : v.toFixed(2);
+}
+function _initials(name) {
+  if (!name) return '??';
+  const parts = name.replace(/-/g,'_').split('_').filter(Boolean);
+  if (!parts.length) return (name.slice(0,2) || '??').toUpperCase();
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return parts[0].slice(0,2).toUpperCase();
+}
+
+// ── Identity ─────────────────────────────────────────────
+function setIdentity(payload) {
+  if (!payload) return;
+  document.getElementById('identity-avatar').textContent
+    = _initials(payload.name || '');
+  document.getElementById('identity-name').textContent
+    = payload.name || '-';
+}
+
+// ── Session banner ──────────────────────────────────────
+function setSession(session) {
+  const activeWrap = document.getElementById('session-active');
+  const emptyWrap = document.getElementById('session-empty');
+  const tag = document.getElementById('session-tag');
+  const endBtn = document.getElementById('session-end-btn');
+  if (!session) {
+    activeWrap.style.display = 'none';
+    emptyWrap.style.display = '';
+    tag.textContent = 'IDLE';
+    tag.classList.remove('active');
+    endBtn.disabled = true;
+    return;
+  }
+  activeWrap.style.display = '';
+  emptyWrap.style.display = 'none';
+  tag.textContent = 'ACTIVE';
+  tag.classList.add('active');
+
+  document.getElementById('session-dom').textContent
+    = (session.dom_username || 'DOM').toUpperCase();
+  document.getElementById('session-timer').textContent
+    = _fmtHMS(session.secs || 0);
+
+  const lock = document.getElementById('session-lock');
+  const level = (session.lock_level || 'none').toLowerCase();
+  lock.className = 'session-lock level-' + level;
+  lock.textContent = (
+    level === 'none' ? 'NO LOCK' :
+    level === 'soft' ? 'SOFT LOCK' :
+    level === 'hard' ? 'HARD LOCK' :
+    level === 'maximum' ? 'MAX LOCK' :
+    level.toUpperCase()
+  );
+
+  // End button — enabled only when lock_level allows unilateral end.
+  // Soft/hard/max require dom end; show disabled for those.
+  endBtn.disabled = (level === 'hard' || level === 'maximum');
+}
+
+function setSessionTick(secs) {
+  document.getElementById('session-timer').textContent = _fmtHMS(secs || 0);
+}
+
+document.getElementById('session-end-btn').addEventListener('click', () => {
+  if (bridge && !document.getElementById('session-end-btn').disabled) {
+    bridge.onEndSession();
+  }
+});
+
+// ── Challenge card (inline, inside the session banner) ───
+function updateChallengeCard(payload) {
+  const wrap = document.getElementById('challenge-card-wrap');
+  if (!wrap || !payload) return;
+  wrap.style.display = '';
+  const game = _GAME_DISPLAY[payload.game]     || (payload.game || '').toUpperCase();
+  const metric = _METRIC_DISPLAY[payload.metric] || (payload.metric || '').toUpperCase();
+  document.getElementById('challenge-title').textContent
+    = [game, metric].filter(Boolean).join(' // ') || 'GAME CHALLENGE';
+  const timeLeft = Math.max(0,
+    (payload.window_secs || 0) - (payload.elapsed_secs || 0));
+  // Time Left now lives in its own foot cell (same style as the
+  // red/green projection cells), so the value is just MM:SS — the
+  // "Time Left" label is already above it in the cell's label row.
+  document.getElementById('challenge-time').textContent = _fmtHMSAuto(timeLeft);
+  // reward_mode flows in from the Dom via the session's challenge
+  // spec; defaulted to 'reduce' for pre-UNLOCK Subs.
+  const rewardMode = payload.reward_mode || 'reduce';
+  document.getElementById('challenge-card-wrap').dataset.rewardMode = rewardMode;
+  document.getElementById('challenge-curr').textContent = _fmtNumber(payload.current);
+  document.getElementById('challenge-goal').textContent = _fmtNumber(payload.goal);
+  document.getElementById('challenge-unit').textContent = metric || 'UNITS';
+  let ratio = 0;
+  if (payload.goal && payload.goal > 0) {
+    ratio = Math.max(0, Math.min(1, (payload.current || 0) / payload.goal));
+  }
+  document.getElementById('challenge-bar-fill').style.width
+    = (ratio * 100).toFixed(1) + '%';
+  const penalty = (payload.penalty_projection != null)
+    ? payload.penalty_projection
+    : (payload.projected_delta != null && payload.projected_delta < 0
+       ? payload.projected_delta : 0);
+  const reward = (payload.reward_projection != null)
+    ? payload.reward_projection
+    : (payload.projected_delta != null && payload.projected_delta > 0
+       ? payload.projected_delta : 0);
+  document.getElementById('challenge-penalty').textContent = _fmtSignedDelta(penalty);
+  // Reward cell readout varies by mode:
+  //   'reduce' — classical −MM:SS countdown
+  //   'unlock' — literal "UNLOCK" (session ends on success)
+  //   'none'   — em-dash (no reward; penalty-only challenge)
+  const rewardEl = document.getElementById('challenge-reward');
+  if (rewardMode === 'unlock') {
+    rewardEl.textContent = 'UNLOCK';
+  } else if (rewardMode === 'none') {
+    rewardEl.textContent = '\u2014';
+  } else {
+    rewardEl.textContent = _fmtSignedDelta(reward);
+  }
+}
+function hideChallengeCard() {
+  const wrap = document.getElementById('challenge-card-wrap');
+  if (wrap) wrap.style.display = 'none';
+}
+
+// ── Trusted Doms ─────────────────────────────────────────
+function setTrustedDoms(doms) {
+  const listEl = document.getElementById('doms-list');
+  const emptyEl = document.getElementById('doms-empty');
+  const tag = document.getElementById('doms-count-tag');
+  doms = doms || [];
+  tag.textContent = String(doms.length);
+  if (doms.length === 0) {
+    listEl.style.display = 'none';
+    emptyEl.style.display = '';
+    listEl.innerHTML = '';
+    return;
+  }
+  listEl.style.display = '';
+  emptyEl.style.display = 'none';
+  listEl.innerHTML = '';
+  for (const d of doms) {
+    const name = (d.username || '?');
+    const state = (d.state || 'offline').toLowerCase();
+    const row = document.createElement('div');
+    row.className = 'dom-row ' + state;
+    const avatar = document.createElement('div');
+    avatar.className = 'dom-avatar';
+    avatar.textContent = _initials(name);
+    row.appendChild(avatar);
+    const info = document.createElement('div');
+    info.className = 'dom-info';
+    const nm = document.createElement('div');
+    nm.className = 'dom-name';
+    nm.textContent = name.toUpperCase();
+    const st = document.createElement('div');
+    st.className = 'dom-state ' + state;
+    st.textContent = state.toUpperCase();
+    info.appendChild(nm);
+    info.appendChild(st);
+    row.appendChild(info);
+    listEl.appendChild(row);
+  }
+}
+
+// Exposed for Python runJavaScript
+window.setIdentity = setIdentity;
+window.setSession = setSession;
+window.setSessionTick = setSessionTick;
+window.updateChallengeCard = updateChallengeCard;
+window.hideChallengeCard = hideChallengeCard;
+window.setTrustedDoms = setTrustedDoms;
+</script>
+</body>
+</html>

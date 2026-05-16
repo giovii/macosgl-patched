@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>GoonerLock Live Config</title>
+<style>
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-Bold.ttf') format('truetype'); font-weight:700; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-Regular.ttf') format('truetype'); font-weight:400; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-Bold.ttf') format('truetype'); font-weight:700; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-Regular.ttf') format('truetype'); font-weight:400; }
+  @font-face { font-family: 'Share Tech Mono'; src: url('../fonts/ShareTechMono-Regular.ttf') format('truetype'); }
+
+  :root {
+    --cyber-red:        #FF003C;
+    --cyber-red-soft:   rgba(255, 0, 60, 0.12);
+    --cyber-yellow:     #FCE300;
+    --cyber-yellow-dim: rgba(252, 227, 0, 0.18);
+    --cyber-cyan:       #00F0FF;
+    --bg-panel:         rgba(10, 10, 18, 0.92);
+    --bg-card:          rgba(20, 20, 30, 0.95);
+    --border-active:    #FF003C;
+    --border-dim:       rgba(255, 255, 255, 0.08);
+    --text-primary:     #E0E0E8;
+    --text-secondary:   #6A6A80;
+  }
+
+  html, body {
+    margin: 0; padding: 0; height: 100vh; width: 100vw;
+    background: transparent !important;
+    color: var(--text-primary);
+    font-family: 'Rajdhani', sans-serif;
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--bg-panel) !important;
+    border: 1px solid var(--border-active);
+    border-radius: 4px;
+    box-shadow: 0 0 12px rgba(255,0,60,0.4);
+    box-sizing: border-box;
+    padding: 0;
+  }
+
+  .hud-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px;
+    background: linear-gradient(90deg, var(--cyber-red-soft), transparent);
+    border-bottom: 1px solid var(--border-dim);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--cyber-red);
+  }
+  .hud-header .end-btn {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--cyber-yellow);
+    border: 1px solid var(--cyber-yellow);
+    padding: 3px 8px;
+    cursor: pointer;
+    background: transparent;
+    letter-spacing: 1px;
+  }
+  .hud-header .end-btn:hover { background: var(--cyber-yellow-dim); }
+
+  .hud-body {
+    padding: 10px 12px 12px 12px;
+    overflow-y: auto;
+    height: calc(100vh - 38px);
+    box-sizing: border-box;
+  }
+
+  .section {
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--cyber-cyan);
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed var(--border-dim);
+  }
+  .row-label {
+    font-size: 9px;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    margin-top: 8px;
+    text-transform: uppercase;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  select, input[type="text"], input[type="number"] {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    color: var(--text-primary);
+    padding: 6px 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    border-radius: 2px;
+    box-sizing: border-box;
+  }
+  select { cursor: pointer; }
+  select:focus, input:focus { outline: none; border-color: var(--cyber-red); }
+
+  input[type="range"] {
+    width: 100%;
+    height: 6px;
+    -webkit-appearance: none; appearance: none;
+    background: var(--border-dim);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--cyber-yellow);
+    border: 2px solid #000;
+    cursor: pointer;
+  }
+
+  .pill-grid {
+    display: grid;
+    gap: 4px;
+  }
+  .pill-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .pill-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .pill-grid.cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+  .pill-item {
+    border: 1px solid var(--border-dim);
+    background: var(--bg-card);
+    padding: 5px 4px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 2px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    user-select: none;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .pill-item:hover { border-color: var(--cyber-cyan); color: var(--cyber-cyan); }
+  .pill-item.sel-cyan { border-color: var(--cyber-cyan); color: var(--cyber-cyan); background: rgba(0, 240, 255, 0.08); }
+  .pill-item.sel-red  { border-color: var(--cyber-red);  color: var(--cyber-red);  background: rgba(255, 0, 60, 0.10); }
+
+  .quick-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .quick-btn {
+    border: 1px solid var(--cyber-red);
+    background: transparent;
+    color: var(--cyber-red);
+    padding: 6px 4px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .quick-btn:hover { background: var(--cyber-red-soft); }
+
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 2px;
+    padding: 6px 10px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-row.active { border-color: var(--cyber-red); color: var(--cyber-red); }
+
+  .readout {
+    color: var(--cyber-yellow);
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .release-btn {
+    width: 100%;
+    border: 1px solid var(--cyber-yellow);
+    color: var(--cyber-yellow);
+    background: transparent;
+    padding: 8px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    border-radius: 2px;
+    margin-top: 6px;
+  }
+  .release-btn:hover { background: var(--cyber-yellow-dim); }
+
+  /* Hidden by default — JS reveals based on state */
+  .live-only, .toy-only, .tempo-only { display: none; }
+  body.has-live .live-only { display: block; }
+  body.has-toy .toy-only { display: block; }
+  body.has-tempo .tempo-only { display: block; }
+</style>
+</head>
+<body>
+  <div class="hud-header">
+    <span>LIVE CONFIG</span>
+    <button class="end-btn" id="end-btn">END SESSION</button>
+  </div>
+
+  <div class="hud-body">
+
+    <!-- BEAT TRACK -->
+    <div class="section">
+      <div class="section-title">BEAT TRACK</div>
+
+      <div class="row-label">PACK</div>
+      <select id="binaural-pack">
+        <option value="">— None —</option>
+      </select>
+
+      <div class="row-label">VOLUME &nbsp;<span class="readout" id="vol-readout">50</span></div>
+      <input type="range" id="binaural-volume" min="0" max="100" value="50" />
+
+      <div class="row-label">DRUM SAMPLE</div>
+      <div class="pill-grid cols-6" data-group="live_beat_sample">
+        <div class="pill-item sel-cyan" data-value="kick">KICK</div>
+        <div class="pill-item" data-value="sub">SUB</div>
+        <div class="pill-item" data-value="clap">CLAP</div>
+        <div class="pill-item" data-value="tap">TAP</div>
+        <div class="pill-item" data-value="hat">HAT</div>
+        <div class="pill-item" data-value="snap">SNAP</div>
+      </div>
+
+      <div class="tempo-only">
+        <div class="row-label">TEMPO &nbsp;<span class="readout" id="tempo-readout">80 BPM</span></div>
+        <input type="range" id="live-beat-tempo" min="40" max="220" value="80" />
+      </div>
+    </div>
+
+    <!-- CENSOR -->
+    <div class="section">
+      <div class="section-title">CENSOR</div>
+
+      <div class="row-label">TILE SIZE &nbsp;<span class="readout" id="tile-readout">9</span></div>
+      <input type="range" id="tile-size" min="4" max="64" value="9" />
+
+      <div class="row-label">SHAPE PADDING &nbsp;<span class="readout" id="pad-readout">0%</span></div>
+      <input type="range" id="shape-padding" min="0" max="100" value="0" />
+    </div>
+
+    <!-- TEXT OVERLAY -->
+    <div class="section">
+      <div class="section-title">TEXT OVERLAY</div>
+
+      <div class="row-label">TEXT SCALE &nbsp;<span class="readout" id="text-scale-readout">100%</span></div>
+      <input type="range" id="text-scale" min="50" max="200" value="100" />
+    </div>
+
+    <!-- TOYS -->
+    <div class="section toy-only">
+      <div class="section-title">TOY</div>
+
+      <div class="row-label">PATTERN</div>
+      <div class="pill-grid cols-4" data-group="toy_pattern">
+        <div class="pill-item sel-red" data-value="off">OFF</div>
+        <div class="pill-item" data-value="constant">CONSTANT</div>
+        <div class="pill-item" data-value="pulse">PULSE</div>
+        <div class="pill-item" data-value="wave">WAVE</div>
+        <div class="pill-item" data-value="random">RANDOM</div>
+        <div class="pill-item" data-value="edge">EDGE</div>
+        <div class="pill-item" data-value="reactive">REACT</div>
+      </div>
+
+      <div class="row-label">LEVEL &nbsp;<span class="readout" id="toy-level-readout">10</span></div>
+      <input type="range" id="toy-level" min="0" max="20" value="10" />
+
+      <div class="quick-row">
+        <button class="quick-btn" data-toy-pattern="edge">EDGE</button>
+        <button class="quick-btn" data-toy-pattern="off" data-toy-level="0">REWARD</button>
+        <button class="quick-btn" data-toy-pattern="constant" data-toy-level="20">PUNISH</button>
+      </div>
+
+      <div class="toggle-row" id="toy-lock-toggle" style="margin-top:6px;">
+        <span>CHASTITY LOCK</span>
+        <span id="toy-lock-state">OFF</span>
+      </div>
+
+      <button class="release-btn" id="toy-release">⚠ RELEASE</button>
+    </div>
+
+  </div>
+
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script>
+'use strict';
+
+let bridge = null;
+let pendingState = null;
+let liveTempoOn = false;
+
+new QWebChannel(qt.webChannelTransport, function(channel) {
+  bridge = channel.objects.bridge;
+  populatePacks();
+  if (pendingState) { applyHudState(pendingState); pendingState = null; }
+});
+
+function populatePacks() {
+  if (!bridge) return;
+  const sel = document.getElementById('binaural-pack');
+  bridge.listBinauralPacks(function(json) {
+    let packs = [];
+    try { packs = JSON.parse(json || '[]'); } catch(_) {}
+    sel.querySelectorAll('option:not([value=""])').forEach(o => o.remove());
+    for (const p of packs) {
+      const opt = document.createElement('option');
+      opt.value = p.name;
+      let suffix = '';
+      if (p.source === 'custom') suffix = '  (custom)';
+      else if (p.source === 'live') suffix = '  ⚡';
+      opt.textContent = p.title + suffix;
+      sel.appendChild(opt);
+    }
+  });
+}
+
+// === Pill grid toggle (radio behaviour, sticky selection class) ============
+document.querySelectorAll('.pill-grid[data-group]').forEach(grid => {
+  const group = grid.dataset.group;
+  grid.querySelectorAll('.pill-item').forEach(p => {
+    p.addEventListener('click', () => {
+      const sel = group === 'toy_pattern' ? 'sel-red' : 'sel-cyan';
+      grid.querySelectorAll('.pill-item').forEach(x => x.classList.remove(sel));
+      p.classList.add(sel);
+      if (!bridge) return;
+      if (group === 'live_beat_sample') bridge.onLiveBeatSample(p.dataset.value);
+      else if (group === 'toy_pattern') bridge.onLiveToyPattern(p.dataset.value);
+    });
+  });
+});
+
+// === Sliders ==============================================================
+function wireSlider(id, readoutId, suffix, sendFn) {
+  const slider = document.getElementById(id);
+  const readout = readoutId ? document.getElementById(readoutId) : null;
+  if (!slider) return;
+  function fill() {
+    const pct = (slider.value - slider.min) / (slider.max - slider.min) * 100;
+    slider.style.background =
+      'linear-gradient(90deg, var(--cyber-yellow-dim) 0%, var(--cyber-yellow) ' + pct + '%, var(--border-dim) ' + pct + '%)';
+  }
+  slider.addEventListener('input', () => {
+    if (readout) readout.textContent = slider.value + (suffix || '');
+    fill();
+    if (bridge && sendFn) sendFn(parseInt(slider.value, 10));
+  });
+  fill();
+}
+
+wireSlider('binaural-volume', 'vol-readout', '', v => bridge.onBinauralVolume(v));
+wireSlider('live-beat-tempo', 'tempo-readout', ' BPM', v => bridge.onLiveBeatTempo(v));
+wireSlider('tile-size', 'tile-readout', '', v => bridge.onLiveTileSize(v));
+wireSlider('shape-padding', 'pad-readout', '%', v => bridge.onShapePadding(v));
+wireSlider('text-scale', 'text-scale-readout', '%', v => bridge.onTextScale(v));
+wireSlider('toy-level', 'toy-level-readout', '', v => bridge.onLiveToyLevel(v));
+
+// === Pack dropdown ========================================================
+document.getElementById('binaural-pack').addEventListener('change', (e) => {
+  const v = e.target.value;
+  const isLive = v === 'live_tempo';
+  document.body.classList.toggle('has-tempo', isLive);
+  if (bridge) bridge.onBinauralPack(v);
+});
+
+// === Toy quick buttons ====================================================
+document.querySelectorAll('.quick-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!bridge) return;
+    if (btn.dataset.toyPattern) bridge.onLiveToyPattern(btn.dataset.toyPattern);
+    if (btn.dataset.toyLevel != null) {
+      const lv = parseInt(btn.dataset.toyLevel, 10);
+      bridge.onLiveToyLevel(lv);
+      const ls = document.getElementById('toy-level');
+      if (ls) { ls.value = lv; ls.dispatchEvent(new Event('input')); }
+    }
+  });
+});
+
+// === Lock toggle ==========================================================
+document.getElementById('toy-lock-toggle').addEventListener('click', () => {
+  const row = document.getElementById('toy-lock-toggle');
+  const state = document.getElementById('toy-lock-state');
+  const newLocked = !row.classList.contains('active');
+  row.classList.toggle('active', newLocked);
+  state.textContent = newLocked ? 'ON' : 'OFF';
+  if (bridge) bridge.onLiveToyLock(newLocked);
+});
+
+// === Release ==============================================================
+document.getElementById('toy-release').addEventListener('click', () => {
+  if (bridge) bridge.onLiveToyRelease();
+});
+
+// === End Session ==========================================================
+document.getElementById('end-btn').addEventListener('click', () => {
+  if (bridge) bridge.onEndSession();
+});
+
+// === Apply state from Python ==============================================
+window.applyHudState = function(state) {
+  if (!state || typeof state !== 'object') return;
+  if (!bridge) { pendingState = state; return; }
+
+  if (typeof state.binaural_pack === 'string') {
+    document.getElementById('binaural-pack').value = state.binaural_pack;
+    document.body.classList.toggle('has-tempo', state.binaural_pack === 'live_tempo');
+  }
+  if (typeof state.binaural_volume === 'number') {
+    const s = document.getElementById('binaural-volume');
+    s.value = Math.round(state.binaural_volume * 100);
+    s.dispatchEvent(new Event('input'));
+  }
+  if (typeof state.live_beat_sample === 'string') {
+    document.querySelectorAll('[data-group="live_beat_sample"] .pill-item').forEach(p => {
+      p.classList.toggle('sel-cyan', p.dataset.value === state.live_beat_sample);
+    });
+  }
+  if (typeof state.live_beat_tempo_bpm === 'number') {
+    const s = document.getElementById('live-beat-tempo');
+    s.value = state.live_beat_tempo_bpm;
+    s.dispatchEvent(new Event('input'));
+  }
+  if (typeof state.tile_size === 'number') {
+    const s = document.getElementById('tile-size');
+    s.value = state.tile_size;
+    s.dispatchEvent(new Event('input'));
+  }
+  if (typeof state.shape_padding === 'number') {
+    const s = document.getElementById('shape-padding');
+    s.value = Math.round(state.shape_padding * 100);
+    s.dispatchEvent(new Event('input'));
+  }
+  if (typeof state.text_scale === 'number') {
+    const s = document.getElementById('text-scale');
+    s.value = Math.round(state.text_scale * 100);
+    s.dispatchEvent(new Event('input'));
+  }
+  if (typeof state.toy_armed === 'boolean') {
+    document.body.classList.toggle('has-toy', state.toy_armed);
+  }
+  if (typeof state.toy_pattern === 'string') {
+    document.querySelectorAll('[data-group="toy_pattern"] .pill-item').forEach(p => {
+      p.classList.toggle('sel-red', p.dataset.value === state.toy_pattern);
+    });
+  }
+  if (typeof state.toy_level === 'number') {
+    const s = document.getElementById('toy-level');
+    s.value = state.toy_level;
+    s.dispatchEvent(new Event('input'));
+  }
+  if (typeof state.toy_locked === 'boolean') {
+    const row = document.getElementById('toy-lock-toggle');
+    row.classList.toggle('active', state.toy_locked);
+    document.getElementById('toy-lock-state').textContent = state.toy_locked ? 'ON' : 'OFF';
+  }
+};
+</script>
+</body>
+</html>

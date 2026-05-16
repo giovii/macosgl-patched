@@ -1,0 +1,3093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoonerLock — Lone Wolf</title>
+<style>
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-ExtraBold.ttf'); font-weight: 800; }
+  @font-face { font-family: 'Orbitron'; src: url('../fonts/Orbitron-Black.ttf'); font-weight: 900; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Rajdhani'; src: url('../fonts/Rajdhani-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Share Tech Mono'; src: url('../fonts/ShareTechMono-Regular.ttf'); font-weight: 400; }
+
+  :root {
+    --cyber-red: #FF003C;
+    --cyber-red-dim: #CC0030;
+    --cyber-red-subtle: rgba(255, 0, 60, 0.08);
+    --cyber-red-glow: rgba(255, 0, 60, 0.35);
+    --cyber-red-hot: #FF2D5B;
+
+    --cyber-cyan: #00F0FF;
+    --cyber-cyan-dim: #00B8C4;
+    --cyber-cyan-subtle: rgba(0, 240, 255, 0.08);
+    --cyber-cyan-glow: rgba(0, 240, 255, 0.30);
+
+    --cyber-yellow: #FCE300;
+    --cyber-yellow-dim: #CCB800;
+    --cyber-yellow-subtle: rgba(252, 227, 0, 0.08);
+
+    /* Phase 4.2: reward side of the game-challenge readouts.  Green
+       contrasts cleanly with cyber-red on the +/− deltas without
+       colliding with the cyan/yellow accents used elsewhere. */
+    --cyber-green: #00FF9C;
+    --cyber-green-dim: #00B86E;
+    --cyber-green-subtle: rgba(0, 255, 156, 0.08);
+
+    --bg-void: #06060B;
+    --bg-deep: #0A0A12;
+    --bg-surface: #0E0E18;
+    --bg-card: #0D0D16;
+    --bg-input: #090910;
+
+    --border-dim: #151520;
+    --border-active: #252535;
+
+    --text-primary: #E8E8F0;
+    --text-secondary: #6A6A80;
+    --text-muted: #3A3A4A;
+
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: auto;
+    scrollbar-color: rgba(255, 0, 60, 0.15) transparent;
+  }
+  body::-webkit-scrollbar { width: 10px; }
+  body::-webkit-scrollbar-track { background: transparent; }
+  body::-webkit-scrollbar-thumb { background: rgba(255, 0, 60, 0.15); }
+  body::-webkit-scrollbar-thumb:hover { background: rgba(255, 0, 60, 0.25); }
+
+  /* ── RTL pass (Arabic) ─────────────────── */
+  html[dir="rtl"] .section-line {
+    background: linear-gradient(270deg, var(--border-dim), transparent);
+  }
+  html[dir="rtl"] .section-label,
+  html[dir="rtl"] .row,
+  html[dir="rtl"] .pill-row { flex-direction: row-reverse; }
+
+  /* ── Content ─────────────────── */
+  .content-area {
+    padding: 14px 16px;
+  }
+
+  /* Page Title — wolf icon hero */
+  .page-hero {
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .wolf-glyph {
+    font-size: 36px;
+    line-height: 1;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 0 12px var(--cyber-red-glow));
+  }
+  .page-hero h1 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 8px;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    position: relative;
+  }
+  .page-hero .subtitle {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--cyber-red);
+    letter-spacing: 4px;
+    margin-top: 4px;
+  }
+  .data-strip {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+    padding: 4px 0;
+    border-top: 1px solid var(--border-dim);
+    border-bottom: 1px solid var(--border-dim);
+  }
+  .data-strip span {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+  }
+  .data-strip .val { color: var(--text-secondary); }
+
+  /* ── Section Label ─────────────────── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 8px;
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--cyber-red);
+    min-width: 16px;
+  }
+  .section-text {
+    font-family: var(--font-display);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-dim), transparent);
+  }
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 7px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    padding: 2px 6px;
+    border: 1px solid var(--border-dim);
+  }
+
+  /* ── Cyber Card — cut corner variant ─────────────────── */
+  .cyber-card {
+    background: var(--bg-card);
+    padding: 14px;
+    margin-bottom: 10px;
+    position: relative;
+    clip-path: polygon(
+      0 0,
+      calc(100% - 8px) 0,
+      100% 8px,
+      100% 100%,
+      8px 100%,
+      0 calc(100% - 8px)
+    );
+  }
+  .cyber-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    clip-path: inherit;
+    border: 1px solid var(--border-dim);
+    pointer-events: none;
+  }
+  .cyber-card .accent-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyber-red), transparent);
+  }
+
+  /* ── Phase 4.2: Active Challenge inline card ──────────────
+     Distinct from .cyber-card because it represents STATUS, not CONFIG.
+     Uses the cyan accent instead of red to signal "system readout" rather
+     than "editable setting". */
+  .challenge-card {
+    background: var(--bg-card);
+    padding: 14px;
+    margin-bottom: 10px;
+    position: relative;
+    clip-path: polygon(
+      0 0,
+      calc(100% - 8px) 0,
+      100% 8px,
+      100% 100%,
+      8px 100%,
+      0 calc(100% - 8px)
+    );
+  }
+  .challenge-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    clip-path: inherit;
+    border: 1px solid var(--cyber-cyan);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .challenge-card .accent-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyber-cyan), transparent);
+    box-shadow: 0 0 6px var(--cyber-cyan-glow);
+  }
+
+  .challenge-card .status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .challenge-card .status-game {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--cyber-cyan);
+  }
+  .challenge-card .status-tag {
+    font-family: var(--font-mono);
+    font-size: 7px;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    padding: 2px 6px;
+    border: 1px solid var(--border-dim);
+  }
+
+  .challenge-card .status-metric {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    margin: 8px 0 4px;
+    font-family: var(--font-display);
+  }
+  .challenge-card .status-curr {
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--text-primary);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+  .challenge-card .status-slash {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin: 0 1px 4px;
+  }
+  .challenge-card .status-goal {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+  .challenge-card .status-unit {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-left: auto;
+    margin-bottom: 6px;
+  }
+
+  .challenge-bar {
+    position: relative;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    margin: 4px 0 10px;
+    overflow: hidden;
+  }
+  .challenge-bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: linear-gradient(90deg,
+      var(--cyber-red) 0%, var(--cyber-red-hot) 100%);
+    transition: width 0.3s ease;
+  }
+
+  .challenge-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .challenge-cell {
+    background: var(--bg-input);
+    border: 1px solid var(--border-dim);
+    padding: 8px 10px;
+    clip-path: polygon(0 0, calc(100% - 3px) 0, 100% 3px, 100% 100%,
+                       3px 100%, 0 calc(100% - 3px));
+  }
+  .challenge-cell .challenge-cell-label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .challenge-cell .challenge-cell-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-top: 2px;
+  }
+  .challenge-cell.red   .challenge-cell-value { color: var(--cyber-red);   }
+  .challenge-cell.green .challenge-cell-value { color: var(--cyber-green); }
+
+  /* ── Pill Grid ─────────────────── */
+  .pill-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .pill-grid.cols-3 .pill-item { flex: 1 1 calc(33.333% - 4px); min-width: 0; }
+  .pill-grid.cols-2 .pill-item { flex: 1 1 calc(50% - 3px); min-width: 0; }
+  .pill-grid.cols-4 .pill-item { flex: 1 1 calc(25% - 4px); min-width: 0; }
+  .pill-grid.cols-5 .pill-item { flex: 1 1 calc(20% - 4px); min-width: 0; }
+  .pill-grid.full .pill-item { flex: 1 1 100%; }
+
+  .pill-item {
+    background: var(--bg-input);
+    border: 1px solid var(--border-dim);
+    padding: 9px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+  }
+  .pill-item .pill-label {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+  }
+  .pill-item .pill-spec {
+    font-family: var(--font-mono);
+    font-size: 7px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    letter-spacing: 1px;
+  }
+
+  .pill-item.sel-red {
+    background: var(--cyber-red-subtle);
+    border-color: var(--cyber-red);
+    box-shadow: 0 0 12px rgba(255,0,60,0.1);
+  }
+  .pill-item.sel-red .pill-label { color: var(--cyber-red); }
+  .pill-item.sel-red .pill-spec { color: var(--cyber-red-dim); }
+  .pill-item.sel-red::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    right: 20%;
+    height: 1px;
+    background: var(--cyber-red);
+    box-shadow: 0 0 6px var(--cyber-red-glow);
+  }
+
+  .pill-item.sel-cyan {
+    background: var(--cyber-cyan-subtle);
+    border-color: rgba(0,240,255,0.3);
+  }
+  .pill-item.sel-cyan .pill-label { color: var(--cyber-cyan); }
+
+  .pill-item.sel-yellow {
+    background: var(--cyber-yellow-subtle);
+    border-color: rgba(252,227,0,0.3);
+  }
+  .pill-item.sel-yellow .pill-label { color: var(--cyber-yellow); }
+
+  /* ── Target Items (checkbox-style) ─────────── */
+  .target-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .target-item {
+    background: var(--bg-input);
+    border: 1px solid var(--border-dim);
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+    clip-path: polygon(0 0, calc(100% - 3px) 0, 100% 3px, 100% 100%, 3px 100%, 0 calc(100% - 3px));
+  }
+  .target-item.full { flex: 1 1 100%; }
+  .target-item.half { flex: 1 1 calc(50% - 3px); min-width: 0; }
+
+  .target-item .check-box {
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--border-active);
+    flex-shrink: 0;
+    clip-path: polygon(0 0, calc(100% - 2px) 0, 100% 2px, 100% 100%, 2px 100%, 0 calc(100% - 2px));
+    transition: all 0.15s;
+  }
+  .target-item .target-label {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+  }
+
+  .target-item.sel-red {
+    background: var(--cyber-red-subtle);
+    border-color: rgba(255,0,60,0.3);
+  }
+  .target-item.sel-red .check-box {
+    background: var(--cyber-red);
+    border-color: var(--cyber-red);
+  }
+  .target-item.sel-red .target-label { color: var(--cyber-red); font-weight: 600; }
+
+  .target-item.sel-cyan {
+    background: var(--cyber-cyan-subtle);
+    border-color: rgba(0,240,255,0.2);
+  }
+  .target-item.sel-cyan .check-box {
+    background: var(--cyber-cyan);
+    border-color: var(--cyber-cyan);
+  }
+  .target-item.sel-cyan .target-label { color: var(--cyber-cyan); }
+
+  /* ── Duration ─────────────────── */
+  .duration-display {
+    text-align: center;
+    margin: 8px 0 2px;
+  }
+  .duration-value {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--cyber-yellow);
+    text-shadow: 0 0 20px rgba(252,227,0,0.3);
+    letter-spacing: 4px;
+  }
+  .duration-unit {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--cyber-yellow-dim);
+    letter-spacing: 3px;
+    margin-top: 0px;
+  }
+
+  /* Duration slider (real range input) */
+  .duration-slider-wrap {
+    position: relative;
+    width: 100%;
+    margin: 10px 0 4px;
+    height: 12px;
+    display: flex;
+    align-items: center;
+  }
+  input[type="range"].duration-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3px;
+    background: var(--border-dim);
+    outline: none;
+    border-radius: 0;
+    margin: 0;
+  }
+  input[type="range"].duration-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--cyber-yellow);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(252,227,0,0.5);
+  }
+  input[type="range"].duration-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: var(--cyber-yellow);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 10px rgba(252,227,0,0.5);
+  }
+  input[type="range"].duration-slider::-webkit-slider-runnable-track {
+    height: 3px;
+    background: linear-gradient(90deg, var(--cyber-yellow-dim), var(--cyber-yellow));
+    background-size: 50% 100%;
+    background-repeat: no-repeat;
+  }
+
+  .slider-markers {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 2px;
+  }
+  .slider-markers span {
+    font-family: var(--font-mono);
+    font-size: 7px;
+    color: var(--text-muted);
+  }
+
+  /* ── Tile size row ─────────────────── */
+  .tile-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .tile-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+  .tile-slider-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  input[type="range"].tile-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3px;
+    background: var(--border-dim);
+    outline: none;
+    border-radius: 0;
+    margin: 0;
+  }
+  input[type="range"].tile-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    background: var(--cyber-red);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    cursor: pointer;
+  }
+  input[type="range"].tile-slider::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    background: var(--cyber-red);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    cursor: pointer;
+    border: none;
+  }
+  .tile-val {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--cyber-red);
+    min-width: 16px;
+    text-align: right;
+  }
+  /* Phase 5.1 ports: colour-coded slider variants for the 08.4 stakes panel. */
+  input[type="range"].tile-slider.red::-webkit-slider-thumb {
+    background: var(--cyber-red);
+  }
+  input[type="range"].tile-slider.green::-webkit-slider-thumb {
+    background: var(--cyber-green);
+  }
+
+  /* ── Game Challenge section 08 (ported from Dom session_config.html) ── */
+  .pill-item.disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .pill-item .pill-flag {
+    position: absolute;
+    top: 2px;
+    right: 3px;
+    font-family: var(--font-mono);
+    font-size: 6px;
+    letter-spacing: 1px;
+    color: var(--cyber-yellow);
+    padding: 1px 3px;
+    border: 1px solid rgba(252, 227, 0, 0.3);
+  }
+  .goal-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: stretch;
+    margin-top: 8px;
+  }
+  .goal-wrap {
+    background: var(--bg-input);
+    border: 1px solid var(--border-dim);
+    padding: 10px 12px;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%,
+                       4px 100%, 0 calc(100% - 4px));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .goal-wrap .goal-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .goal-wrap .goal-stepper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .goal-wrap .goal-stepper button {
+    background: transparent;
+    border: 1px solid var(--border-dim);
+    color: var(--cyber-red);
+    width: 22px;
+    height: 22px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 3px) 0, 100% 3px, 100% 100%,
+                       3px 100%, 0 calc(100% - 3px));
+  }
+  .goal-wrap .goal-stepper button:hover {
+    border-color: var(--cyber-red);
+  }
+  .goal-wrap .goal-stepper .goal-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--cyber-red);
+    min-width: 42px;
+    text-align: center;
+    text-shadow: 0 0 10px var(--cyber-red-glow);
+  }
+  .split-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .split-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border-dim);
+    padding: 10px;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%,
+                       4px 100%, 0 calc(100% - 4px));
+  }
+  .split-card .split-label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .split-card .split-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+  .split-card .split-sub {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-top: 1px;
+  }
+  .split-card.penalty .split-value { color: var(--cyber-red); }
+  .split-card.reward  .split-value { color: var(--cyber-green); }
+  .dnf-note {
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: var(--cyber-red-subtle);
+    border-left: 2px solid var(--cyber-red);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--cyber-red-hot);
+    line-height: 1.5;
+  }
+  .unit-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── Lock Level descriptions ─────────────────── */
+  .lock-desc {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 6px;
+    letter-spacing: 1px;
+    line-height: 1.4;
+  }
+  .lock-desc .warn { color: var(--cyber-red-dim); }
+
+  /* Password section for hard/max lock */
+  .password-section {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-dim);
+  }
+  .password-section.visible { display: block; }
+  .password-section input {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-dim);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    outline: none;
+    margin-bottom: 6px;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  }
+  .password-section input:focus {
+    border-color: rgba(255,0,60,0.3);
+    box-shadow: 0 0 12px rgba(255,0,60,0.08);
+  }
+  .password-section input::placeholder { color: var(--text-muted); }
+  .password-error {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--cyber-red);
+    letter-spacing: 1px;
+    min-height: 14px;
+  }
+
+  /* ── Image picker section ─────────────────── */
+  .image-picker-section {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-dim);
+  }
+  .image-picker-section.visible { display: flex; align-items: center; gap: 10px; }
+  .image-picker-btn {
+    background: var(--bg-input);
+    border: 1px solid var(--border-dim);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+    transition: all 0.15s;
+  }
+  .image-picker-btn:hover {
+    border-color: var(--cyber-red);
+    color: var(--cyber-red);
+  }
+  .image-count {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  /* ── Initiate Button ─────────────────── */
+  .initiate-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--cyber-red);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+    margin-top: 12px;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .initiate-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 35%);
+  }
+  .initiate-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+  .initiate-btn:hover {
+    box-shadow: 0 0 40px var(--cyber-red-glow);
+    background: var(--cyber-red-hot);
+  }
+  .initiate-btn.disabled {
+    background: var(--border-dim);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .initiate-btn.disabled::after { display: none; }
+  .initiate-btn.active-session {
+    background: var(--bg-deep);
+    border: 1px solid var(--cyber-red);
+  }
+  .initiate-btn .btn-text {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 8px;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .initiate-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-top: 8px;
+  }
+  .initiate-note .dot {
+    width: 3px;
+    height: 3px;
+    background: var(--cyber-red);
+    border-radius: 50%;
+  }
+
+  /* ── Color picker ─────────────────── */
+  .color-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .color-row-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-right: 4px;
+  }
+  .color-dot {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--border-dim);
+    cursor: pointer;
+    transition: all 0.15s;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+  .color-dot:hover {
+    transform: scale(1.2);
+  }
+  .color-dot.active {
+    border-color: #fff;
+    box-shadow: 0 0 8px rgba(255,255,255,0.3);
+    transform: scale(1.2);
+  }
+
+  /* ── Text input ─────────────────── */
+  .cyber-input {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-dim);
+    color: var(--text-primary);
+    padding: 10px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    outline: none;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  }
+  .cyber-input::placeholder {
+    color: var(--text-muted);
+  }
+  .cyber-input:focus {
+    border-color: rgba(255,0,60,0.3);
+    box-shadow: 0 0 12px rgba(255,0,60,0.08);
+  }
+
+  /* ── Glitch text effect ─────────────────── */
+  @keyframes glitch {
+    0%, 10% { text-shadow: none; }
+    12% { text-shadow: -2px 0 var(--cyber-cyan), 2px 0 var(--cyber-red); }
+    14% { text-shadow: 2px 0 var(--cyber-cyan), -2px 0 var(--cyber-red); }
+    16% { text-shadow: 0 0 0; }
+    18%, 100% { text-shadow: none; }
+  }
+  .glitch-hover {
+    animation: glitch 3s ease infinite;
+  }
+
+  .spacer { height: 12px; }
+
+  /* Disabled state */
+  .controls-disabled .pill-item,
+  .controls-disabled .target-item,
+  .controls-disabled .color-dot,
+  .controls-disabled .cyber-input,
+  .controls-disabled input[type="range"],
+  .controls-disabled .image-picker-btn {
+    pointer-events: none;
+    opacity: 0.4;
+  }
+</style>
+</head>
+<body>
+  <div class="content-area" id="content-area">
+    <!-- Hero -->
+    <div class="page-hero">
+      <div class="wolf-glyph">&#128058;</div>
+      <h1 class="glitch-hover" data-i18n="wolf.title">Lone Wolf</h1>
+      <div class="subtitle">// SOLO SESSION PARAMETERS</div>
+    </div>
+
+    <!-- V3.7: Live Controls — visible only while a session is active.
+         Lets the user adjust runtime-mutable knobs (tile size, shape
+         padding, toy pattern + level + lock) without ending the session.
+         The static config sections below get .controls-disabled when
+         this panel is showing. -->
+    <div id="live-controls-panel" style="display:none">
+      <div class="section-label">
+        <span class="section-num">&#9646;</span>
+        <span class="section-text" data-i18n="wolf.section.live_controls">Live Controls</span>
+        <span class="section-line"></span>
+        <span class="section-tag" style="color:var(--cyber-green);border-color:var(--cyber-green);">SESSION ACTIVE</span>
+      </div>
+
+      <div class="cyber-card" id="live-tile-card" style="display:none">
+        <div class="accent-bar"></div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--text-muted);margin-bottom:6px;">// MOSAIC TILE SIZE</div>
+        <div class="tile-slider-wrap">
+          <input type="range" class="tile-slider" id="live-tile-slider" min="4" max="24" value="9">
+          <div class="tile-slider-val" id="live-tile-val">9</div>
+        </div>
+      </div>
+
+      <div class="cyber-card">
+        <div class="accent-bar"></div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--text-muted);margin-bottom:6px;">// SHAPE SIZE (BBOX PADDING)</div>
+        <div class="tile-slider-wrap">
+          <input type="range" class="tile-slider" id="live-shape-slider" min="0" max="100" value="0">
+          <div class="tile-slider-val" id="live-shape-val">0%</div>
+        </div>
+        <div class="lock-desc" style="margin-top:6px;">
+          Inflates the censored region beyond the detected bbox.
+        </div>
+      </div>
+
+      <div id="live-toy-block" style="display:none">
+        <div class="cyber-card">
+          <div class="accent-bar"></div>
+          <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--text-muted);margin-bottom:6px;">// TOY PATTERN</div>
+          <div class="pill-grid cols-4" data-group="live_toy_pattern" id="live-toy-pattern-grid">
+            <div class="pill-item sel-red" data-value="off"><div class="pill-label">Off</div></div>
+            <div class="pill-item" data-value="constant"><div class="pill-label">Const</div></div>
+            <div class="pill-item" data-value="pulse"><div class="pill-label">Pulse</div></div>
+            <div class="pill-item" data-value="wave"><div class="pill-label">Wave</div></div>
+            <div class="pill-item" data-value="random"><div class="pill-label">Random</div></div>
+            <div class="pill-item" data-value="edge"><div class="pill-label">Edge</div></div>
+            <div class="pill-item" data-value="reactive"><div class="pill-label">React</div></div>
+          </div>
+        </div>
+
+        <div class="cyber-card">
+          <div class="accent-bar"></div>
+          <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--text-muted);margin-bottom:6px;">// TOY LEVEL</div>
+          <div class="tile-slider-wrap">
+            <input type="range" class="tile-slider" id="live-toy-level-slider" min="0" max="20" value="10">
+            <div class="tile-slider-val" id="live-toy-level-val">10</div>
+          </div>
+        </div>
+
+        <!-- Pattern params — only shown for patterns that have params. -->
+        <div class="cyber-card" id="live-params-card" style="display:none">
+          <div class="accent-bar"></div>
+          <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--text-muted);margin-bottom:6px;">// PATTERN PARAMS</div>
+          <div id="live-params-pulse" style="display:none;grid-template-columns:1fr 1fr;gap:8px;">
+            <div><label style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);letter-spacing:2px;">ON (MS)</label>
+              <input type="number" id="live-pulse-on" value="1000" min="0"
+                     style="width:100%;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-dim);padding:6px;font-family:var(--font-display);font-size:14px;font-weight:700;"></div>
+            <div><label style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);letter-spacing:2px;">OFF (MS)</label>
+              <input type="number" id="live-pulse-off" value="1000" min="0"
+                     style="width:100%;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-dim);padding:6px;font-family:var(--font-display);font-size:14px;font-weight:700;"></div>
+          </div>
+          <div id="live-params-wave" style="display:none;grid-template-columns:1fr 1fr;gap:8px;">
+            <div><label style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);letter-spacing:2px;">MIN</label>
+              <input type="number" id="live-wave-min" value="2" min="0" max="20"
+                     style="width:100%;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-dim);padding:6px;font-family:var(--font-display);font-size:14px;font-weight:700;"></div>
+            <div><label style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);letter-spacing:2px;">MAX</label>
+              <input type="number" id="live-wave-max" value="18" min="0" max="20"
+                     style="width:100%;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-dim);padding:6px;font-family:var(--font-display);font-size:14px;font-weight:700;"></div>
+            <div style="grid-column:span 2;"><label style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);letter-spacing:2px;">PERIOD (MS)</label>
+              <input type="number" id="live-wave-period" value="4000" min="100"
+                     style="width:100%;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-dim);padding:6px;font-family:var(--font-display);font-size:14px;font-weight:700;"></div>
+          </div>
+          <div id="live-params-random" style="display:none;grid-template-columns:1fr 1fr;gap:8px;">
+            <div><label style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);letter-spacing:2px;">MIN</label>
+              <input type="number" id="live-random-min" value="0" min="0" max="20"
+                     style="width:100%;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-dim);padding:6px;font-family:var(--font-display);font-size:14px;font-weight:700;"></div>
+            <div><label style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);letter-spacing:2px;">MAX</label>
+              <input type="number" id="live-random-max" value="20" min="0" max="20"
+                     style="width:100%;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-dim);padding:6px;font-family:var(--font-display);font-size:14px;font-weight:700;"></div>
+            <div style="grid-column:span 2;"><label style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);letter-spacing:2px;">INTERVAL (MS)</label>
+              <input type="number" id="live-random-interval" value="2000" min="100"
+                     style="width:100%;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-dim);padding:6px;font-family:var(--font-display);font-size:14px;font-weight:700;"></div>
+          </div>
+          <div id="live-params-edge" style="display:none;grid-template-columns:1fr 1fr;gap:8px;">
+            <div><label style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);letter-spacing:2px;">BUILD (S)</label>
+              <input type="number" id="live-edge-build" value="30" min="0"
+                     style="width:100%;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-dim);padding:6px;font-family:var(--font-display);font-size:14px;font-weight:700;"></div>
+            <div><label style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);letter-spacing:2px;">PEAK (S)</label>
+              <input type="number" id="live-edge-peak" value="5" min="0"
+                     style="width:100%;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-dim);padding:6px;font-family:var(--font-display);font-size:14px;font-weight:700;"></div>
+            <div style="grid-column:span 2;"><label style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);letter-spacing:2px;">DROP (S)</label>
+              <input type="number" id="live-edge-drop" value="15" min="0"
+                     style="width:100%;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-dim);padding:6px;font-family:var(--font-display);font-size:14px;font-weight:700;"></div>
+          </div>
+          <div id="live-params-reactive" style="display:none;grid-template-columns:1fr 1fr;gap:8px;">
+            <div><label style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);letter-spacing:2px;">SPIKE LEVEL</label>
+              <input type="number" id="live-reactive-intensity" value="18" min="0" max="20"
+                     style="width:100%;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-dim);padding:6px;font-family:var(--font-display);font-size:14px;font-weight:700;"></div>
+            <div><label style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);letter-spacing:2px;">SPIKE (MS)</label>
+              <input type="number" id="live-reactive-duration" value="5000" min="100"
+                     style="width:100%;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-dim);padding:6px;font-family:var(--font-display);font-size:14px;font-weight:700;"></div>
+          </div>
+        </div>
+
+        <!-- Chastity quick-fire (only when a chastity device is paired). -->
+        <div class="cyber-card" id="live-chastity-card" style="display:none">
+          <div class="accent-bar"></div>
+          <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--text-muted);margin-bottom:6px;">// CHASTITY</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <button class="initiate-btn" id="live-lock-btn" style="margin:0;height:42px;font-size:13px;letter-spacing:3px;">LOCK</button>
+            <button class="initiate-btn" id="live-unlock-btn" style="margin:0;height:42px;font-size:13px;letter-spacing:3px;background:var(--cyber-green);color:var(--bg-void);">UNLOCK</button>
+          </div>
+          <button class="initiate-btn" id="live-release-btn" style="margin-top:8px;height:38px;font-size:11px;letter-spacing:3px;background:transparent;color:var(--cyber-red);border:1px solid var(--cyber-red);">RELEASE (SUB OVERRIDE)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 4.2: Active Challenge card.  Shown only while a Dom-issued
+         game challenge is armed — JS toggles hidden via updateChallengeCard/
+         hideChallengeCard called from SoloBridge. -->
+    <div id="challenge-card-wrap" style="display:none">
+      <div class="section-label">
+        <span class="section-num">&#9646;</span>
+        <span class="section-text" data-i18n="wolf.section.active_challenge">Active Challenge</span>
+        <span class="section-line"></span>
+        <span class="section-tag">DOM</span>
+      </div>
+      <div class="challenge-card">
+        <div class="accent-bar"></div>
+        <div class="status-row">
+          <div class="status-game" id="challenge-title">CS2 // KILLS</div>
+          <div class="status-tag"  id="challenge-time">--:--</div>
+        </div>
+        <div class="status-metric">
+          <span class="status-curr" id="challenge-curr">0</span>
+          <span class="status-slash">/</span>
+          <span class="status-goal" id="challenge-goal">0</span>
+          <span class="status-unit" id="challenge-unit">UNITS</span>
+        </div>
+        <div class="challenge-bar">
+          <div class="challenge-bar-fill" id="challenge-bar-fill"
+               style="width:0%"></div>
+        </div>
+        <div class="challenge-foot">
+          <div class="challenge-cell red">
+            <div class="challenge-cell-label">If timer runs out</div>
+            <div class="challenge-cell-value" id="challenge-penalty">+00:00</div>
+          </div>
+          <div class="challenge-cell green">
+            <div class="challenge-cell-label">If you hit goal</div>
+            <div class="challenge-cell-value" id="challenge-reward">-00:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 00: Monitor picker (V3.5) — populated at page load from
+         SoloBridge.get_monitors().  One entry per QScreen; single-select. -->
+    <div class="section-label">
+      <span class="section-num">00</span>
+      <span class="section-text" data-i18n="wolf.section.monitor">Monitor</span>
+      <span class="section-line"></span>
+      <span class="section-tag">DISPLAY</span>
+    </div>
+    <div class="cyber-card">
+      <div class="accent-bar"></div>
+      <div class="pill-grid cols-2" data-group="monitor_index" id="monitor-grid">
+        <!-- Filled in by JS on load. Fallback if bridge is offline. -->
+        <div class="pill-item sel-red" data-value="0">
+          <div class="pill-label">Primary</div>
+          <div class="pill-spec">auto</div>
+        </div>
+      </div>
+      <div class="lock-desc" style="margin-top:6px;">
+        Capture + overlay will target the chosen display only.
+      </div>
+    </div>
+
+    <!-- 01: Detection Preset -->
+    <div class="section-label">
+      <span class="section-num">01</span>
+      <span class="section-text" data-i18n="wolf.section.detection_preset">Detection Preset</span>
+      <span class="section-line"></span>
+      <span class="section-tag">ONNX</span>
+    </div>
+    <div class="cyber-card">
+      <div class="accent-bar"></div>
+      <!-- BB 3.1 parity: 5-tier preset ladder (very_low / low / medium / high / very_high).
+           Specs are the exact inference_resolution + detection_interval → Hz values
+           defined in goonerlock/config.py DETECTION_PRESETS. -->
+      <div class="pill-grid cols-3" data-group="preset">
+        <div class="pill-item" data-value="very_low">
+          <div class="pill-label">Very Low</div>
+          <div class="pill-spec">320px / 8Hz</div>
+        </div>
+        <div class="pill-item" data-value="low">
+          <div class="pill-label">Low</div>
+          <div class="pill-spec">480px / 15Hz</div>
+        </div>
+        <div class="pill-item sel-red" data-value="medium">
+          <div class="pill-label">Medium</div>
+          <div class="pill-spec">640px / 30Hz</div>
+        </div>
+        <div class="pill-item" data-value="high">
+          <div class="pill-label">High</div>
+          <div class="pill-spec">800px / 45Hz</div>
+        </div>
+        <div class="pill-item" data-value="very_high">
+          <div class="pill-label">Very High</div>
+          <div class="pill-spec">1024px / 60Hz</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- V3.7: Enable Device.  When Yes, the toy config block below
+         opens up.  Devices are paired in the Toys tab — this section
+         only chooses whether to drive them this session. -->
+    <div class="section-label">
+      <span class="section-num">&#x26A1;</span>
+      <span class="section-text" data-i18n="wolf.section.enable_device">Enable Device</span>
+      <span class="section-line"></span>
+      <span class="section-tag">BLUETOOTH</span>
+    </div>
+    <div class="cyber-card">
+      <div class="accent-bar"></div>
+      <div class="pill-grid cols-2" data-group="toy_enabled" id="toy-enabled-grid">
+        <div class="pill-item sel-red" data-value="no">
+          <div class="pill-label">No</div>
+          <div class="pill-spec">no toy session</div>
+        </div>
+        <div class="pill-item" data-value="yes">
+          <div class="pill-label">Yes</div>
+          <div class="pill-spec">drive paired devices</div>
+        </div>
+      </div>
+      <div class="lock-desc" style="margin-top:6px;">
+        Pair devices in the <strong style="color:var(--cyber-red)">Toys</strong> tab first.
+      </div>
+    </div>
+
+    <!-- Toy config block — only visible when Enable Device = Yes. -->
+    <div id="toy-config-block" style="display:none">
+
+      <div class="section-label">
+        <span class="section-num">&#x26A1;</span>
+        <span class="section-text" data-i18n="wolf.section.toy_pattern">Toy Pattern</span>
+        <span class="section-line"></span>
+      </div>
+      <div class="cyber-card">
+        <div class="accent-bar"></div>
+        <div class="pill-grid cols-4" data-group="toy_pattern" id="toy-pattern-grid">
+          <div class="pill-item sel-red" data-value="off"><div class="pill-label">Off</div></div>
+          <div class="pill-item" data-value="constant"><div class="pill-label">Const</div></div>
+          <div class="pill-item" data-value="pulse"><div class="pill-label">Pulse</div></div>
+          <div class="pill-item" data-value="wave"><div class="pill-label">Wave</div></div>
+          <div class="pill-item" data-value="random"><div class="pill-label">Random</div></div>
+          <div class="pill-item" data-value="edge"><div class="pill-label">Edge</div></div>
+          <div class="pill-item" data-value="reactive"><div class="pill-label">React</div></div>
+        </div>
+      </div>
+
+      <div class="section-label">
+        <span class="section-num">&#x26A1;</span>
+        <span class="section-text" data-i18n="wolf.section.toy_level">Toy Level</span>
+        <span class="section-line"></span>
+        <span class="section-tag">0&ndash;20</span>
+      </div>
+      <div class="cyber-card">
+        <div class="accent-bar"></div>
+        <div class="tile-slider-wrap">
+          <input type="range" class="tile-slider" id="toy-level-slider" min="0" max="20" value="10">
+          <div class="tile-slider-val" id="toy-level-val">10</div>
+        </div>
+      </div>
+
+      <!-- Chastity section — only shown when a chastity-capable device
+           is paired (Cellmate, Diamo, mocks).  V3.7.1 capability filter. -->
+      <div id="toy-chastity-section">
+        <div class="section-label">
+          <span class="section-num">&#x26A1;</span>
+          <span class="section-text" data-i18n="wolf.section.chastity">Chastity</span>
+          <span class="section-line"></span>
+        </div>
+        <div class="cyber-card">
+          <div class="accent-bar"></div>
+          <div class="pill-grid cols-2" data-group="toy_chastity_lock" id="toy-chastity-grid">
+            <div class="pill-item sel-red" data-value="no"><div class="pill-label">Unlocked</div></div>
+            <div class="pill-item" data-value="yes"><div class="pill-label">Lock at start</div></div>
+          </div>
+          <div class="lock-desc" style="margin-top:6px;">
+            Hard-timeout auto-unlock: 24h.  Pattern params are live-tunable during the session.
+          </div>
+        </div>
+      </div>
+      <div id="toy-no-chastity-hint" class="lock-desc" style="display:none;">
+        // No chastity device paired.  Add a Cellmate from the Toys tab
+        to enable session locking.
+      </div>
+
+    </div>
+
+    <!-- 02: Targets — BB 3.1 parity, all 18 NudeNet raw classes surfaced
+         via their target-category buckets from constants.LABEL_TARGET. -->
+    <div class="section-label">
+      <span class="section-num">02</span>
+      <span class="section-text" data-i18n="wolf.section.targets">Targets</span>
+      <span class="section-line"></span>
+      <span class="section-tag">18 CLASSES</span>
+    </div>
+    <div class="cyber-card">
+      <div class="accent-bar"></div>
+      <!-- Target items: `sel-cyan` is the SELECTED state flag the JS reads.
+           The five BB default-enabled categories start with sel-cyan (pre-checked).
+           Everything else starts with no class (unchecked).
+           `All Targets` only gains sel-red when every individual item has sel-cyan. -->
+      <div class="target-grid" id="target-grid">
+        <div class="target-item full" data-value="all">
+          <div class="check-box"></div>
+          <div class="target-label">All Targets</div>
+        </div>
+        <!-- Default-enabled BB categories (pre-selected) -->
+        <div class="target-item half" data-value="genitals_female">
+          <div class="check-box"></div>
+          <div class="target-label">Pussy</div>
+        </div>
+        <div class="target-item half" data-value="genitals_male">
+          <div class="check-box"></div>
+          <div class="target-label">Cock</div>
+        </div>
+        <div class="target-item half" data-value="breasts">
+          <div class="check-box"></div>
+          <div class="target-label">Tits</div>
+        </div>
+        <div class="target-item half" data-value="buttocks">
+          <div class="check-box"></div>
+          <div class="target-label">Ass</div>
+        </div>
+        <div class="target-item half" data-value="anus">
+          <div class="check-box"></div>
+          <div class="target-label">Asshole</div>
+        </div>
+        <!-- Covered variants (18-class raw labels) -->
+        <div class="target-item half" data-value="genitals_female_covered">
+          <div class="check-box"></div>
+          <div class="target-label">Pussy (Covered)</div>
+        </div>
+        <div class="target-item half" data-value="breasts_covered">
+          <div class="check-box"></div>
+          <div class="target-label">Tits (Covered)</div>
+        </div>
+        <div class="target-item half" data-value="buttocks_covered">
+          <div class="check-box"></div>
+          <div class="target-label">Ass (Covered)</div>
+        </div>
+        <div class="target-item half" data-value="anus_covered">
+          <div class="check-box"></div>
+          <div class="target-label">Asshole (Covered)</div>
+        </div>
+        <!-- Secondary categories -->
+        <div class="target-item half" data-value="male_chest">
+          <div class="check-box"></div>
+          <div class="target-label">Pecs</div>
+        </div>
+        <div class="target-item half" data-value="belly">
+          <div class="check-box"></div>
+          <div class="target-label">Belly</div>
+        </div>
+        <div class="target-item half" data-value="belly_covered">
+          <div class="check-box"></div>
+          <div class="target-label">Belly (Covered)</div>
+        </div>
+        <div class="target-item half" data-value="feet">
+          <div class="check-box"></div>
+          <div class="target-label">Feet</div>
+        </div>
+        <div class="target-item half" data-value="feet_covered">
+          <div class="check-box"></div>
+          <div class="target-label">Feet (Covered)</div>
+        </div>
+        <div class="target-item half" data-value="armpits">
+          <div class="check-box"></div>
+          <div class="target-label">Pits</div>
+        </div>
+        <div class="target-item half" data-value="armpits_covered">
+          <div class="check-box"></div>
+          <div class="target-label">Pits (Covered)</div>
+        </div>
+        <!-- Faces -->
+        <div class="target-item half" data-value="face_female">
+          <div class="check-box"></div>
+          <div class="target-label">Face (F)</div>
+        </div>
+        <div class="target-item half" data-value="face_male">
+          <div class="check-box"></div>
+          <div class="target-label">Face (M)</div>
+        </div>
+      </div>
+
+      <!-- V3.5: JOI Mode.  Single toggle — click to enable/disable (the
+           pill deselects when re-clicked).  When ON, a dedicated face
+           detector runs with a tighter bbox + eye keypoints, and the
+           Full Face / Eyes Only sub-row appears beneath.  When OFF, any
+           Face (F) / Face (M) target tick above still works through the
+           default detection path. -->
+      <div class="section-label" style="margin-top:14px;">
+        <span class="section-text" data-i18n="wolf.section.face_detection">Face Detection</span>
+        <span class="section-line"></span>
+        <span class="section-tag">V3.5</span>
+      </div>
+      <div class="pill-grid cols-1" data-group="joi_mode" id="joi-mode-grid"
+           style="justify-content: center;">
+        <div class="pill-item" data-value="on" style="flex: 0 0 auto; min-width: 200px;">
+          <div class="pill-label">JOI Mode</div>
+          <div class="pill-spec">click to toggle</div>
+        </div>
+      </div>
+      <div id="eyes-only-row" class="pill-grid cols-2"
+           data-group="eyes_only_mode"
+           style="margin-top:8px; display:none;">
+        <div class="pill-item sel-red" data-value="off">
+          <div class="pill-label">Full Face</div>
+        </div>
+        <div class="pill-item" data-value="on">
+          <div class="pill-label">Eyes Only</div>
+        </div>
+      </div>
+      <div class="lock-desc" style="margin-top:6px;">
+        Dedicated face pass with eye keypoints. Eyes Only covers just a
+        horizontal strip across the eye line.
+      </div>
+    </div>
+
+    <!-- 03: Censor Style -->
+    <div class="section-label">
+      <span class="section-num">03</span>
+      <span class="section-text" data-i18n="wolf.section.censor_style">Censor Style</span>
+      <span class="section-line"></span>
+    </div>
+    <div class="cyber-card" id="censor-card">
+      <div class="accent-bar"></div>
+      <div class="pill-grid cols-4" data-group="censor_style">
+        <div class="pill-item sel-red" data-value="mosaic">
+          <div class="pill-label">Mosaic</div>
+        </div>
+        <div class="pill-item" data-value="blur">
+          <div class="pill-label">Blur</div>
+        </div>
+        <div class="pill-item" data-value="solid">
+          <div class="pill-label">Solid</div>
+        </div>
+        <div class="pill-item" data-value="image">
+          <div class="pill-label">Image</div>
+        </div>
+      </div>
+      <div class="tile-row" id="tile-row">
+        <span class="tile-label">TILE</span>
+        <div class="tile-slider-wrap">
+          <input type="range" class="tile-slider" id="tile-slider" min="4" max="24" value="9">
+        </div>
+        <span class="tile-val" id="tile-val">9</span>
+      </div>
+      <div class="image-picker-section" id="image-picker-section">
+        <button class="image-picker-btn" id="image-picker-btn">Choose Images...</button>
+        <span class="image-count" id="image-count">0 images</span>
+      </div>
+    </div>
+
+    <!-- 03.5: Reverse Censor -->
+    <div class="section-label">
+      <span class="section-num">&#x21C4;</span>
+      <span class="section-text" data-i18n="wolf.section.reverse_censor">Reverse Censor</span>
+      <span class="section-line"></span>
+      <span class="section-tag">V2</span>
+    </div>
+    <div class="cyber-card">
+      <div class="accent-bar"></div>
+      <div class="pill-grid cols-2" data-group="reverse_block">
+        <div class="pill-item sel-red" data-value="off">
+          <div class="pill-label">Off</div>
+        </div>
+        <div class="pill-item" data-value="on">
+          <div class="pill-label">On</div>
+        </div>
+      </div>
+      <div class="lock-desc" style="margin-top:6px;">
+        Censors the <b>entire screen</b> except your selected targets.
+        The Sub window stays visible and clickable so End Session is
+        always one tap away.
+      </div>
+    </div>
+
+    <!-- 04: Border Style -->
+    <div class="section-label">
+      <span class="section-num">04</span>
+      <span class="section-text" data-i18n="wolf.section.border">Border</span>
+      <span class="section-line"></span>
+    </div>
+    <div class="cyber-card">
+      <div class="accent-bar"></div>
+      <div class="pill-grid cols-5" data-group="border_style">
+        <div class="pill-item sel-cyan" data-value="none">
+          <div class="pill-label" style="font-size:10px;">None</div>
+        </div>
+        <div class="pill-item" data-value="rainbow">
+          <div class="pill-label" style="font-size:10px;">Rainbow</div>
+        </div>
+        <div class="pill-item" data-value="gradient">
+          <div class="pill-label" style="font-size:10px;">Gradient</div>
+        </div>
+        <div class="pill-item" data-value="glow">
+          <div class="pill-label" style="font-size:10px;">Glow</div>
+        </div>
+        <div class="pill-item" data-value="neon">
+          <div class="pill-label" style="font-size:10px;">Neon</div>
+        </div>
+      </div>
+      <div class="color-row" id="color-row">
+        <span class="color-row-label">COLOR</span>
+        <div class="color-dot active" data-color="#FF003C" style="background:#FF003C;"></div>
+        <div class="color-dot" data-color="#00F0FF" style="background:#00F0FF;"></div>
+        <div class="color-dot" data-color="#aa44ff" style="background:#aa44ff;"></div>
+        <div class="color-dot" data-color="#FCE300" style="background:#FCE300;"></div>
+        <div class="color-dot" data-color="#ffffff" style="background:#ffffff;"></div>
+        <div class="color-dot" data-color="#FF6B00" style="background:#FF6B00;"></div>
+      </div>
+    </div>
+
+    <!-- 05: Text Overlay -->
+    <div class="section-label">
+      <span class="section-num">05</span>
+      <span class="section-text" data-i18n="wolf.section.text_overlay">Text Overlay</span>
+      <span class="section-line"></span>
+    </div>
+    <div class="cyber-card">
+      <div class="accent-bar"></div>
+
+      <!-- Default phrase (used when a target has no per-class override) -->
+      <input class="cyber-input" id="text-input" type="text"
+             placeholder="Text over censored areas..." maxlength="100" />
+
+      <!-- Pack picker (8 visual presets) -->
+      <div class="row-label" style="margin-top:14px; margin-bottom:6px;">PACK</div>
+      <div class="pill-grid cols-4" data-group="text_pack">
+        <div class="pill-item sel-cyan" data-value="minimal"><div class="pill-label" style="font-size:9px;">MINIMAL</div></div>
+        <div class="pill-item" data-value="cyber_neon"><div class="pill-label" style="font-size:9px;">CYBER NEON</div></div>
+        <div class="pill-item" data-value="blood_red"><div class="pill-label" style="font-size:9px;">BLOOD RED</div></div>
+        <div class="pill-item" data-value="glitch"><div class="pill-label" style="font-size:9px;">GLITCH</div></div>
+        <div class="pill-item" data-value="hot_pink"><div class="pill-label" style="font-size:9px;">HOT PINK</div></div>
+        <div class="pill-item" data-value="ghost"><div class="pill-label" style="font-size:9px;">GHOST</div></div>
+        <div class="pill-item" data-value="blackmetal"><div class="pill-label" style="font-size:9px;">BLACK METAL</div></div>
+        <div class="pill-item" data-value="pulse_alert"><div class="pill-label" style="font-size:9px;">PULSE ALERT</div></div>
+      </div>
+
+      <!-- Font dropdown -->
+      <div class="row-label" style="margin-top:14px; margin-bottom:6px;">FONT</div>
+      <select class="cyber-input" id="text-font" style="cursor:pointer;">
+        <option value="Orbitron" selected>Orbitron</option>
+        <option value="Rajdhani">Rajdhani</option>
+        <option value="Share Tech Mono">Share Tech Mono</option>
+        <option value="Bebas Neue">Bebas Neue</option>
+      </select>
+
+      <!-- Weight -->
+      <div class="row-label" style="margin-top:14px; margin-bottom:6px;">WEIGHT</div>
+      <div class="pill-grid cols-2" data-group="text_weight">
+        <div class="pill-item" data-value="normal"><div class="pill-label">NORMAL</div></div>
+        <div class="pill-item sel-cyan" data-value="bold"><div class="pill-label">BOLD</div></div>
+      </div>
+
+      <!-- Effect -->
+      <div class="row-label" style="margin-top:14px; margin-bottom:6px;">EFFECT</div>
+      <div class="pill-grid cols-5" data-group="text_effect">
+        <div class="pill-item sel-cyan" data-value="none"><div class="pill-label" style="font-size:9px;">NONE</div></div>
+        <div class="pill-item" data-value="glow"><div class="pill-label" style="font-size:9px;">GLOW</div></div>
+        <div class="pill-item" data-value="pulse"><div class="pill-label" style="font-size:9px;">PULSE</div></div>
+        <div class="pill-item" data-value="rotate"><div class="pill-label" style="font-size:9px;">ROTATE</div></div>
+        <div class="pill-item" data-value="flicker"><div class="pill-label" style="font-size:9px;">FLICKER</div></div>
+      </div>
+
+      <!-- Stroke -->
+      <div class="row-label" style="margin-top:14px; margin-bottom:6px;">STROKE</div>
+      <div class="pill-grid cols-3" data-group="text_stroke">
+        <div class="pill-item sel-cyan" data-value="none"><div class="pill-label" style="font-size:9px;">NONE</div></div>
+        <div class="pill-item" data-value="thin"><div class="pill-label" style="font-size:9px;">THIN</div></div>
+        <div class="pill-item" data-value="thick"><div class="pill-label" style="font-size:9px;">THICK</div></div>
+      </div>
+
+      <!-- Text color -->
+      <div class="color-row" id="text-color-row" style="margin-top:10px;">
+        <span class="color-row-label">COLOR</span>
+        <div class="color-dot active" data-color="#ffffff" style="background:#ffffff;"></div>
+        <div class="color-dot" data-color="#FF003C" style="background:#FF003C;"></div>
+        <div class="color-dot" data-color="#00F0FF" style="background:#00F0FF;"></div>
+        <div class="color-dot" data-color="#aa44ff" style="background:#aa44ff;"></div>
+        <div class="color-dot" data-color="#FCE300" style="background:#FCE300;"></div>
+        <div class="color-dot" data-color="#FF6B00" style="background:#FF6B00;"></div>
+      </div>
+
+      <!-- Stroke color -->
+      <div class="color-row" id="text-stroke-color-row" style="margin-top:6px;">
+        <span class="color-row-label">STROKE COLOR</span>
+        <div class="color-dot active" data-color="#000000" style="background:#000000; border-color:#444;"></div>
+        <div class="color-dot" data-color="#ffffff" style="background:#ffffff;"></div>
+        <div class="color-dot" data-color="#FF003C" style="background:#FF003C;"></div>
+        <div class="color-dot" data-color="#00F0FF" style="background:#00F0FF;"></div>
+      </div>
+
+      <!-- Per-target overrides (collapsible) -->
+      <details id="text-per-target" style="margin-top:14px; color: var(--text-secondary); font-size:11px; letter-spacing:0.06em;">
+        <summary style="cursor:pointer; padding:6px 0; user-select:none;">PER-TARGET TEXT (OPTIONAL)</summary>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin-top:8px;">
+          <input class="cyber-input" data-pt-target="genitals_female" type="text" placeholder="Pussy"   maxlength="100" />
+          <input class="cyber-input" data-pt-target="genitals_male"   type="text" placeholder="Cock"    maxlength="100" />
+          <input class="cyber-input" data-pt-target="breasts"         type="text" placeholder="Tits"    maxlength="100" />
+          <input class="cyber-input" data-pt-target="buttocks"        type="text" placeholder="Ass"     maxlength="100" />
+          <input class="cyber-input" data-pt-target="anus"            type="text" placeholder="Asshole" maxlength="100" />
+          <input class="cyber-input" data-pt-target="face"            type="text" placeholder="Face"    maxlength="100" />
+        </div>
+      </details>
+    </div>
+
+    <!-- 05.5: Beat Track -->
+    <div class="section-label">
+      <span class="section-num">05.5</span>
+      <span class="section-text" data-i18n="wolf.section.beat_track">Beat Track</span>
+      <span class="section-line"></span>
+      <span class="section-tag">AUDIO</span>
+    </div>
+    <div class="cyber-card">
+      <div class="accent-bar"></div>
+      <div class="row-label" style="margin-bottom:6px;">PACK</div>
+      <select class="cyber-input" id="binaural-pack" style="cursor:pointer;">
+        <option value="">— None —</option>
+      </select>
+
+      <div class="row-label" style="margin-top:14px; margin-bottom:6px;">VOLUME</div>
+      <input type="range" id="binaural-volume" class="duration-slider"
+             min="0" max="100" value="50" />
+
+      <!-- DRUM SAMPLE picker — applies to every pack and to Live Tempo. -->
+      <div class="row-label" style="margin-top:14px; margin-bottom:6px;">DRUM SAMPLE</div>
+      <div class="pill-grid cols-6" data-group="live_beat_sample">
+        <div class="pill-item sel-cyan" data-value="kick"><div class="pill-label" style="font-size:9px;">KICK</div></div>
+        <div class="pill-item" data-value="sub"><div class="pill-label" style="font-size:9px;">SUB</div></div>
+        <div class="pill-item" data-value="clap"><div class="pill-label" style="font-size:9px;">CLAP</div></div>
+        <div class="pill-item" data-value="tap"><div class="pill-label" style="font-size:9px;">TAP</div></div>
+        <div class="pill-item" data-value="hat"><div class="pill-label" style="font-size:9px;">HAT</div></div>
+        <div class="pill-item" data-value="snap"><div class="pill-label" style="font-size:9px;">SNAP</div></div>
+      </div>
+
+      <!-- Live Tempo slider — only visible when pack == 'live_tempo' -->
+      <div id="live-beat-block" style="display:none; margin-top:14px;
+            padding-top:10px; border-top:1px dashed var(--border-dim);">
+        <div class="row-label" style="margin-bottom:6px;">
+          TEMPO &nbsp;<span id="live-beat-bpm-readout" style="color:var(--cyber-yellow);">80 BPM</span>
+        </div>
+        <input type="range" id="live-beat-tempo" class="duration-slider"
+               min="40" max="220" value="80" />
+        <div style="font-size:10px; color: var(--text-secondary); margin-top:4px;
+                    letter-spacing:0.06em;">
+          Drag to set the beat tempo live during the session — no re-render needed.
+        </div>
+      </div>
+
+      <div id="binaural-render-hint"
+           style="font-size:10px; color: var(--text-secondary); margin-top:4px;
+                  letter-spacing:0.06em;">
+        Picking a different drum or pack triggers a one-time render (~5 sec), then plays instant.
+      </div>
+    </div>
+
+    <!-- 06: Duration -->
+    <div class="section-label">
+      <span class="section-num">06</span>
+      <span class="section-text" data-i18n="wolf.section.duration">Duration</span>
+      <span class="section-line"></span>
+      <span class="section-tag">TIMER</span>
+    </div>
+    <div class="cyber-card">
+      <div class="accent-bar"></div>
+      <div class="pill-grid cols-3" data-group="duration_mode">
+        <div class="pill-item sel-yellow" data-value="hours">
+          <div class="pill-label">Hours</div>
+        </div>
+        <div class="pill-item" data-value="days">
+          <div class="pill-label">Days</div>
+        </div>
+        <div class="pill-item" data-value="indefinite">
+          <div class="pill-label" style="font-size:18px; line-height:0.9;">&#8734;</div>
+        </div>
+      </div>
+      <div class="duration-display" id="duration-display">
+        <div class="duration-value" id="duration-value">12H</div>
+        <div class="duration-unit" id="duration-unit">HOURS</div>
+      </div>
+      <div class="duration-slider-wrap" id="duration-slider-wrap">
+        <input type="range" class="duration-slider" id="duration-slider" min="1" max="24" value="12">
+      </div>
+      <div class="slider-markers" id="slider-markers">
+        <span>1H</span>
+        <span>6H</span>
+        <span>12H</span>
+        <span>18H</span>
+        <span>24H</span>
+      </div>
+    </div>
+
+    <!-- 07: Lock Level -->
+    <div class="section-label">
+      <span class="section-num">07</span>
+      <span class="section-text" data-i18n="wolf.section.lock_level">Lock Level</span>
+      <span class="section-line"></span>
+      <span class="section-tag">SEC</span>
+    </div>
+    <div class="cyber-card" id="lock-card">
+      <div class="accent-bar"></div>
+      <div class="pill-grid cols-4" data-group="lock_level">
+        <div class="pill-item sel-red" data-value="none">
+          <div class="pill-label" style="font-size:10px;">None</div>
+        </div>
+        <div class="pill-item" data-value="soft">
+          <div class="pill-label" style="font-size:10px;">Soft</div>
+        </div>
+        <div class="pill-item" data-value="hard">
+          <div class="pill-label" style="font-size:10px;">Hard</div>
+        </div>
+        <div class="pill-item" data-value="maximum">
+          <div class="pill-label" style="font-size:10px;">Max</div>
+        </div>
+      </div>
+      <div class="lock-desc" id="lock-desc">
+        No lock — session can be ended at any time
+      </div>
+      <div class="password-section" id="password-section">
+        <input type="password" id="lock-password" placeholder="Set lock password..." />
+        <input type="password" id="lock-password-confirm" placeholder="Confirm password..." />
+        <div class="password-error" id="password-error"></div>
+      </div>
+    </div>
+
+    <!-- 08: Game Challenge — optional GSI/LCU-driven task that mutates the
+         session timer.  Mirrors the Dom session_config.html section 08 1:1
+         on the wire so the same ChallengeSpec.from_wire path arms it. -->
+    <div class="section-label">
+      <span class="section-num">08</span>
+      <span class="section-text" data-i18n="wolf.section.game_challenge">Game Challenge</span>
+      <span class="section-line"></span>
+      <span class="section-tag">GSI</span>
+    </div>
+
+    <!-- 08.1 Game -->
+    <div class="cyber-card">
+      <div class="accent-bar"></div>
+      <div class="section-label" style="margin-top:0">
+        <span class="section-num">08.1</span>
+        <span class="section-text">Game</span>
+        <span class="section-line"></span>
+      </div>
+      <div class="pill-grid cols-3" data-group="challenge_game" id="challenge-game-grid">
+        <div class="pill-item sel-red" data-value="none">
+          <div class="pill-label">NONE</div>
+          <div class="pill-spec">FREE PLAY</div>
+        </div>
+        <div class="pill-item" data-value="cs2">
+          <div class="pill-label">CS2</div>
+          <div class="pill-spec">GSI</div>
+        </div>
+        <div class="pill-item" data-value="dota2">
+          <div class="pill-label">DOTA 2</div>
+          <div class="pill-spec">GSI</div>
+        </div>
+        <div class="pill-item" data-value="lol">
+          <div class="pill-label">LOL</div>
+          <div class="pill-spec">LIVE CLIENT</div>
+        </div>
+        <div class="pill-item" data-value="tft">
+          <div class="pill-label">TFT</div>
+          <div class="pill-spec">LIVE CLIENT</div>
+        </div>
+        <div class="pill-item disabled" data-value="valorant">
+          <div class="pill-flag">DEFERRED</div>
+          <div class="pill-label">VALORANT</div>
+          <div class="pill-spec">AC REVIEW</div>
+        </div>
+        <div class="pill-item disabled" data-value="apex">
+          <div class="pill-flag">SOON</div>
+          <div class="pill-label">APEX</div>
+          <div class="pill-spec">TBD</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 08.2 Metric -->
+    <div class="cyber-card" id="challenge-metric-card">
+      <div class="accent-bar"></div>
+      <div class="section-label" style="margin-top:0">
+        <span class="section-num">08.2</span>
+        <span class="section-text">Metric</span>
+        <span class="section-line"></span>
+      </div>
+      <div class="pill-grid cols-3" data-group="challenge_metric">
+        <div class="pill-item sel-red" data-value="kills">
+          <div class="pill-label">KILLS</div>
+          <div class="pill-spec">TFT: ELIMINATIONS</div>
+        </div>
+        <div class="pill-item" data-value="wins">
+          <div class="pill-label">WINS</div>
+          <div class="pill-spec">TFT: TOP-4</div>
+        </div>
+        <div class="pill-item" data-value="kda">
+          <div class="pill-label">KDA</div>
+          <div class="pill-spec">(K+A)/D</div>
+        </div>
+        <div class="pill-item" data-value="hs_pct">
+          <div class="pill-label">HS %</div>
+          <div class="pill-spec">CS2 ONLY</div>
+        </div>
+        <div class="pill-item" data-value="mvp">
+          <div class="pill-label">MVP</div>
+          <div class="pill-spec">CS2 ONLY</div>
+        </div>
+        <div class="pill-item" data-value="objective">
+          <div class="pill-label">OBJECTIVE</div>
+          <div class="pill-spec">CS / DOTA / LOL</div>
+        </div>
+        <div class="pill-item" data-value="place">
+          <div class="pill-label">PLACE</div>
+          <div class="pill-spec">LOWER = BETTER</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 08.3 Goal -->
+    <div class="cyber-card" id="challenge-goal-card">
+      <div class="accent-bar"></div>
+      <div class="section-label" style="margin-top:0">
+        <span class="section-num">08.3</span>
+        <span class="section-text">Goal</span>
+        <span class="section-line"></span>
+      </div>
+      <div class="goal-row">
+        <div class="goal-wrap">
+          <div class="goal-label">Target</div>
+          <div class="goal-stepper">
+            <button type="button" id="challenge-goal-minus">&minus;</button>
+            <div class="goal-num" id="challenge-goal-num">5</div>
+            <button type="button" id="challenge-goal-plus">+</button>
+          </div>
+        </div>
+        <div class="goal-wrap" style="min-width:110px">
+          <div class="goal-label">Unit</div>
+          <div class="unit-label" id="challenge-goal-unit">KILLS</div>
+        </div>
+      </div>
+      <div class="tile-row" style="margin-top:14px">
+        <div class="tile-label">WINDOW</div>
+        <div class="tile-slider-wrap">
+          <input type="range" class="tile-slider" id="challenge-window-slider"
+                 min="5" max="720" step="15" value="30">
+        </div>
+        <div class="tile-val" id="challenge-window-val">30M</div>
+      </div>
+    </div>
+
+    <!-- 08.4 Stakes -->
+    <div class="cyber-card" id="challenge-stakes-card">
+      <div class="accent-bar"></div>
+      <div class="section-label" style="margin-top:0">
+        <span class="section-num">08.4</span>
+        <span class="section-text">Stakes</span>
+        <span class="section-line"></span>
+        <span class="section-tag" id="challenge-stakes-tag">PROPORTIONAL</span>
+      </div>
+
+      <div class="section-label" style="margin-top:0">
+        <span class="section-num">&#8227;</span>
+        <span class="section-text">Reward Mode</span>
+        <span class="section-line"></span>
+      </div>
+      <div class="pill-grid cols-3" data-group="reward_mode" style="margin-bottom:8px">
+        <div class="pill-item sel-red" data-value="reduce">
+          <div class="pill-label">REDUCE</div>
+          <div class="pill-spec">SHORTEN LOCK</div>
+        </div>
+        <div class="pill-item" data-value="unlock">
+          <div class="pill-label">UNLOCK</div>
+          <div class="pill-spec">END SESSION</div>
+        </div>
+        <div class="pill-item" data-value="none">
+          <div class="pill-label">NONE</div>
+          <div class="pill-spec">PENALTY ONLY</div>
+        </div>
+      </div>
+
+      <div class="tile-row">
+        <div class="tile-label">MAX PENALTY</div>
+        <div class="tile-slider-wrap">
+          <input type="range" class="tile-slider red" id="challenge-penalty-slider"
+                 min="5" max="120" step="5" value="30">
+        </div>
+        <div class="tile-val" id="challenge-penalty-val">+30M</div>
+      </div>
+
+      <div class="tile-row" id="challenge-reward-row" style="margin-top:10px">
+        <div class="tile-label">MAX REWARD</div>
+        <div class="tile-slider-wrap">
+          <input type="range" class="tile-slider green" id="challenge-reward-slider"
+                 min="0" max="60" step="5" value="20">
+        </div>
+        <div class="tile-val" id="challenge-reward-val">&minus;20M</div>
+      </div>
+
+      <div class="split-row">
+        <div class="split-card penalty">
+          <div class="split-label" id="challenge-split-miss-label">If 0 / 5</div>
+          <div class="split-value" id="challenge-split-miss-val">+30:00</div>
+          <div class="split-sub">LOCK EXTENDED</div>
+        </div>
+        <div class="split-card reward">
+          <div class="split-label" id="challenge-split-hit-label">If 5 / 5</div>
+          <div class="split-value" id="challenge-split-hit-val">&minus;20:00</div>
+          <div class="split-sub" id="challenge-split-hit-sub">LOCK SHORTENED</div>
+        </div>
+      </div>
+
+      <div class="dnf-note">
+        [!] DNF / MATCH ABANDONED = FULL PENALTY (ALL MODES).<br>
+        OVERACHIEVING CAPS AT GOAL &mdash; NO EXTRA REDUCTION.
+      </div>
+    </div>
+
+    <!-- Initiate -->
+    <button class="initiate-btn" id="initiate-btn">
+      <div class="btn-text" id="btn-text" data-i18n="wolf.initiate">Initiate</div>
+    </button>
+    <div class="initiate-note">
+      <div class="dot"></div>
+      session will begin immediately
+      <div class="dot"></div>
+    </div>
+
+    <div class="spacer"></div>
+  </div>
+
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script>
+// ── QWebChannel Bridge ──────────────────────────────────
+let bridge = null;
+let i18nBridge = null;
+new QWebChannel(qt.webChannelTransport, function(channel) {
+    bridge = channel.objects.bridge;
+    i18nBridge = channel.objects.i18n || null;
+    // V3.8 — populate the binaural pack dropdown from the Sub-side
+    // discovery (bundled + user packs).  Done after bridge is ready.
+    populateBinauralPacks();
+});
+
+// ── i18n helpers (mirror of home.html) ──────────────────
+window.I18N = window.I18N || {};
+window.t = function (key) {
+    let d = window.I18N;
+    for (const part of key.split('.')) {
+        if (d == null || typeof d !== 'object' || !(part in d)) return key;
+        d = d[part];
+    }
+    return (typeof d === 'string') ? d : key;
+};
+window.applyI18n = function () {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (!k) return;
+        const v = window.t(k);
+        if (v !== k) el.textContent = v;
+    });
+};
+
+function populateBinauralPacks() {
+    const sel = document.getElementById('binaural-pack');
+    if (!sel || !bridge) return;
+    try {
+        bridge.listBinauralPacks(function(json) {
+            let packs = [];
+            try { packs = JSON.parse(json || '[]'); } catch(_) {}
+            // Keep the leading "— None —" option, append the rest.
+            sel.querySelectorAll('option:not([value=""])').forEach(o => o.remove());
+            for (const p of packs) {
+                const opt = document.createElement('option');
+                opt.value = p.name;
+                let suffix = '';
+                if (p.source === 'custom') suffix = '  (custom)';
+                else if (p.source === 'live') suffix = '  ⚡';
+                opt.textContent = p.title + suffix;
+                sel.appendChild(opt);
+            }
+            // Initial visibility
+            updateLiveBeatVisibility();
+        });
+    } catch(e) {
+        console.warn('listBinauralPacks failed', e);
+    }
+}
+
+// V3.8.1 — show / hide the Live Tempo controls based on pack pick.
+function updateLiveBeatVisibility() {
+    const sel = document.getElementById('binaural-pack');
+    const block = document.getElementById('live-beat-block');
+    const hint = document.getElementById('binaural-render-hint');
+    if (!sel || !block) return;
+    const isLive = sel.value === 'live_tempo';
+    block.style.display = isLive ? 'block' : 'none';
+    if (hint) hint.style.display = isLive ? 'none' : 'block';
+}
+
+// Wire pack-select onchange + live tempo slider + sample picker.
+document.addEventListener('DOMContentLoaded', () => {
+    const packSel = document.getElementById('binaural-pack');
+    if (packSel) packSel.addEventListener('change', updateLiveBeatVisibility);
+
+    const tempoSlider = document.getElementById('live-beat-tempo');
+    const tempoReadout = document.getElementById('live-beat-bpm-readout');
+    if (tempoSlider && tempoReadout) {
+        tempoSlider.addEventListener('input', () => {
+            const bpm = parseInt(tempoSlider.value, 10);
+            tempoReadout.textContent = bpm + ' BPM';
+            if (bridge && typeof bridge.onLiveBeatTempo === 'function') {
+                bridge.onLiveBeatTempo(bpm);
+            }
+        });
+    }
+    // Sample picker pills are handled by the generic pill-grid handler
+    // (data-group="live_beat_sample") — we just need to fire the bridge
+    // call when one is clicked.  Hook into the generic group via a delegated
+    // listener so it co-exists with the soloActive bail-out.
+    document.querySelectorAll('[data-group="live_beat_sample"] .pill-item').forEach(p => {
+        p.addEventListener('click', () => {
+            if (bridge && typeof bridge.onLiveBeatSample === 'function') {
+                bridge.onLiveBeatSample(p.dataset.value);
+            }
+        });
+    });
+});
+
+// ── State ──────────────────────────────────────────────
+let customImagePaths = [];
+let soloActive = false;
+
+// V3.5: groups whose pills behave as click-to-toggle instead of radio.
+// For these, clicking a selected pill DESELECTS it (leaving none chosen);
+// clicking an unselected pill selects it and deselects siblings.
+const TOGGLE_GROUPS = new Set(['joi_mode', 'eyes_only_mode']);
+
+// ── Pill Grid Logic ─────────────────────────────────────
+// V3.7: live_toy_pattern is exempt from the soloActive bail-out so the
+// Live Controls panel actually does something during a session.
+const LIVE_GROUPS = new Set(['live_toy_pattern']);
+
+document.querySelectorAll('.pill-grid[data-group]').forEach(grid => {
+  const group = grid.dataset.group;
+  const selClass = getSelClassForGroup(group);
+
+  grid.querySelectorAll('.pill-item').forEach(pill => {
+    pill.addEventListener('click', () => {
+      if (soloActive && !LIVE_GROUPS.has(group)) return;
+      const wasSelected = pill.classList.contains(selClass);
+      // Clear siblings first (standard radio behaviour).
+      grid.querySelectorAll('.pill-item').forEach(p => {
+        p.classList.remove('sel-red', 'sel-cyan', 'sel-yellow');
+      });
+      // V3.5: for toggle groups, re-clicking the selected pill leaves
+      // nothing selected.  For radio groups, always select the clicked pill.
+      if (!(wasSelected && TOGGLE_GROUPS.has(group))) {
+        pill.classList.add(selClass);
+      }
+
+      // Group-specific side effects — run AFTER selection state is final.
+      if (group === 'duration_mode') {
+        updateDurationMode(pill.dataset.value);
+      }
+      if (group === 'lock_level') {
+        updateLockLevel(pill.dataset.value);
+      }
+      if (group === 'censor_style') {
+        updateCensorStyle(pill.dataset.value);
+      }
+      if (group === 'joi_mode') {
+        updateJOIMode(pill.classList.contains(selClass));
+      }
+      // V3.7 — Toy config pills.
+      if (group === 'toy_enabled') {
+        document.getElementById('toy-config-block').style.display =
+          (pill.dataset.value === 'yes') ? 'block' : 'none';
+        // V3.7.1 — refresh capability-driven visibility on each toggle
+        // so adding a Cellmate in the Toys tab and coming back here
+        // reveals the chastity section without needing a page reload.
+        if (pill.dataset.value === 'yes') refreshChastityVisibility();
+      }
+      if (group === 'toy_pattern') {
+        // Mirror selection into the live panel so a session that starts
+        // immediately after sees the right pre-armed pattern.
+        const livePill = document.querySelector(
+          '#live-toy-pattern-grid .pill-item[data-value="' + pill.dataset.value + '"]'
+        );
+        if (livePill) {
+          document.querySelectorAll('#live-toy-pattern-grid .pill-item').forEach(p =>
+            p.classList.remove('sel-red')
+          );
+          livePill.classList.add('sel-red');
+        }
+        updateLiveParamsVisibility(pill.dataset.value);
+      }
+      if (group === 'live_toy_pattern') {
+        // Live pattern change — push to bridge and update params visibility.
+        if (bridge) bridge.onLiveToyPattern(pill.dataset.value);
+        updateLiveParamsVisibility(pill.dataset.value);
+      }
+    });
+  });
+});
+
+function getSelClassForGroup(group) {
+  switch(group) {
+    case 'preset': return 'sel-red';
+    case 'censor_style': return 'sel-red';
+    case 'border_style': return 'sel-cyan';
+    case 'duration_mode': return 'sel-yellow';
+    case 'lock_level': return 'sel-red';
+    // V3.5 groups
+    case 'joi_mode': return 'sel-red';
+    case 'eyes_only_mode': return 'sel-red';
+    case 'monitor_index': return 'sel-red';
+    case 'reverse_block': return 'sel-red';
+    // V3.8 text overlay groups
+    case 'text_pack': return 'sel-cyan';
+    case 'text_weight': return 'sel-cyan';
+    case 'text_effect': return 'sel-cyan';
+    case 'text_stroke': return 'sel-cyan';
+    // V3.8.1 — live beat sample picker (shown only with 'live_tempo' pack)
+    case 'live_beat_sample': return 'sel-cyan';
+    default: return 'sel-red';
+  }
+}
+
+// V3.5 ── JOI Mode toggle ───────────────────────────────────
+// Single click-to-toggle pill.  When ON the Full Face / Eyes Only
+// sub-row appears, and getConfig() injects the 'face' target so the
+// sub-side scanner engages the YuNet face pass.  The Face (F) / Face
+// (M) target checkboxes in the target grid are untouched — they still
+// work independently if the user wants NudeNet face classes instead.
+function updateJOIMode(active) {
+  const eyesRow = document.getElementById('eyes-only-row');
+  if (eyesRow) {
+    eyesRow.style.display = active ? '' : 'none';
+  }
+  // V2.0.1 — mutual exclusion with NudeNet Face targets.  JOI Mode
+  // (YuNet face pass) and the NudeNet `face_female` / `face_male`
+  // target buckets both target the same image region, so running
+  // both produces double-paint + bbox flicker.  When JOI Mode turns
+  // ON, deselect the NudeNet face targets and recompute the "All"
+  // pill's state.  The target-grid click handler handles the reverse
+  // direction (selecting a face target turns JOI Mode OFF).
+  if (active && typeof targetGrid !== 'undefined' && targetGrid) {
+    const faceItems = targetGrid.querySelectorAll(
+      '.target-item[data-value="face_female"], .target-item[data-value="face_male"]'
+    );
+    faceItems.forEach(item => item.classList.remove('sel-cyan'));
+    const allItem = targetGrid.querySelector('.target-item[data-value="all"]');
+    if (allItem) {
+      const individuals = targetGrid.querySelectorAll(
+        '.target-item[data-value]:not([data-value="all"])'
+      );
+      const allChecked = Array.from(individuals).every(
+        t => t.classList.contains('sel-cyan')
+      );
+      allItem.classList.toggle('sel-red', allChecked);
+    }
+  }
+}
+
+// V3.5 ── Monitor picker population ─────────────────────────
+// Populate the monitor grid from the SoloBridge on page load.  Kept
+// simple: one pill per display, primary is pre-selected, label shows
+// name + resolution.
+function initMonitorPicker() {
+  if (!bridge || typeof bridge.get_monitors !== 'function') {
+    // Bridge not ready yet — try again in a moment.
+    setTimeout(initMonitorPicker, 200);
+    return;
+  }
+  bridge.get_monitors(function(jsonStr) {
+    let monitors = [];
+    try { monitors = JSON.parse(jsonStr || '[]'); } catch (e) { monitors = []; }
+    const grid = document.getElementById('monitor-grid');
+    if (!grid || !monitors.length) return;
+    grid.innerHTML = '';
+    monitors.forEach((m, i) => {
+      const pill = document.createElement('div');
+      pill.className = 'pill-item' + (m.is_primary ? ' sel-red' : '');
+      pill.dataset.value = String(m.index);
+      const label = document.createElement('div');
+      label.className = 'pill-label';
+      label.textContent = m.is_primary ? (m.name + ' (Primary)') : m.name;
+      const spec = document.createElement('div');
+      spec.className = 'pill-spec';
+      spec.textContent = m.width + '×' + m.height;
+      pill.appendChild(label);
+      pill.appendChild(spec);
+      pill.addEventListener('click', () => {
+        if (soloActive) return;
+        grid.querySelectorAll('.pill-item').forEach(p => {
+          p.classList.remove('sel-red', 'sel-cyan', 'sel-yellow');
+        });
+        pill.classList.add('sel-red');
+      });
+      grid.appendChild(pill);
+    });
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  // V3.5: JOI Mode starts OFF → eyes-only row stays hidden.
+  updateJOIMode(false);
+  initMonitorPicker();
+});
+
+// ── Target Grid Logic ───────────────────────────────────
+const targetGrid = document.getElementById('target-grid');
+targetGrid.querySelectorAll('.target-item').forEach(item => {
+  item.addEventListener('click', () => {
+    if (soloActive) return;
+    const value = item.dataset.value;
+
+    if (value === 'all') {
+      const isSelected = item.classList.contains('sel-red');
+      if (isSelected) {
+        // Deselect all
+        item.classList.remove('sel-red');
+        targetGrid.querySelectorAll('.target-item[data-value]:not([data-value="all"])').forEach(t => {
+          t.classList.remove('sel-cyan');
+        });
+      } else {
+        // Select all
+        item.classList.add('sel-red');
+        targetGrid.querySelectorAll('.target-item[data-value]:not([data-value="all"])').forEach(t => {
+          t.classList.add('sel-cyan');
+        });
+      }
+    } else {
+      // Toggle individual
+      item.classList.toggle('sel-cyan');
+
+      // V2.0.1 — mutual exclusion: selecting a NudeNet face target
+      // turns JOI Mode OFF (and hides the eyes-only sub-row).  See
+      // updateJOIMode() for the reverse direction.
+      if ((value === 'face_female' || value === 'face_male')
+          && item.classList.contains('sel-cyan')) {
+        const joiPill = document.querySelector(
+          '.pill-grid[data-group="joi_mode"] .sel-red'
+        );
+        if (joiPill) {
+          joiPill.classList.remove('sel-red');
+          updateJOIMode(false);
+        }
+      }
+
+      // Update "All" state
+      const allItem = targetGrid.querySelector('.target-item[data-value="all"]');
+      const individuals = targetGrid.querySelectorAll('.target-item[data-value]:not([data-value="all"])');
+      const allChecked = Array.from(individuals).every(t => t.classList.contains('sel-cyan'));
+      if (allChecked) {
+        allItem.classList.add('sel-red');
+      } else {
+        allItem.classList.remove('sel-red');
+      }
+    }
+  });
+});
+
+// ── Duration Slider ─────────────────────────────────────
+const durationSlider = document.getElementById('duration-slider');
+const durationValue = document.getElementById('duration-value');
+const durationUnit = document.getElementById('duration-unit');
+const sliderMarkers = document.getElementById('slider-markers');
+const durationSliderWrap = document.getElementById('duration-slider-wrap');
+const durationDisplay = document.getElementById('duration-display');
+
+let durationMode = 'hours';
+
+durationSlider.addEventListener('input', () => {
+  updateDurationDisplay();
+  updateSliderFill(durationSlider);
+});
+
+function updateDurationMode(mode) {
+  durationMode = mode;
+  if (mode === 'hours') {
+    durationSlider.min = 1;
+    durationSlider.max = 24;
+    durationSlider.value = 12;
+    durationSliderWrap.style.display = 'flex';
+    durationDisplay.style.display = 'block';
+    sliderMarkers.style.display = 'flex';
+    sliderMarkers.innerHTML = '<span>1H</span><span>6H</span><span>12H</span><span>18H</span><span>24H</span>';
+  } else if (mode === 'days') {
+    durationSlider.min = 1;
+    durationSlider.max = 30;
+    durationSlider.value = 7;
+    durationSliderWrap.style.display = 'flex';
+    durationDisplay.style.display = 'block';
+    sliderMarkers.style.display = 'flex';
+    sliderMarkers.innerHTML = '<span>1D</span><span>7D</span><span>15D</span><span>22D</span><span>30D</span>';
+  } else {
+    // indefinite
+    durationSliderWrap.style.display = 'none';
+    sliderMarkers.style.display = 'none';
+    durationDisplay.style.display = 'block';
+    durationValue.textContent = '\u221E';
+    durationUnit.textContent = 'INDEFINITE';
+    return;
+  }
+  updateDurationDisplay();
+  updateSliderFill(durationSlider);
+}
+
+function updateDurationDisplay() {
+  const val = parseInt(durationSlider.value);
+  if (durationMode === 'hours') {
+    durationValue.textContent = val + 'H';
+    durationUnit.textContent = 'HOURS';
+  } else if (durationMode === 'days') {
+    durationValue.textContent = val + 'D';
+    durationUnit.textContent = 'DAYS';
+  }
+}
+
+function updateSliderFill(slider) {
+  const pct = (slider.value - slider.min) / (slider.max - slider.min) * 100;
+  slider.style.background = `linear-gradient(90deg, var(--cyber-yellow-dim) 0%, var(--cyber-yellow) ${pct}%, var(--border-dim) ${pct}%)`;
+}
+
+// Initial fill
+updateSliderFill(durationSlider);
+
+// V3.8.1 — wire the Beat Track sliders to the same yellow-fill style.
+const binauralVolSlider = document.getElementById('binaural-volume');
+if (binauralVolSlider) {
+  binauralVolSlider.addEventListener('input', () => updateSliderFill(binauralVolSlider));
+  updateSliderFill(binauralVolSlider);
+}
+const liveBeatSlider = document.getElementById('live-beat-tempo');
+if (liveBeatSlider) {
+  liveBeatSlider.addEventListener('input', () => updateSliderFill(liveBeatSlider));
+  updateSliderFill(liveBeatSlider);
+}
+
+// ── Tile Size Slider ────────────────────────────────────
+const tileSlider = document.getElementById('tile-slider');
+const tileVal = document.getElementById('tile-val');
+
+tileSlider.addEventListener('input', () => {
+  tileVal.textContent = tileSlider.value;
+  updateTileSliderFill();
+});
+
+function updateTileSliderFill() {
+  const pct = (tileSlider.value - tileSlider.min) / (tileSlider.max - tileSlider.min) * 100;
+  tileSlider.style.background = `linear-gradient(90deg, rgba(255,0,60,0.4) 0%, var(--cyber-red) ${pct}%, var(--border-dim) ${pct}%)`;
+}
+updateTileSliderFill();
+
+// ── Color Dots ──────────────────────────────────────────
+function wireColorRow(row) {
+  if (!row) return;
+  row.querySelectorAll('.color-dot').forEach(dot => {
+    dot.addEventListener('click', () => {
+      if (soloActive) return;
+      row.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+    });
+  });
+}
+const colorRow = document.getElementById('color-row');
+wireColorRow(colorRow);
+// V3.8 text overlay — separate dot rows for fill + stroke colour.
+wireColorRow(document.getElementById('text-color-row'));
+wireColorRow(document.getElementById('text-stroke-color-row'));
+
+// ── Censor Style ────────────────────────────────────────
+function updateCensorStyle(style) {
+  const tileRow = document.getElementById('tile-row');
+  const imagePicker = document.getElementById('image-picker-section');
+
+  if (style === 'mosaic') {
+    tileRow.style.display = 'flex';
+    imagePicker.classList.remove('visible');
+  } else if (style === 'image') {
+    tileRow.style.display = 'none';
+    imagePicker.classList.add('visible');
+  } else {
+    tileRow.style.display = 'none';
+    imagePicker.classList.remove('visible');
+  }
+}
+
+// ── Image Picker ────────────────────────────────────────
+document.getElementById('image-picker-btn').addEventListener('click', () => {
+  if (bridge) {
+    bridge.onChooseImages();
+  }
+});
+
+// Called from Python to update image count
+function setImagePaths(paths) {
+  customImagePaths = paths;
+  document.getElementById('image-count').textContent = paths.length + ' image' + (paths.length !== 1 ? 's' : '');
+}
+
+// ── Lock Level ──────────────────────────────────────────
+const lockDescriptions = {
+  'none': 'No lock \u2014 session can be ended at any time',
+  'soft': 'Countdown delay before session can be ended',
+  'hard': 'Password required to end session early<br><span class="warn">Cannot be overridden once started</span>',
+  'maximum': 'Password required \u2014 no early exit possible<br><span class="warn">Session runs until timer expires</span>'
+};
+
+function updateLockLevel(level) {
+  const desc = document.getElementById('lock-desc');
+  const pwSection = document.getElementById('password-section');
+  desc.innerHTML = lockDescriptions[level] || '';
+
+  if (level === 'hard' || level === 'maximum') {
+    pwSection.classList.add('visible');
+  } else {
+    pwSection.classList.remove('visible');
+    document.getElementById('lock-password').value = '';
+    document.getElementById('lock-password-confirm').value = '';
+    document.getElementById('password-error').textContent = '';
+  }
+}
+
+// ── Get Config ──────────────────────────────────────────
+function getConfig() {
+  // Targets
+  const targets = [];
+  const allItem = targetGrid.querySelector('.target-item[data-value="all"]');
+  if (allItem.classList.contains('sel-red')) {
+    targets.push('all');
+  } else {
+    targetGrid.querySelectorAll('.target-item[data-value]:not([data-value="all"])').forEach(t => {
+      if (t.classList.contains('sel-cyan')) {
+        targets.push(t.dataset.value);
+      }
+    });
+  }
+
+  // Preset
+  const presetPill = document.querySelector('[data-group="preset"] .sel-red');
+  const preset = presetPill ? presetPill.dataset.value : 'medium';
+
+  // Censor style
+  const censorPill = document.querySelector('[data-group="censor_style"] .sel-red');
+  const censorStyle = censorPill ? censorPill.dataset.value : 'mosaic';
+
+  // Border style
+  const borderPill = document.querySelector('[data-group="border_style"] .sel-cyan');
+  const borderStyle = borderPill ? borderPill.dataset.value : 'none';
+
+  // Border color
+  const activeDot = colorRow.querySelector('.color-dot.active');
+  const borderColor = activeDot ? activeDot.dataset.color : '#FF003C';
+
+  // Text — V3.8 web overlay
+  const textPhrase = document.getElementById('text-input').value;
+  const textPackPill = document.querySelector('[data-group="text_pack"] .sel-cyan');
+  const textPack = textPackPill ? textPackPill.dataset.value : 'minimal';
+  const textFont = document.getElementById('text-font').value || 'Orbitron';
+  const textWeightPill = document.querySelector('[data-group="text_weight"] .sel-cyan');
+  const textWeight = textWeightPill ? textWeightPill.dataset.value : 'bold';
+  const textEffectPill = document.querySelector('[data-group="text_effect"] .sel-cyan');
+  const textEffect = textEffectPill ? textEffectPill.dataset.value : 'none';
+  const textStrokePill = document.querySelector('[data-group="text_stroke"] .sel-cyan');
+  const textStroke = textStrokePill ? textStrokePill.dataset.value : 'none';
+  const textColorRow = document.getElementById('text-color-row');
+  const textColorDot = textColorRow.querySelector('.color-dot.active');
+  const textColor = textColorDot ? textColorDot.dataset.color : '#ffffff';
+  const textStrokeRow = document.getElementById('text-stroke-color-row');
+  const textStrokeDot = textStrokeRow.querySelector('.color-dot.active');
+  const textStrokeColor = textStrokeDot ? textStrokeDot.dataset.color : '#000000';
+  const textPerTarget = {};
+  document.querySelectorAll('#text-per-target [data-pt-target]').forEach(inp => {
+    const v = (inp.value || '').trim();
+    if (v) textPerTarget[inp.dataset.ptTarget] = v.slice(0, 100);
+  });
+
+  // Duration
+  let durationSecs = 0;
+  if (durationMode === 'hours') {
+    durationSecs = parseInt(durationSlider.value) * 3600;
+  } else if (durationMode === 'days') {
+    durationSecs = parseInt(durationSlider.value) * 86400;
+  } else {
+    durationSecs = 0; // indefinite
+  }
+
+  // Lock level
+  const lockPill = document.querySelector('[data-group="lock_level"] .sel-red');
+  const lockLevel = lockPill ? lockPill.dataset.value : 'none';
+
+  // Lock password
+  const lockPassword = document.getElementById('lock-password').value;
+
+  // Tile size
+  const tileSize = parseInt(tileSlider.value);
+
+  // Reverse censor
+  const reversePill = document.querySelector('[data-group="reverse_block"] .sel-red');
+  const reverseBlock = reversePill ? reversePill.dataset.value === 'on' : false;
+
+  // V3.5: Monitor index
+  const monitorPill = document.querySelector('[data-group="monitor_index"] .sel-red');
+  const monitorIndex = monitorPill ? parseInt(monitorPill.dataset.value, 10) || 0 : 0;
+
+  // V3.5: JOI Mode toggle (ON → YuNet face pass + eyes-only option visible).
+  // When JOI is on, inject 'face' into the targets list so the sub-side
+  // scanner's face_wanted check engages YuNet regardless of whether the
+  // user also ticked Face (F) / Face (M) in the target grid.
+  const joiPill = document.querySelector('[data-group="joi_mode"] .sel-red');
+  const joiActive = !!joiPill;
+  const faceDetector = joiActive ? 'yunet' : 'nudenet';
+  if (joiActive && !targets.includes('face') && !targets.includes('all')) {
+    targets.push('face');
+  }
+
+  // V3.5: Eyes-only (only meaningful when JOI Mode is on).
+  const eyesPill = document.querySelector('[data-group="eyes_only_mode"] .sel-red');
+  const eyesOnly = eyesPill ? eyesPill.dataset.value === 'on' : false;
+
+  // V3.7 — Toy config (Wolf-tab pre-session).  Only meaningful when
+  // toy_enabled = yes; otherwise app.py builds an inactive ToySpec.
+  const toyEnabledPill = document.querySelector('[data-group="toy_enabled"] .sel-red');
+  const toyEnabled = toyEnabledPill ? toyEnabledPill.dataset.value === 'yes' : false;
+  const toyPatternPill = document.querySelector('#toy-pattern-grid .sel-red');
+  const toyPattern = toyPatternPill ? toyPatternPill.dataset.value : 'off';
+  const toyLevel = parseInt(document.getElementById('toy-level-slider').value);
+  const toyChastityPill = document.querySelector('[data-group="toy_chastity_lock"] .sel-red');
+  const toyChastityLock = toyChastityPill ? toyChastityPill.dataset.value === 'yes' : false;
+
+  // V3.8 binaural / V3.8.1 live tempo
+  const binauralPack = (document.getElementById('binaural-pack').value || '');
+  const binauralVolume = parseInt(document.getElementById('binaural-volume').value, 10) / 100;
+  const liveBeatSamplePill = document.querySelector('[data-group="live_beat_sample"] .sel-cyan');
+  const liveBeatSample = liveBeatSamplePill ? liveBeatSamplePill.dataset.value : 'kick';
+  const liveBeatTempo = parseInt(
+    (document.getElementById('live-beat-tempo') || {}).value || '80', 10
+  );
+
+  return {
+    preset: preset,
+    targets: targets,
+    censor_style: censorStyle,
+    tile_size: tileSize,
+    border_style: borderStyle,
+    border_color: borderColor,
+    text_phrase: textPhrase,
+    text_pack: textPack,
+    text_font: textFont,
+    text_weight: textWeight,
+    text_color: textColor,
+    text_stroke: textStroke,
+    text_stroke_color: textStrokeColor,
+    text_effect: textEffect,
+    text_per_target: textPerTarget,
+    binaural_pack: binauralPack,
+    binaural_volume: binauralVolume,
+    live_beat_sample: liveBeatSample,
+    live_beat_tempo_bpm: liveBeatTempo,
+    duration_secs: durationSecs,
+    custom_image_paths: customImagePaths,
+    lock_level: lockLevel,
+    lock_password: lockPassword,
+    reverse_block: reverseBlock,
+    monitor_index: monitorIndex,
+    face_detector: faceDetector,
+    eyes_only_mode: eyesOnly,
+    toy_enabled: toyEnabled,
+    toy_pattern: toyPattern,
+    toy_level: toyLevel,
+    toy_chastity_lock: toyChastityLock,
+    // Game challenge — same wire shape as the Dom side; app.py runs
+    // it through ChallengeSpec.from_wire(), so an inactive spec
+    // (game='none' / goal=0) is harmless.
+    challenge: buildChallengeWire(),
+  };
+}
+
+// ── Initiate Button ─────────────────────────────────────
+document.getElementById('initiate-btn').addEventListener('click', () => {
+  if (soloActive) {
+    // End session
+    if (bridge) {
+      bridge.onStop();
+    }
+    return;
+  }
+
+  // Validate password if needed
+  const lockPill = document.querySelector('[data-group="lock_level"] .sel-red');
+  const lockLevel = lockPill ? lockPill.dataset.value : 'none';
+
+  if (lockLevel === 'hard' || lockLevel === 'maximum') {
+    const pw = document.getElementById('lock-password').value;
+    const pwConfirm = document.getElementById('lock-password-confirm').value;
+    if (!pw) {
+      document.getElementById('password-error').textContent = 'PASSWORD REQUIRED';
+      return;
+    }
+    if (pw !== pwConfirm) {
+      document.getElementById('password-error').textContent = 'PASSWORDS DO NOT MATCH';
+      return;
+    }
+    document.getElementById('password-error').textContent = '';
+  }
+
+  const config = getConfig();
+  if (bridge) {
+    bridge.onInitiate(JSON.stringify(config));
+  }
+});
+
+// ── Python-callable functions ────────────────────────────
+
+function setSoloActive(active, lockLevel) {
+  soloActive = active;
+  const contentArea = document.getElementById('content-area');
+  const btn = document.getElementById('initiate-btn');
+  const btnText = document.getElementById('btn-text');
+
+  if (active) {
+    contentArea.classList.add('controls-disabled');
+    btn.classList.add('active-session');
+    if (lockLevel === 'hard' || lockLevel === 'maximum') {
+      btnText.textContent = 'End Lone Wolf (Password)';
+    } else {
+      btnText.textContent = 'End Lone Wolf Session';
+    }
+  } else {
+    setSoloInactive();
+  }
+}
+
+function setSoloInactive() {
+  soloActive = false;
+  const contentArea = document.getElementById('content-area');
+  const btn = document.getElementById('initiate-btn');
+  const btnText = document.getElementById('btn-text');
+
+  contentArea.classList.remove('controls-disabled');
+  btn.classList.remove('active-session');
+  btnText.textContent = 'Initiate';
+}
+
+function setCountdownText(text) {
+  document.getElementById('btn-text').textContent = text;
+}
+
+function setStatus(sysText, sectorText, online) {
+  // Stub — header is managed by native Qt shell
+}
+
+// ── Phase 4.2: game-challenge inline status card ─────────────────────
+// Called by SoloBridge.set_challenge_state / clear_challenge_state.
+// Payload shape mirrors the Python side's progress dict plus the
+// spec-derived labels:
+//   { game, metric, current, goal, elapsed_secs, window_secs,
+//     penalty_projection, reward_projection }
+
+const _GAME_DISPLAY_JS = {
+  cs2: 'CS2', dota2: 'DOTA 2', lol: 'LOL', tft: 'TFT', valorant: 'VALORANT',
+};
+const _METRIC_DISPLAY_JS = {
+  kills: 'KILLS', wins: 'WINS', kda: 'KDA', hs_pct: 'HS %', mvp: 'MVP',
+  objective: 'OBJECTIVE', place: 'PLACE',
+};
+
+function _fmt_mmss(secs) {
+  const s = Math.max(0, Math.min(99 * 60 + 59, Math.floor(secs || 0)));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+}
+
+// V3.6 fix — Auto-expanding duration formatter for the challenge
+// Time Left display.  Below 1h reads MM:SS; at 1h+ reads H:MM:SS so
+// a 125-min challenge window ticks down visibly from 2:05:00 instead
+// of sticking at 99:59 for the first 25 minutes.
+function _fmt_hms_auto(secs) {
+  const s = Math.max(0, Math.floor(secs || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+  return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+}
+
+function _fmt_signed_delta(secs) {
+  // Convention matches the evaluator: secs>0 is reward (-MM:SS on screen),
+  // secs<0 is penalty (+MM:SS on screen).
+  if (!secs) return '±00:00';
+  if (secs > 0) return '-' + _fmt_mmss(secs);
+  return '+' + _fmt_mmss(-secs);
+}
+
+function _fmt_number_pair(current, goal) {
+  // Render ints clean; floats to 2dp.
+  const fmt = (v) => (
+    Math.abs(v - Math.round(v)) < 1e-3 ? String(Math.round(v)) : v.toFixed(2)
+  );
+  return [fmt(current || 0), fmt(goal || 0)];
+}
+
+function updateChallengeCard(payload) {
+  const wrap = document.getElementById('challenge-card-wrap');
+  if (!wrap || !payload) return;
+  wrap.style.display = '';
+
+  const game   = _GAME_DISPLAY_JS[payload.game]     || (payload.game || '').toUpperCase();
+  const metric = _METRIC_DISPLAY_JS[payload.metric] || (payload.metric || '').toUpperCase();
+  const title  = [game, metric].filter(Boolean).join(' // ') || 'GAME CHALLENGE';
+  document.getElementById('challenge-title').textContent = title;
+
+  const timeLeft = Math.max(0,
+    (payload.window_secs || 0) - (payload.elapsed_secs || 0));
+  document.getElementById('challenge-time').textContent = _fmt_hms_auto(timeLeft) + ' LEFT';
+
+  const [curr, goal] = _fmt_number_pair(payload.current, payload.goal);
+  document.getElementById('challenge-curr').textContent = curr;
+  document.getElementById('challenge-goal').textContent = goal;
+  document.getElementById('challenge-unit').textContent = metric || 'UNITS';
+
+  // Progress bar — ratio clamped to [0, 1].
+  let ratio = 0;
+  if (payload.goal && payload.goal > 0) {
+    ratio = Math.max(0, Math.min(1, (payload.current || 0) / payload.goal));
+  }
+  document.getElementById('challenge-bar-fill').style.width
+    = (ratio * 100).toFixed(1) + '%';
+
+  // Penalty + reward cells.  The Python side sends penalty_projection
+  // and reward_projection as negative-secs / positive-secs respectively;
+  // fall back to raw projected_delta if only that was provided.
+  const penalty = (payload.penalty_projection != null)
+    ? payload.penalty_projection
+    : (payload.projected_delta != null && payload.projected_delta < 0
+       ? payload.projected_delta : 0);
+  const reward = (payload.reward_projection != null)
+    ? payload.reward_projection
+    : (payload.projected_delta != null && payload.projected_delta > 0
+       ? payload.projected_delta : 0);
+  document.getElementById('challenge-penalty').textContent = _fmt_signed_delta(penalty);
+  // Reward cell readout varies by reward_mode (defaulted to 'reduce'
+  // for pre-UNLOCK Dom/Sub versions).  See home.html for the mirror.
+  const rewardMode = payload.reward_mode || 'reduce';
+  const rewardEl = document.getElementById('challenge-reward');
+  if (rewardMode === 'unlock') {
+    rewardEl.textContent = 'UNLOCK';
+  } else if (rewardMode === 'none') {
+    rewardEl.textContent = '\u2014';
+  } else {
+    rewardEl.textContent = _fmt_signed_delta(reward);
+  }
+}
+
+function hideChallengeCard() {
+  const wrap = document.getElementById('challenge-card-wrap');
+  if (wrap) wrap.style.display = 'none';
+}
+
+// ── Game Challenge config (ported from Dom session_config.html §08) ──
+// Mirrors buildChallengeWire() shape from the Dom side so the Sub can
+// arm a ChallengeController for solo sessions through the same
+// ChallengeSpec.from_wire path the Dom-driven flow uses.
+
+let _challengeGoal = 5;
+
+function _challengeGameValue() {
+  const pill = document.querySelector('[data-group="challenge_game"] .sel-red');
+  return pill ? pill.dataset.value : 'none';
+}
+function _challengeMetricValue() {
+  const pill = document.querySelector('[data-group="challenge_metric"] .sel-red');
+  return pill ? pill.dataset.value : 'kills';
+}
+function _challengeRewardMode() {
+  const pill = document.querySelector('[data-group="reward_mode"] .sel-red');
+  return pill ? pill.dataset.value : 'reduce';
+}
+function _metricUnitLabel(metric) {
+  const map = { kills: 'KILLS', wins: 'WINS', kda: 'KDA', hs_pct: 'HS %',
+                mvp: 'MVP', objective: 'OBJECTIVE', place: 'PLACE' };
+  return map[metric] || 'UNITS';
+}
+function _fmtMinutesChal(mins) {
+  mins = Math.max(0, Math.floor(mins || 0));
+  if (mins < 60) return mins + 'M';
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return m === 0 ? (h + 'H') : (h + 'H ' + String(m).padStart(2, '0') + 'M');
+}
+
+function buildChallengeWire() {
+  const windowMins  = parseInt(document.getElementById('challenge-window-slider').value);
+  const penaltyMins = parseInt(document.getElementById('challenge-penalty-slider').value);
+  const rewardMins  = parseInt(document.getElementById('challenge-reward-slider').value);
+  return {
+    game:           _challengeGameValue(),
+    metric:         _challengeMetricValue(),
+    goal:           _challengeGoal,
+    windowSecs:     windowMins  * 60,
+    maxPenaltySecs: penaltyMins * 60,
+    maxRewardSecs:  rewardMins  * 60,
+    rewardMode:     _challengeRewardMode(),
+  };
+}
+
+function _refreshChallengeUI() {
+  const game = _challengeGameValue();
+  const metric = _challengeMetricValue();
+  const unit = _metricUnitLabel(metric);
+  const mode = _challengeRewardMode();
+
+  document.getElementById('challenge-goal-unit').textContent = unit;
+  document.getElementById('challenge-goal-num').textContent = String(_challengeGoal);
+  document.getElementById('challenge-split-miss-label').textContent = 'If 0 / ' + _challengeGoal;
+  document.getElementById('challenge-split-hit-label').textContent  = 'If ' + _challengeGoal + ' / ' + _challengeGoal;
+
+  const w = parseInt(document.getElementById('challenge-window-slider').value);
+  const p = parseInt(document.getElementById('challenge-penalty-slider').value);
+  const r = parseInt(document.getElementById('challenge-reward-slider').value);
+  document.getElementById('challenge-window-val').textContent  = _fmtMinutesChal(w);
+  document.getElementById('challenge-penalty-val').textContent = '+' + _fmtMinutesChal(p);
+  document.getElementById('challenge-reward-val').textContent  = '\u2212' + _fmtMinutesChal(r);
+  document.getElementById('challenge-split-miss-val').textContent =
+    '+' + String(Math.floor(p)).padStart(2, '0') + ':00';
+
+  const rewardRow = document.getElementById('challenge-reward-row');
+  const hitVal    = document.getElementById('challenge-split-hit-val');
+  const hitSub    = document.getElementById('challenge-split-hit-sub');
+  const stakesTag = document.getElementById('challenge-stakes-tag');
+  if (mode === 'unlock') {
+    if (rewardRow) rewardRow.style.display = 'none';
+    hitVal.textContent = 'UNLOCK';
+    hitSub.textContent = 'SESSION ENDS';
+    stakesTag.textContent = 'UNLOCK ON WIN';
+  } else if (mode === 'none') {
+    if (rewardRow) rewardRow.style.display = 'none';
+    hitVal.textContent = '\u2014';
+    hitSub.textContent = 'NO REWARD';
+    stakesTag.textContent = 'PENALTY ONLY';
+  } else {
+    if (rewardRow) rewardRow.style.display = '';
+    hitVal.textContent =
+      '\u2212' + String(Math.floor(r)).padStart(2, '0') + ':00';
+    hitSub.textContent = 'LOCK SHORTENED';
+    stakesTag.textContent = 'PROPORTIONAL';
+  }
+
+  const inactive = (game === 'none');
+  ['challenge-metric-card', 'challenge-goal-card', 'challenge-stakes-card']
+    .forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.opacity = inactive ? '0.45' : '1';
+    });
+}
+
+// Pill click extension — fires after the generic pill-grid handler
+// swaps sel-red so this just re-paints the unit / split labels.
+document.addEventListener('click', (ev) => {
+  const pill = ev.target.closest('.pill-item');
+  if (!pill) return;
+  const grid = pill.closest('.pill-grid[data-group]');
+  if (!grid) return;
+  const group = grid.dataset.group;
+  if (group === 'challenge_game' ||
+      group === 'challenge_metric' ||
+      group === 'reward_mode') {
+    _refreshChallengeUI();
+  }
+});
+
+// Disabled-pill click swallow (Valorant / Apex placeholders).
+document.querySelectorAll('[data-group="challenge_game"] .pill-item.disabled')
+  .forEach(p => {
+    p.addEventListener('click', (ev) => {
+      ev.stopImmediatePropagation();
+      ev.preventDefault();
+    }, true);
+  });
+
+// Goal stepper.  Wolf tab uses `soloActive` rather than `sessionActive`.
+document.getElementById('challenge-goal-minus').addEventListener('click', () => {
+  if (soloActive) return;
+  _challengeGoal = Math.max(1, _challengeGoal - 1);
+  _refreshChallengeUI();
+});
+document.getElementById('challenge-goal-plus').addEventListener('click', () => {
+  if (soloActive) return;
+  _challengeGoal = Math.min(999, _challengeGoal + 1);
+  _refreshChallengeUI();
+});
+
+// Sliders (window / penalty / reward).
+['challenge-window-slider', 'challenge-penalty-slider', 'challenge-reward-slider']
+  .forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', _refreshChallengeUI);
+  });
+
+// Initial paint once DOM is parsed.
+_refreshChallengeUI();
+
+// V3.7.1 — capability filter: hide the pre-session Chastity section
+// when no chastity-capable device is paired (Cellmate, Diamo, mocks).
+function refreshChastityVisibility() {
+  if (!bridge || !bridge.hasChastityDevices) return;
+  bridge.hasChastityDevices(has => {
+    const sec = document.getElementById('toy-chastity-section');
+    const hint = document.getElementById('toy-no-chastity-hint');
+    if (sec) sec.style.display = has ? 'block' : 'none';
+    if (hint) hint.style.display = has ? 'none' : 'block';
+    if (!has) {
+      // Force the toggle to "Unlocked" so getConfig doesn't ship a
+      // stale lock=true to the Sub when no chastity device exists.
+      document.querySelectorAll('#toy-chastity-grid .pill-item').forEach(p =>
+        p.classList.toggle('sel-red', p.dataset.value === 'no')
+      );
+    }
+  });
+}
+// Run once on bridge ready (the original QWebChannel callback at the
+// top of this script doesn't have access to refreshChastityVisibility
+// because of script order; use a small retry).
+(function _initialChastityCheck() {
+  let tries = 0;
+  const t = setInterval(() => {
+    if (bridge && bridge.hasChastityDevices) {
+      clearInterval(t);
+      refreshChastityVisibility();
+    } else if (++tries > 40) {
+      clearInterval(t);
+    }
+  }, 100);
+})();
+
+// V3.7 ── Toy live controls + pre-session toy slider ─────────────
+const toyLevelSlider = document.getElementById('toy-level-slider');
+const toyLevelVal = document.getElementById('toy-level-val');
+toyLevelSlider.addEventListener('input', () => {
+  toyLevelVal.textContent = toyLevelSlider.value;
+  // Mirror into live slider so a session starting immediately uses
+  // the right initial level visually.
+  const liveSlider = document.getElementById('live-toy-level-slider');
+  const liveVal = document.getElementById('live-toy-level-val');
+  if (liveSlider) liveSlider.value = toyLevelSlider.value;
+  if (liveVal) liveVal.textContent = toyLevelSlider.value;
+});
+
+// Live tile-size slider — pushes to bridge → app.py mutates _config.mosaic_size.
+const liveTileSlider = document.getElementById('live-tile-slider');
+const liveTileVal = document.getElementById('live-tile-val');
+liveTileSlider.addEventListener('input', () => {
+  liveTileVal.textContent = liveTileSlider.value;
+  if (bridge) bridge.onLiveTileSize(parseInt(liveTileSlider.value));
+});
+
+// Live shape-size slider (bbox padding 0–100% → 0.0–1.0).
+const liveShapeSlider = document.getElementById('live-shape-slider');
+const liveShapeVal = document.getElementById('live-shape-val');
+liveShapeSlider.addEventListener('input', () => {
+  liveShapeVal.textContent = liveShapeSlider.value + '%';
+  if (bridge) bridge.onLiveShapePadding(parseInt(liveShapeSlider.value) / 100.0);
+});
+
+// Live toy level slider.
+const liveToyLevelSlider = document.getElementById('live-toy-level-slider');
+const liveToyLevelVal = document.getElementById('live-toy-level-val');
+liveToyLevelSlider.addEventListener('input', () => {
+  liveToyLevelVal.textContent = liveToyLevelSlider.value;
+  if (bridge) bridge.onLiveToyLevel(parseInt(liveToyLevelSlider.value));
+});
+
+// Live pattern param inputs — collect all and push as a dict on change.
+function pushLiveToyParams() {
+  if (!bridge) return;
+  const params = {
+    pulse_on_ms:        parseInt(document.getElementById('live-pulse-on').value || 0),
+    pulse_off_ms:       parseInt(document.getElementById('live-pulse-off').value || 0),
+    wave_min:           parseInt(document.getElementById('live-wave-min').value || 0),
+    wave_max:           parseInt(document.getElementById('live-wave-max').value || 0),
+    wave_period_ms:     parseInt(document.getElementById('live-wave-period').value || 100),
+    random_min:         parseInt(document.getElementById('live-random-min').value || 0),
+    random_max:         parseInt(document.getElementById('live-random-max').value || 0),
+    random_interval_ms: parseInt(document.getElementById('live-random-interval').value || 100),
+    edge_build_secs:    parseInt(document.getElementById('live-edge-build').value || 0),
+    edge_peak_secs:     parseInt(document.getElementById('live-edge-peak').value || 0),
+    edge_drop_secs:     parseInt(document.getElementById('live-edge-drop').value || 0),
+    reactive_intensity: parseInt(document.getElementById('live-reactive-intensity').value || 0),
+    reactive_duration_ms: parseInt(document.getElementById('live-reactive-duration').value || 100),
+  };
+  bridge.onLiveToyParams(JSON.stringify(params));
+}
+['live-pulse-on','live-pulse-off','live-wave-min','live-wave-max','live-wave-period',
+ 'live-random-min','live-random-max','live-random-interval','live-edge-build',
+ 'live-edge-peak','live-edge-drop','live-reactive-intensity','live-reactive-duration'
+].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('change', pushLiveToyParams);
+});
+
+// Live chastity buttons.
+document.getElementById('live-lock-btn').addEventListener('click', () => {
+  if (bridge) bridge.onLiveToyLock(true);
+});
+document.getElementById('live-unlock-btn').addEventListener('click', () => {
+  if (bridge) bridge.onLiveToyLock(false);
+});
+document.getElementById('live-release-btn').addEventListener('click', () => {
+  if (confirm('RELEASE bypasses every gate and unlocks immediately. Continue?')) {
+    if (bridge) bridge.onLiveToyRelease();
+  }
+});
+
+function updateLiveParamsVisibility(pattern) {
+  const card = document.getElementById('live-params-card');
+  const panes = ['pulse', 'wave', 'random', 'edge', 'reactive'];
+  let any = false;
+  panes.forEach(p => {
+    const el = document.getElementById('live-params-' + p);
+    if (!el) return;
+    const show = (p === pattern);
+    el.style.display = show ? 'grid' : 'none';
+    if (show) any = true;
+  });
+  card.style.display = any ? 'block' : 'none';
+}
+
+// Python-callable: receive a TOY_STATE snapshot from app.py and reflect
+// the level / pattern / chastity status into the live panel.  Called
+// from SoloBridge.set_live_toy_state.
+function setLiveToyState(jsonStr) {
+  let state = null;
+  try { state = JSON.parse(jsonStr || '{}'); } catch (e) { return; }
+  if (!state) return;
+  // Level — only update slider if user isn't currently dragging it
+  // (focus check).  Otherwise our update would yank the thumb.
+  if (typeof state.level === 'number'
+      && document.activeElement !== liveToyLevelSlider) {
+    liveToyLevelSlider.value = state.level;
+    liveToyLevelVal.textContent = state.level;
+  }
+  // Pattern — reflect remote selection.
+  if (typeof state.pattern === 'string') {
+    document.querySelectorAll('#live-toy-pattern-grid .pill-item').forEach(p =>
+      p.classList.toggle('sel-red', p.dataset.value === state.pattern)
+    );
+    updateLiveParamsVisibility(state.pattern);
+  }
+  // Chastity card visibility — show only if at least one device reports
+  // a non-null `locked` status.
+  const devs = state.devices || [];
+  const hasChastity = devs.some(d => d.locked !== null && d.locked !== undefined);
+  document.getElementById('live-chastity-card').style.display =
+    hasChastity ? 'block' : 'none';
+  // Toy block visibility — if no devices in state, hide entirely.
+  const hasAny = devs.length > 0;
+  document.getElementById('live-toy-block').style.display = hasAny ? 'block' : 'none';
+}
+
+// ── Override setSoloActive/setSoloInactive to manage live panel ──
+// Wrap the existing functions so we don't lose their other logic.
+const _origSetSoloActive = setSoloActive;
+const _origSetSoloInactive = setSoloInactive;
+setSoloActive = function(active, lockLevel) {
+  _origSetSoloActive(active, lockLevel);
+  if (!active) return;
+  // Show live panel.
+  document.getElementById('live-controls-panel').style.display = 'block';
+  // Mosaic-only tile slider.
+  const censorPill = document.querySelector('[data-group="censor_style"] .sel-red');
+  const isMosaic = censorPill && censorPill.dataset.value === 'mosaic';
+  document.getElementById('live-tile-card').style.display = isMosaic ? 'block' : 'none';
+  // Sync live tile slider value from pre-session tile slider.
+  if (typeof tileSlider !== 'undefined') {
+    liveTileSlider.value = tileSlider.value;
+    liveTileVal.textContent = tileSlider.value;
+  }
+  // Toy block visibility — show only if Enable Device = Yes.
+  const toyEnabledPill = document.querySelector('[data-group="toy_enabled"] .sel-red');
+  const toyOn = toyEnabledPill && toyEnabledPill.dataset.value === 'yes';
+  document.getElementById('live-toy-block').style.display = toyOn ? 'block' : 'none';
+  // Sync live pattern + level from pre-session config.
+  const prePat = document.querySelector('#toy-pattern-grid .sel-red');
+  if (prePat) {
+    document.querySelectorAll('#live-toy-pattern-grid .pill-item').forEach(p =>
+      p.classList.toggle('sel-red', p.dataset.value === prePat.dataset.value)
+    );
+    updateLiveParamsVisibility(prePat.dataset.value);
+  }
+  liveToyLevelSlider.value = toyLevelSlider.value;
+  liveToyLevelVal.textContent = toyLevelSlider.value;
+};
+setSoloInactive = function() {
+  _origSetSoloInactive();
+  document.getElementById('live-controls-panel').style.display = 'none';
+};
+</script>
+</body>
+</html>

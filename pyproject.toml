@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "goonerlocksub-recovered"
+version = "3.0.1"
+description = "Recovered free/offline source tree for GoonerLockSub 3.0.1"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "PyYAML>=6.0",
+  "websockets>=12",
+]
+
+[project.optional-dependencies]
+app = [
+  "PyQt5>=5.15",
+  "PyQtWebEngine>=5.15",
+  "opencv-python>=4.9",
+  "numpy>=1.26",
+  "Pillow>=10",
+]
+build = [
+  "pyinstaller>=6.0",
+]
+test = [
+  "pytest>=8",
+]
+
+[project.scripts]
+goonerlocksub = "goonerlock.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+goonerlock = [
+  "assets/**/*",
+  "models/**/*",
+  "ui/html/**/*",
+  "ui/fonts/**/*",
+  "i18n/*.json",
+  "audio/binaural_packs/*.yaml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

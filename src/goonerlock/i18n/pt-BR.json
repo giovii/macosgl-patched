@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "Avançar",
+    "back": "Voltar",
+    "skip": "Pular",
+    "cancel": "Cancelar",
+    "ok": "OK",
+    "continue": "Continuar",
+    "save": "Salvar",
+    "close": "Fechar",
+    "confirm": "Confirmar",
+    "yes": "Sim",
+    "no": "Não",
+    "minutes": "minutos",
+    "hours": "horas",
+    "days": "dias"
+  },
+  "language": {
+    "picker_label": "Idioma",
+    "picker_hint": "Escolha o idioma para menus, diálogos e tooltips. Nomes de marca e modos permanecem em inglês.",
+    "intro_toast_title": "Idioma disponível",
+    "intro_toast_body": "GoonerLock agora suporta {count} idiomas. Escolha o seu ou continue em inglês.",
+    "intro_toast_change": "Trocar",
+    "intro_toast_dismiss": "Manter em inglês"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Bem-vinda",
+      "subtitle": "A configuração leva cerca de um minuto.",
+      "body": "GoonerLock roda inteiramente na sua máquina. Nada da sua tela sai do dispositivo — apenas metadados de sessão são compartilhados com um partner pareado, e somente quando você inicia uma sessão.",
+      "language_label": "Idioma do aplicativo"
+    },
+    "permissions": {
+      "title": "Gravação de tela",
+      "body": "GoonerLock precisa da permissão de Gravação de Tela para detectar alvos. O macOS pedirá na primeira execução. Você pode revogar a qualquer momento em Ajustes do Sistema.",
+      "open_settings": "Abrir Ajustes do Sistema",
+      "granted": "Permissão concedida.",
+      "denied": "Permissão negada — a censura não funcionará até você liberar."
+    },
+    "username": {
+      "title": "Escolha um nome de usuário",
+      "subtitle": "Como os partners vão te ver no pareamento.",
+      "placeholder": "seu nome",
+      "register_button": "Registrar",
+      "error_taken": "Este nome de usuário já está em uso.",
+      "error_invalid": "Use de 3 a 20 caracteres, apenas letras e números."
+    },
+    "benchmark": {
+      "title": "Calibrando",
+      "subtitle": "Escolhendo o melhor preset de detecção para sua máquina.",
+      "running": "Rodando benchmark…",
+      "complete": "Preset recomendado: {preset}",
+      "device_label": "Dispositivo: {device}",
+      "next_button": "Tudo certo"
+    },
+    "targets": {
+      "title": "O que censurar",
+      "subtitle": "Toque nas categorias que você quer detectar e cobrir. Pode mudar depois.",
+      "start_button": "Concluir configuração"
+    }
+  },
+  "home": {
+    "title": "INÍCIO",
+    "subtitle": "// VISÃO DA SESSÃO",
+    "section": {
+      "identity": "Identidade",
+      "session": "Sessão Ativa",
+      "doms": "Doms de Confiança"
+    },
+    "identity": {
+      "logged_in_as": "Conectado como",
+      "copy_username": "Copiar usuário",
+      "copied": "Copiado"
+    },
+    "session": {
+      "none_active": "Nenhuma sessão ativa",
+      "none_active_hint": "Inicie uma na aba Wolf.",
+      "ends_in": "Termina em",
+      "started_at": "Iniciada {time}",
+      "remaining": "RESTANTE",
+      "idle_tag": "OCIOSO",
+      "active_tag": "ATIVO",
+      "lock_none": "SEM BLOQUEIO",
+      "lock_soft": "BLOQUEIO LEVE",
+      "lock_hard": "BLOQUEIO FORTE",
+      "lock_max": "BLOQUEIO MÁX",
+      "end_button": "Encerrar sessão",
+      "end_confirm_title": "Encerrar sessão?",
+      "end_confirm_body": "Seu bloqueio será liberado imediatamente. Não pode ser desfeito.",
+      "challenge_active": "Desafio de jogo ativo",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "Nenhum Dom de confiança ainda.",
+      "empty_hint": "Pareie com um partner na aba Pairing.",
+      "online": "online",
+      "offline": "offline",
+      "remove": "Remover"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "IDIOMA",
+      "current": "Idioma atual",
+      "change_button": "Trocar"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "Controles ao vivo",
+      "active_challenge": "Desafio ativo",
+      "monitor": "Monitor",
+      "detection_preset": "Preset de detecção",
+      "enable_device": "Ativar dispositivo",
+      "toy_pattern": "Padrão do brinquedo",
+      "toy_level": "Nível do brinquedo",
+      "chastity": "Castidade",
+      "targets": "Alvos",
+      "face_detection": "Detecção facial",
+      "censor_style": "Estilo de censura",
+      "reverse_censor": "Censura reversa",
+      "border": "Borda",
+      "text_overlay": "Texto sobreposto",
+      "beat_track": "Trilha de batida",
+      "duration": "Duração",
+      "lock_level": "Nível de bloqueio",
+      "game_challenge": "Desafio de jogo",
+      "game": "Jogo",
+      "metric": "Métrica",
+      "goal": "Meta",
+      "stakes": "Apostas",
+      "reward_mode": "Modo recompensa"
+    },
+    "title": "LOBO SOLITÁRIO",
+    "initiate": "Iniciar"
+  },
+  "dashboard": {
+    "title": "PAINEL",
+    "subtitle": "// CENTRO DE COMANDO",
+    "section": {
+      "profile": "Perfil",
+      "overview": "Visão geral",
+      "live_challenges": "Desafios ao vivo",
+      "live_toys": "Brinquedos ao vivo"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "Digite a senha",
+      "subtitle": "Digite sua senha de saída de emergência para encerrar a sessão.",
+      "placeholder": "Senha",
+      "error_required": "Senha obrigatória",
+      "end_button": "Encerrar sessão"
+    },
+    "set_password": {
+      "title": "Definir senha de emergência",
+      "subtitle": "Seu Dom requer um bloqueio de sessão. Defina uma senha de saída de emergência (mín 4 caracteres).",
+      "placeholder": "Senha (mín 4 car.)",
+      "confirm_placeholder": "Confirmar senha",
+      "error_min": "A senha deve ter pelo menos 4 caracteres",
+      "error_mismatch": "As senhas não coincidem",
+      "skip": "Pular bloqueio",
+      "set": "Definir senha"
+    },
+    "warning": {
+      "title": "Bloqueio máximo ativo",
+      "body": "Você não pode fechar o app enquanto uma sessão com bloqueio máximo está ativa. Encerre a sessão primeiro."
+    }
+  },
+  "toy": {
+    "empty_state": "SEM SESSÃO DE BRINQUEDO",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "Const",
+      "pulse": "Pulso",
+      "wave": "Onda",
+      "random": "Rand",
+      "edge": "Edge",
+      "reactive": "React"
+    },
+    "quick": {
+      "punish": "PUNIR",
+      "reward": "RECOMPENSA",
+      "edge": "EDGE"
+    }
+  }
+}

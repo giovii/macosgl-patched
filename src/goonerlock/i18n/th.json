@@ -1,0 +1,192 @@
+{
+  "common": {
+    "next": "ถัดไป",
+    "back": "ย้อนกลับ",
+    "skip": "ข้าม",
+    "cancel": "ยกเลิก",
+    "ok": "ตกลง",
+    "continue": "ดำเนินการต่อ",
+    "save": "บันทึก",
+    "close": "ปิด",
+    "confirm": "ยืนยัน",
+    "yes": "ใช่",
+    "no": "ไม่",
+    "minutes": "นาที",
+    "hours": "ชั่วโมง",
+    "days": "วัน"
+  },
+  "language": {
+    "picker_label": "ภาษา",
+    "picker_hint": "เลือกภาษาสำหรับเมนู ไดอะล็อก และทูลทิป ชื่อแบรนด์และโหมดยังคงเป็นภาษาอังกฤษ",
+    "intro_toast_title": "มีภาษาให้เลือก",
+    "intro_toast_body": "GoonerLock รองรับ {count} ภาษาแล้ว เลือกภาษาของคุณหรือใช้ภาษาอังกฤษต่อไป",
+    "intro_toast_change": "เปลี่ยน",
+    "intro_toast_dismiss": "ใช้ภาษาอังกฤษ"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "ยินดีต้อนรับ",
+      "subtitle": "การตั้งค่าใช้เวลาประมาณหนึ่งนาที",
+      "body": "GoonerLock ทำงานบนเครื่องของคุณทั้งหมด ไม่มีอะไรจากหน้าจอออกจากอุปกรณ์ — มีเพียงเมตาดาตาเซสชันที่แชร์กับพาร์ทเนอร์ที่จับคู่ และเฉพาะเมื่อคุณเริ่มเซสชัน",
+      "language_label": "ภาษาของแอป"
+    },
+    "permissions": {
+      "title": "การบันทึกหน้าจอ",
+      "body": "GoonerLock ต้องการสิทธิ์บันทึกหน้าจอเพื่อตรวจจับเป้าหมาย macOS จะถามเมื่อสแกนครั้งแรก คุณยกเลิกได้ทุกเมื่อใน System Settings",
+      "open_settings": "เปิด System Settings",
+      "granted": "อนุญาตแล้ว",
+      "denied": "ปฏิเสธสิทธิ์ — การเซ็นเซอร์จะไม่ทำงานจนกว่าคุณจะอนุญาต"
+    },
+    "username": {
+      "title": "เลือกชื่อผู้ใช้",
+      "subtitle": "พาร์ทเนอร์จะเห็นคุณตอนจับคู่อย่างไร",
+      "placeholder": "ชื่อของคุณ",
+      "register_button": "ลงทะเบียน",
+      "error_taken": "ชื่อผู้ใช้นี้มีคนใช้แล้ว",
+      "error_invalid": "ใช้ 3–20 ตัวอักษร เฉพาะตัวอักษรและตัวเลข"
+    },
+    "benchmark": {
+      "title": "กำลังคาลิเบรต",
+      "subtitle": "เลือกพรีเซ็ตการตรวจจับที่ดีที่สุดสำหรับเครื่องของคุณ",
+      "running": "กำลังรันเบนช์มาร์ก…",
+      "complete": "พรีเซ็ตที่แนะนำ: {preset}",
+      "device_label": "อุปกรณ์: {device}",
+      "next_button": "เยี่ยม"
+    },
+    "targets": {
+      "title": "เซ็นเซอร์อะไร",
+      "subtitle": "แตะหมวดที่ต้องการตรวจจับและบัง เปลี่ยนได้ทุกเมื่อ",
+      "start_button": "จบการตั้งค่า"
+    }
+  },
+  "home": {
+    "title": "หน้าหลัก",
+    "subtitle": "// ภาพรวมเซสชัน",
+    "section": {
+      "identity": "ตัวตน",
+      "session": "เซสชันที่ใช้งาน",
+      "doms": "Dom ที่เชื่อถือ"
+    },
+    "identity": {
+      "logged_in_as": "เข้าสู่ระบบในชื่อ",
+      "copy_username": "คัดลอกชื่อผู้ใช้",
+      "copied": "คัดลอกแล้ว"
+    },
+    "session": {
+      "none_active": "ไม่มีเซสชันที่ใช้งาน",
+      "none_active_hint": "เริ่มจากแท็บ Wolf",
+      "ends_in": "จบใน",
+      "started_at": "เริ่ม {time}",
+      "remaining": "เหลือ",
+      "idle_tag": "รอ",
+      "active_tag": "ใช้งาน",
+      "lock_none": "ไม่มี LOCK",
+      "lock_soft": "SOFT LOCK",
+      "lock_hard": "HARD LOCK",
+      "lock_max": "MAX LOCK",
+      "end_button": "จบเซสชัน",
+      "end_confirm_title": "จบเซสชัน?",
+      "end_confirm_body": "Lock จะปลดทันที ยกเลิกไม่ได้",
+      "challenge_active": "ชาเลนจ์เกมกำลังทำงาน",
+      "challenge_progress": "{current} / {goal}"
+    },
+    "doms": {
+      "empty": "ยังไม่มี Dom ที่เชื่อถือ",
+      "empty_hint": "จับคู่กับพาร์ทเนอร์ในแท็บ Pairing",
+      "online": "ออนไลน์",
+      "offline": "ออฟไลน์",
+      "remove": "ลบ"
+    }
+  },
+  "settings": {
+    "language": {
+      "section_label": "ภาษา",
+      "current": "ภาษาปัจจุบัน",
+      "change_button": "เปลี่ยน"
+    }
+  },
+  "wolf": {
+    "section": {
+      "live_controls": "ควบคุมสด",
+      "active_challenge": "ภารกิจที่เปิดใช้งาน",
+      "monitor": "จอภาพ",
+      "detection_preset": "พรีเซ็ตการตรวจจับ",
+      "enable_device": "เปิดใช้งานอุปกรณ์",
+      "toy_pattern": "รูปแบบของเล่น",
+      "toy_level": "ระดับของเล่น",
+      "chastity": "Chastity",
+      "targets": "เป้าหมาย",
+      "face_detection": "การตรวจจับใบหน้า",
+      "censor_style": "รูปแบบเซ็นเซอร์",
+      "reverse_censor": "เซ็นเซอร์ย้อนกลับ",
+      "border": "ขอบ",
+      "text_overlay": "ข้อความซ้อน",
+      "beat_track": "แทร็กบีต",
+      "duration": "ระยะเวลา",
+      "lock_level": "ระดับ Lock",
+      "game_challenge": "ภารกิจเกม",
+      "game": "เกม",
+      "metric": "เมตริก",
+      "goal": "เป้าหมาย",
+      "stakes": "เดิมพัน",
+      "reward_mode": "โหมดรางวัล"
+    },
+    "title": "หมาป่าโดดเดี่ยว",
+    "initiate": "เริ่ม"
+  },
+  "dashboard": {
+    "title": "แดชบอร์ด",
+    "subtitle": "// ศูนย์บัญชาการ",
+    "section": {
+      "profile": "โปรไฟล์",
+      "overview": "ภาพรวม",
+      "live_challenges": "ภารกิจสด",
+      "live_toys": "ของเล่นสด"
+    }
+  },
+  "lock": {
+    "password": {
+      "title": "ใส่รหัสผ่าน",
+      "subtitle": "ใส่รหัสผ่านออกฉุกเฉินเพื่อจบเซสชันนี้",
+      "placeholder": "รหัสผ่าน",
+      "error_required": "ต้องใส่รหัสผ่าน",
+      "end_button": "จบเซสชัน"
+    },
+    "set_password": {
+      "title": "ตั้งรหัสผ่านฉุกเฉิน",
+      "subtitle": "Dom ของคุณต้องการล็อกเซสชัน ตั้งรหัสผ่านออกฉุกเฉิน (อย่างน้อย 4 ตัวอักษร)",
+      "placeholder": "รหัสผ่าน (อย่างน้อย 4 ตัว)",
+      "confirm_placeholder": "ยืนยันรหัสผ่าน",
+      "error_min": "รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร",
+      "error_mismatch": "รหัสผ่านไม่ตรงกัน",
+      "skip": "ข้าม Lock",
+      "set": "ตั้งรหัสผ่าน"
+    },
+    "warning": {
+      "title": "Max Lock เปิดใช้งาน",
+      "body": "คุณปิดแอพไม่ได้ขณะเซสชัน Max Lock เปิดใช้งาน จบเซสชันก่อน"
+    }
+  },
+  "toy": {
+    "empty_state": "ไม่มีเซสชันของเล่นที่ทำงาน",
+    "section": {
+      "power": "// POWER",
+      "pattern": "// PATTERN",
+      "quick": "// QUICK",
+      "chastity": "// CHASTITY"
+    },
+    "pattern": {
+      "constant": "คงที่",
+      "pulse": "พัลส์",
+      "wave": "คลื่น",
+      "random": "สุ่ม",
+      "edge": "Edge",
+      "reactive": "ตอบสนอง"
+    },
+    "quick": {
+      "punish": "ลงโทษ",
+      "reward": "รางวัล",
+      "edge": "EDGE"
+    }
+  }
+}

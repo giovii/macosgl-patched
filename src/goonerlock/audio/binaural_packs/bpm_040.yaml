@@ -1,0 +1,16 @@
+title: "40 BPM — Slow Tease"
+display_order: 2
+sample: kick
+sample_rate: 44100
+output_filename: "bpm_040.flac"
+background_noise:
+  type: none
+  amplitude: 0.0
+
+# 40 BPM steady — patience training, denial-style.
+steps:
+  - type: stable
+    tempo_bpm: 40
+    duration: 1200          # 20 min
+    fade_in_duration: 6
+    fade_out_duration: 6
